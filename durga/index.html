@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#031226">
+<title>DURGA AI | Holographic Avatar</title>
+<style>
+:root{color-scheme:dark;--cyan:#62eaff;--blue:#168cff;--bg:#020914}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 42%,#092c50 0,#031226 48%,#01050d 100%);color:#eafaff;font:15px/1.5 system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #61dfff33;background:#041326aa;backdrop-filter:blur(12px)}
+.brand{font-weight:800;letter-spacing:.16em}.brand span{color:var(--cyan)}header a{color:#bdefff;text-decoration:none}
+main{width:min(1180px,94vw);margin:28px auto 48px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px}
+.stage{position:relative;min-height:690px;border:1px solid #5ce4ff55;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#0b3860aa,#03152bcc 55%,#020812)}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;z-index:2;pointer-events:none;text-shadow:0 0 14px #20bfff}
+.topline{top:22px;left:24px;font-size:11px;letter-spacing:.22em;color:#80eaff}
+.status{top:48px;left:24px;font-size:13px;color:#d7f9ff}
+.bottomline{bottom:20px;left:24px;right:24px;display:flex;justify-content:space-between;gap:10px;color:#87dfff;font-size:11px;letter-spacing:.12em}
+.panel{border:1px solid #5ce4ff44;border-radius:20px;background:#06182bd9;padding:20px;height:max-content;box-shadow:0 18px 55px #0006}
+h1{font-size:21px;margin:0 0 6px}.sub{color:#9dc9db;font-size:13px;margin:0 0 20px}
+button,.filelabel{width:100%;padding:12px 13px;margin:5px 0;border:1px solid #3baed477;border-radius:10px;background:#0b3150;color:#e7fbff;font-weight:650;cursor:pointer;text-align:center}
+button:hover,.filelabel:hover{background:#10517b;border-color:#65eaff}button.primary{background:linear-gradient(110deg,#126bd5,#08a7bb);border:0}
+button:disabled{opacity:.4;cursor:not-allowed}
+.group{border-top:1px solid #5ce4ff33;margin-top:16px;padding-top:14px}.group h2{font-size:11px;letter-spacing:.16em;color:#76e8ff;margin:0 0 8px}
+input[type=file]{display:none}.hint{font-size:12px;color:#91b8ca;margin:8px 0 0}.message{font-size:12px;color:#bceeff;min-height:38px;margin-top:12px;overflow-wrap:anywhere}
+footer{text-align:center;color:#628da7;font-size:11px;padding:0 20px 26px}
+@media(max-width:850px){main{grid-template-columns:1fr}.stage{min-height:570px}.panel{order:2}}@media(max-width:480px){.stage{min-height:480px}.bottomline{font-size:9px}}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<header><div class="brand">SURAKSHA <span>IT STATION</span> · DURGA AI</div><a href="/">← Main website</a></header>
+<main>
+<section class="stage" aria-label="Interactive DURGA AI 3D avatar">
+<canvas id="scene"></canvas>
+<div class="hud topline">DURGA AI / HOLOGRAPHIC INTERFACE</div>
+<div class="hud status" id="status">INITIALISING HOLOGRAPHIC CORE…</div>
+<div class="hud bottomline"><span>SECURE • RESPONSIVE • INTERACTIVE</span><span id="mode">STANDBY MODE</span></div>
+</section>
+<aside class="panel">
+<h1>DURGA AI</h1><p class="sub">Blue holographic avatar interface</p>
+<button class="primary" id="idle">Return to standby</button>
+<button id="bless">Blessing gesture</button>
+<button id="protect">Protection gesture</button>
+<button id="task">Task assigned</button>
+<div class="group"><h2>LOAD YOUR 3D MODEL</h2>
+<label class="filelabel" for="modelFile">Choose a GLB / GLTF file</label>
+<input id="modelFile" type="file" accept=".glb,.gltf,model/gltf-binary,model/gltf+json">
+<p class="hint">For the live website, upload your finished model to /assets/durga/durga_master.glb. This file picker is for local testing only.</p></div>
+<div class="group"><h2>MODEL ANIMATION</h2><div id="clips"></div><p class="hint">Animation buttons appear when your GLB contains animation clips.</p></div>
+<div class="message" id="message" role="status">A holographic preview is active. Add your Durga GLB to display the finished character.</div>
+</aside>
+</main>
+<footer>Prototype interface · Three.js · GLB/GLTF support · No payment or account data is collected on this page</footer>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const canvas=document.querySelector('#scene'),status=document.querySelector('#status'),mode=document.querySelector('#mode'),message=document.querySelector('#message'),clipsBox=document.querySelector('#clips');
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x031226,.055);
+const camera=new THREE.PerspectiveCamera(38,1,.1,100);camera.position.set(0,1.25,7.4);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+scene.add(new THREE.HemisphereLight(0x9beaff,0x06162b,2.2));
+const key=new THREE.PointLight(0x27aaff,65,20);key.position.set(1,3,4);scene.add(key);
+const rim=new THREE.PointLight(0x14f0ff,40,16);rim.position.set(-3,1,-2);scene.add(rim);
+const haloMat=new THREE.MeshBasicMaterial({color:0x28cfff,transparent:true,opacity:.3,side:THREE.DoubleSide});
+const halo=new THREE.Mesh(new THREE.TorusGeometry(1.7,.012,8,160),haloMat);halo.position.y=.1;halo.rotation.x=Math.PI/2.6;scene.add(halo);
+const halo2=new THREE.Mesh(new THREE.TorusGeometry(2.05,.006,8,160),new THREE.MeshBasicMaterial({color:0x178dff,transparent:true,opacity:.5}));halo2.rotation.x=Math.PI/2.6;halo2.position.y=.1;scene.add(halo2);
+const core=new THREE.Group();scene.add(core);
+const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.8,2),new THREE.MeshBasicMaterial({color:0x27bfff,wireframe:true,transparent:true,opacity:.55}));core.add(orb);
+const orb2=new THREE.Mesh(new THREE.SphereGeometry(.58,32,24),new THREE.MeshBasicMaterial({color:0x0c6fbd,transparent:true,opacity:.12}));core.add(orb2);
+const particles=new THREE.Group();scene.add(particles);
+for(let i=0;i<220;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.012+Math.random()*.018,6,6),new THREE.MeshBasicMaterial({color:i%3?0x37cfff:0x9af5ff,transparent:true,opacity:.35+Math.random()*.55}));p.userData={a:Math.random()*Math.PI*2,r:1.1+Math.random()*2.2,y:(Math.random()-.5)*4,s:.2+Math.random()*.7};particles.add(p)}
+let avatar=null,mixer=null,activeAction=null,clock=new THREE.Clock(),currentMode='STANDBY MODE',drag=false,lastX=0;
+function setMode(label,desc){currentMode=label;mode.textContent=label;status.textContent=desc;message.textContent=desc}
+function playClip(keywords){if(!mixer||!avatar?.userData.actions?.length){message.textContent='No animation clips found in this model yet. Create and export animation clips in Blender.';return}
+const actions=avatar.userData.actions;const found=actions.find(a=>keywords.some(k=>a.getClip().name.toLowerCase().includes(k)));if(!found){message.textContent='No matching animation clip. Available: '+actions.map(a=>a.getClip().name).join(', ');return}if(activeAction&&activeAction!==found)activeAction.fadeOut(.25);found.reset().fadeIn(.25).play();activeAction=found;message.textContent='Playing animation: '+found.getClip().name}
+function addClipButtons(actions){clipsBox.innerHTML='';actions.forEach(a=>{const b=document.createElement('button');b.textContent=a.getClip().name;b.addEventListener('click',()=>{if(activeAction&&activeAction!==a)activeAction.fadeOut(.2);a.reset().fadeIn(.2).play();activeAction=a});clipsBox.appendChild(b)})}
+function attachModel(gltf){if(avatar){scene.remove(avatar);avatar.traverse(o=>{if(o.geometry)o.geometry.dispose()})}avatar=gltf.scene;avatar.position.set(0,-1.45,0);avatar.scale.setScalar(1.65);scene.add(avatar);mixer=null;activeAction=null;if(gltf.animations?.length){mixer=new THREE.AnimationMixer(avatar);avatar.userData.actions=gltf.animations.map(c=>mixer.clipAction(c));addClipButtons(avatar.userData.actions)}else{clipsBox.innerHTML='<p class="hint">This GLB has no embedded animation clips yet.</p>'}core.visible=false;setMode('AVATAR ONLINE','Durga 3D model loaded successfully. Use the gesture controls or animation clips.')}
+const loader=new GLTFLoader();loader.load('/assets/durga/durga_master.glb',attachModel,undefined,()=>{setMode('HOLOGRAM STANDBY','Preview active. Upload a Durga GLB to /assets/durga/durga_master.glb when it is ready.')});
+document.querySelector('#modelFile').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;const url=URL.createObjectURL(file);loader.load(url,g=>{attachModel(g);URL.revokeObjectURL(url)},undefined,err=>{message.textContent='Could not load this model. Check that it is a valid GLB/GLTF file.';URL.revokeObjectURL(url);console.error(err)})});
+document.querySelector('#idle').addEventListener('click',()=>{setMode('STANDBY MODE','DURGA AI is standing by.');if(activeAction)activeAction.fadeOut(.2);activeAction=null});
+document.querySelector('#bless').addEventListener('click',()=>{setMode('BLESSING MODE','Blessing gesture requested.');playClip(['bless','boon','idle'])});
+document.querySelector('#protect').addEventListener('click',()=>{setMode('PROTECTION MODE','Protection gesture requested.');playClip(['protect','shield','security'])});
+document.querySelector('#task').addEventListener('click',()=>{setMode('TASK ASSIGNED','Task assigned. Activating the ten-arm form when its model/animation is available.');playClip(['task','transform','activate'])});
+window.addEventListener('durga:task-started',()=>document.querySelector('#task').click());
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX});window.addEventListener('pointerup',()=>drag=false);window.addEventListener('pointermove',e=>{if(drag&&avatar){avatar.rotation.y+=(e.clientX-lastX)*.006;lastX=e.clientX}});
+function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
+function animate(){requestAnimationFrame(animate);const d=clock.getDelta(),t=clock.elapsedTime;if(mixer)mixer.update(d);halo.rotation.z+=d*.12;halo2.rotation.z-=d*.08;core.rotation.y+=d*.22;orb.rotation.x+=d*.1;particles.children.forEach(p=>{p.position.set(Math.cos(p.userData.a+t*p.userData.s)*p.userData.r,p.userData.y+Math.sin(t+p.userData.a)*.12,Math.sin(p.userData.a+t*p.userData.s)*p.userData.r);});if(avatar&&!drag){avatar.position.y=-1.45+Math.sin(t*1.1)*.035}renderer.render(scene,camera)}animate();
+</script>
+</body></html>
