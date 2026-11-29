@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">DURGA AI — divine holographic avatar</title><desc id="desc">A graceful ten-armed feminine Durga hologram with a crown, flowing sari, golden ornaments and a small lion companion, rendered in translucent cyan light.</desc>
+<defs>
+ <radialGradient id="aura"><stop stop-color="#39eaff" stop-opacity=".24"/><stop offset="1" stop-color="#039cff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="body" x2="0" y2="1"><stop stop-color="#b8fbff" stop-opacity=".55"/><stop offset=".5" stop-color="#36dfff" stop-opacity=".16"/><stop offset="1" stop-color="#1597ff" stop-opacity=".06"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff1a8"/><stop offset="1" stop-color="#ffb943"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<ellipse cx="590" cy="445" rx="420" ry="390" fill="url(#aura)"/>
+<g fill="none" stroke="#47eaff" stroke-opacity=".45" stroke-width="2">
+ <circle cx="590" cy="430" r="310"/><circle cx="590" cy="430" r="282" stroke-dasharray="5 14"/><ellipse cx="590" cy="825" rx="245" ry="28"/>
+</g>
+<g filter="url(#glow)" stroke-linecap="round" stroke-linejoin="round">
+ <!-- ten elegant arms, fanned symmetrically -->
+ <g fill="none" stroke="#69edff" stroke-width="13" stroke-opacity=".78">
+  <path d="M555 440 Q430 350 270 205"/><path d="M555 475 Q400 430 205 365"/><path d="M550 510 Q390 515 185 540"/><path d="M555 545 Q400 625 260 720"/><path d="M570 560 Q490 690 430 760"/>
+  <path d="M625 440 Q750 350 910 205"/><path d="M625 475 Q780 430 975 365"/><path d="M630 510 Q790 515 995 540"/><path d="M625 545 Q780 625 920 720"/><path d="M610 560 Q690 690 750 760"/>
+ </g>
+ <g fill="#071b31" stroke="#75f1ff" stroke-width="5">
+  <circle cx="270" cy="205" r="18"/><circle cx="205" cy="365" r="18"/><circle cx="185" cy="540" r="18"/><circle cx="260" cy="720" r="18"/><circle cx="430" cy="760" r="18"/>
+  <circle cx="910" cy="205" r="18"/><circle cx="975" cy="365" r="18"/><circle cx="995" cy="540" r="18"/><circle cx="920" cy="720" r="18"/><circle cx="750" cy="760" r="18"/>
+ </g>
+ <!-- symbolic golden implements -->
+ <g fill="none" stroke="url(#gold)" stroke-width="7">
+  <path d="M270 180v-72m-24 30 24-38 24 38"/><circle cx="205" cy="325" r="25"/><path d="M185 505v-72m-22 28 22-30 22 30"/><path d="M235 700l50 38m-40-56-22 72"/><path d="M430 730v-60m-22 24 22-30 22 30"/>
+  <circle cx="910" cy="205" r="28"/><path d="M975 340q35-42 70 0-35 42-70 0z"/><path d="M995 505v-72m-22 28 22-30 22 30"/><path d="M920 700v-72m-22 28 22-30 22 30"/><path d="M750 730v-60m-22 24 22-30 22 30"/>
+ </g>
+ <!-- crown and face -->
+ <path d="M520 270 590 110 660 270 635 250 590 205 545 250z" fill="#ffd66d" fill-opacity=".22" stroke="#ffdc7c" stroke-width="7"/>
+ <path d="M535 260 Q590 225 645 260 L660 350 Q650 425 590 445 Q530 425 520 350z" fill="url(#body)" stroke="#7df2ff" stroke-width="5"/>
+ <path d="M550 350q18-15 35 0m10 0q18-15 35 0" fill="none" stroke="#c7fbff" stroke-width="5"/>
+ <path d="M590 355v24m-16 18q16 12 32 0" fill="none" stroke="#bdfaff" stroke-width="4"/>
+ <circle cx="590" cy="335" r="8" fill="#ffd66d"/>
+ <!-- neck, torso, sari -->
+ <path d="M560 438v35h60v-35" fill="url(#body)" stroke="#69efff" stroke-width="5"/>
+ <path d="M535 465 Q590 435 645 465 L700 700 Q650 785 590 815 Q530 785 480 700z" fill="url(#body)" stroke="#72edff" stroke-width="6"/>
+ <path d="M535 470 Q570 540 500 700 Q590 765 680 700 Q610 540 645 470" fill="none" stroke="#ffd66d" stroke-width="8"/>
+ <path d="M505 610q85 50 170 0M495 680q95 55 190 0" fill="none" stroke="#7cefff" stroke-width="4" stroke-opacity=".8"/>
+ <g fill="none" stroke="#ffd66d" stroke-width="6"><path d="M545 450q45 35 90 0"/><circle cx="590" cy="480" r="10"/></g>
+ <!-- blessing palm -->
+ <path d="M525 500q-18-35-10-68 5-15 13-4l8 26 4-42q3-15 12-5l3 45 10-35q6-12 13-1l-3 49q16-8 20 4l-18 48q-25 20-52-17z" fill="#0b2940" stroke="#83f5ff" stroke-width="5"/>
+ <!-- lion companion -->
+ <g transform="translate(790 690)" stroke="#ffd66d" stroke-width="5" fill="#0b2940">
+  <circle cx="0" cy="0" r="65" fill="#ffd66d" fill-opacity=".12"/><path d="M-35-5q-5-40 30-42 38 3 40 42l-18 32h-38z" stroke="#8af3ff"/>
+  <path d="M-20-8h8m25 0h8M-8 13q10 8 20 0" fill="none" stroke="#ffdc7c"/><path d="M-38-40l-20-25m95 25 20-25" fill="none"/>
+ </g>
+</g>
+</svg>
