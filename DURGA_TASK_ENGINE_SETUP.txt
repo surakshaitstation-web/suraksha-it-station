@@ -1,0 +1,23 @@
+DURGA AI TASK ENGINE — CLOUDFLARE SETUP
+
+This repository now includes a Cloudflare Pages Function at /api/tasks and a D1 migration.
+
+REQUIRED ONE-TIME CLOUDFLARE SETUP
+1. Create a D1 database named durga-ai-tasks in Cloudflare Dashboard > Storage & databases > D1.
+2. Open the database Console and run the SQL in migrations/0001_create_tasks.sql.
+3. Open Workers & Pages > surakshitstation > Settings > Functions > D1 database bindings.
+   Add binding variable name DURGA_DB and select durga-ai-tasks.
+4. Create a Cloudflare Access self-hosted application for https://surakshitstation.pages.dev/durga/* and https://surakshitstation.pages.dev/api/* (or protect the whole host). Allow only the intended users.
+5. In Pages project Settings > Environment variables, add:
+   ACCESS_TEAM_DOMAIN = your-team.cloudflareaccess.com (domain only is accepted)
+   ACCESS_AUD = the Access application's AUD tag.
+   Add to Production and Preview as needed, then redeploy.
+6. Verify /api/tasks while signed in. It should return {"tasks":[]} and reject unauthenticated requests with 401.
+
+SECURITY / LIMITATIONS
+- The API verifies Cloudflare Access JWT signature, issuer, audience and expiry.
+- Do not expose the API without Cloudflare Access. Do not put secrets in browser JavaScript.
+- This version stores task metadata only. It does not execute tasks, crawl leads, publish posts, deploy apps, process payments or move funds.
+- Approval status is a workflow marker only; it is not an authorization to execute an external action.
+- Current implementation uses one shared task list for users allowed by this Access application. For separate private workspaces, add user identity ownership and per-user queries before inviting multiple users.
+- The page retains browser-local fallback until the D1 binding and Access settings are completed.
