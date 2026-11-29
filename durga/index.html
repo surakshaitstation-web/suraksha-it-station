@@ -2,62 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DURGA AI — Lightweight Holographic Avatar</title>
+<title>DURGA AI | SURAKSHA IT STATION</title>
+<meta name="theme-color" content="#031225">
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#0a3155,#020914 70%);color:#e8faff;font:15px system-ui,Segoe UI,sans-serif;min-height:100vh}
-header{padding:18px 5vw;border-bottom:1px solid #4adfff44;letter-spacing:.15em;font-weight:800}header span{color:#5feaff}
-main{width:min(1100px,94vw);margin:24px auto;display:grid;grid-template-columns:1fr 260px;gap:18px}
-.stage{height:min(76vh,720px);min-height:500px;position:relative;border:1px solid #5ce4ff55;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at center,#0c3153aa,#020914)}
-canvas{width:100%;height:100%;display:block}.hud{position:absolute;left:18px;top:16px;color:#8cecff;font-size:11px;letter-spacing:.17em;pointer-events:none}
-.panel{border:1px solid #5ce4ff44;border-radius:18px;padding:18px;background:#06182be8;height:max-content}
-h1{font-size:21px;margin:0 0 8px}.muted{color:#9fc4d7;font-size:13px}
-button{width:100%;padding:12px;margin:5px 0;border:1px solid #45c9ed66;border-radius:9px;background:#0b3150;color:white;font-weight:700;cursor:pointer}
-button:hover{background:#12517a}.primary{background:linear-gradient(110deg,#126bd5,#08a7bb);border:0}
-#status{font-size:12px;color:#9feaff;min-height:40px;margin-top:12px}
-@media(max-width:760px){main{grid-template-columns:1fr}.stage{height:65vh;min-height:430px}}
+:root{color-scheme:dark;--cyan:#55eaff;--blue:#168fff;--gold:#ffd77a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 42%,#092d50 0,#041326 48%,#010711 100%);color:#eafaff;font:15px system-ui,Segoe UI,sans-serif;min-height:100vh}
+header{padding:18px 5vw;border-bottom:1px solid #4adfff55;letter-spacing:.14em;font-weight:800;background:#041326bb}header span{color:var(--cyan)}
+main{width:min(1220px,95vw);margin:24px auto;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px}
+.stage{height:min(78vh,760px);min-height:540px;position:relative;border:1px solid #5ce4ff66;border-radius:20px;overflow:hidden;background:radial-gradient(ellipse at 50% 53%,#0a315388,#020914 72%);box-shadow:0 0 38px #008cff18,inset 0 0 40px #00bfff12}
+canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}.hud{position:absolute;left:18px;top:16px;color:#8cecff;font-size:11px;letter-spacing:.17em;z-index:3}
+.scene{position:absolute;inset:4% 3% 3%;width:94%;height:93%;overflow:visible;filter:drop-shadow(0 0 12px #31dfff88)}
+.halo{fill:none;stroke:#39dfff;stroke-width:2;opacity:.7;transform-origin:50% 37%;animation:spin 28s linear infinite}.halo2{stroke:#9beeff;stroke-dasharray:5 10;animation:spin 18s linear infinite reverse}
+.figure{fill:#48dfff;fill-opacity:.08;stroke:#72edff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#glow)}
+.wire{fill:none;stroke:#9af5ff;stroke-width:1;opacity:.7}.gold{stroke:#ffd77a;fill:none;stroke-width:3;filter:url(#goldglow)}.aura{fill:#39cfff;opacity:.07;filter:url(#glow)}
+.scan{stroke:#8df5ff;stroke-width:2;opacity:.32;animation:scan 4s ease-in-out infinite}.spark{fill:#a9f7ff;animation:twinkle 2.5s ease-in-out infinite alternate}
+.projection{fill:none;stroke:#32dfff;stroke-width:2;filter:url(#glow);transform-origin:50% 88%;animation:pulse 3s ease-in-out infinite}
+.panel{border:1px solid #5ce4ff55;border-radius:18px;padding:18px;background:#06182be8;height:max-content;box-shadow:0 0 28px #008cff15}
+h1{font-size:22px;margin:0 0 8px}.muted{color:#a8cadd;font-size:13px;line-height:1.5}
+button{width:100%;padding:12px;margin:5px 0;border:1px solid #45c9ed77;border-radius:9px;background:#0b3150;color:white;font-weight:700;cursor:pointer;transition:.2s}
+button:hover,button:focus-visible{background:#12517a;box-shadow:0 0 18px #1bcfff55;outline:none}.primary{background:linear-gradient(110deg,#126bd5,#08a7bb);border:0}
+#status{font-size:12px;color:#9feaff;min-height:42px;margin-top:12px;line-height:1.5}
+.legend{display:flex;gap:8px;align-items:center;color:#9fc4d7;font-size:11px;margin-top:12px}.dot{width:7px;height:7px;border-radius:50%;background:#43f4ff;box-shadow:0 0 10px #43f4ff}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes scan{0%,100%{transform:translateY(-110px);opacity:0}45%{opacity:.5}55%{transform:translateY(180px);opacity:.3}}@keyframes twinkle{from{opacity:.2}to{opacity:1}}@keyframes pulse{50%{opacity:.45;transform:scaleX(.94)}}@keyframes float{50%{transform:translateY(-5px)}}
+.scene .goddess{transform-origin:50% 60%;animation:float 5s ease-in-out infinite}
+@media(max-width:760px){main{grid-template-columns:1fr}.stage{height:65vh;min-height:450px}.panel{order:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"}}</script>
 </head>
 <body>
 <header>SURAKSHA IT STATION · <span>DURGA AI</span></header>
 <main>
-<section class="stage"><div class="hud">HOLOGRAPHIC AVATAR / TEN-ARM FORM</div><canvas id="view"></canvas></section>
+<section class="stage" aria-label="Animated holographic Durga illustration">
+<div class="hud">HOLOGRAPHIC AVATAR / TEN-ARM FORM</div><canvas id="stars"></canvas>
+<svg class="scene" viewBox="0 0 700 700" role="img" aria-label="Blue holographic illustration of Goddess Durga with ten arms and a lion">
+<defs>
+<filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="goldglow"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="body"><stop stop-color="#8ff7ff" stop-opacity=".35"/><stop offset="1" stop-color="#168fff" stop-opacity=".03"/></radialGradient>
+</defs>
+<g opacity=".8"><circle class="halo" cx="350" cy="265" r="205"/><circle class="halo halo2" cx="350" cy="265" r="180"/><circle class="halo" cx="350" cy="265" r="158" stroke-dasharray="2 13"/></g>
+<ellipse class="aura" cx="350" cy="365" rx="190" ry="270"/>
+<g class="goddess">
+<!-- ten graceful arms, five on each side -->
+<g class="figure">
+<path d="M320 330 Q250 245 165 175 Q143 157 126 143 M330 350 Q245 300 145 270 Q122 264 105 250 M325 375 Q235 375 145 375 Q120 375 98 390 M330 400 Q250 450 175 500 Q154 515 140 532 M340 420 Q285 510 250 565"/>
+<path d="M380 330 Q450 245 535 175 Q557 157 574 143 M370 350 Q455 300 555 270 Q578 264 595 250 M375 375 Q465 375 555 375 Q580 375 602 390 M370 400 Q450 450 525 500 Q546 515 560 532 M360 420 Q415 510 450 565"/>
+<!-- hands -->
+<g fill="#58dfff" fill-opacity=".12"><ellipse cx="126" cy="143" rx="12" ry="19"/><ellipse cx="105" cy="250" rx="12" ry="19"/><ellipse cx="98" cy="390" rx="12" ry="19"/><ellipse cx="140" cy="532" rx="12" ry="19"/><ellipse cx="250" cy="565" rx="12" ry="19"/><ellipse cx="574" cy="143" rx="12" ry="19"/><ellipse cx="595" cy="250" rx="12" ry="19"/><ellipse cx="602" cy="390" rx="12" ry="19"/><ellipse cx="560" cy="532" rx="12" ry="19"/><ellipse cx="450" cy="565" rx="12" ry="19"/></g>
+<!-- torso and sari silhouette -->
+<path d="M315 315 Q350 290 385 315 L420 470 Q400 535 350 555 Q300 535 280 470Z" fill="url(#body)"/>
+<path d="M310 330 Q350 355 390 330 M285 470 Q350 505 415 470 M300 500 Q350 545 400 500" class="wire"/>
+<!-- neck and face -->
+<path d="M333 285 L333 310 L367 310 L367 285" fill="url(#body)"/>
+<ellipse cx="350" cy="240" rx="47" ry="61" fill="url(#body)" stroke="#9cf5ff" stroke-width="2.5"/>
+<path d="M310 224 Q315 165 350 145 Q385 165 390 224 Q372 195 350 195 Q328 195 310 224Z" class="gold"/>
+<path d="M321 185 L350 112 L379 185 M330 168 L350 130 L370 168" class="gold"/>
+<path d="M328 240 Q338 233 345 240 M355 240 Q362 233 372 240 M340 264 Q350 270 360 264" class="wire"/>
+<circle cx="350" cy="251" r="4" fill="#ffd77a"/>
+<!-- crown jewels / necklace / sari lines -->
+<path d="M350 148 L350 190 M320 300 Q350 325 380 300 M305 340 Q350 380 395 340 M295 455 Q350 480 405 455" class="gold"/>
+<circle cx="350" cy="315" r="6" fill="#ffd77a"/><circle cx="350" cy="365" r="5" fill="#ffd77a"/>
+<!-- central blessing hand -->
+<path d="M294 350 Q278 330 280 305 L280 275 Q282 264 290 272 L294 296 L298 263 Q305 255 309 267 L309 296 L316 271 Q324 268 326 279 L322 315 Q319 340 306 355Z" fill="#43dfff" fill-opacity=".2" stroke="#9af5ff" stroke-width="2"/>
+<text x="302" y="322" text-anchor="middle" fill="#ffd77a" font-size="18">ॐ</text>
+</g>
+<!-- symbolic objects -->
+<g class="gold"><path d="M126 143 L126 75 M110 100 Q126 62 142 100 M114 91 L126 112 L138 91"/><circle cx="574" cy="143" r="20"/><path d="M554 143 Q574 113 594 143 Q574 173 554 143Z"/><path d="M105 250 L105 190 M90 210 L105 185 L120 210"/><path d="M595 250 Q620 220 635 245 Q620 270 595 250Z"/><path d="M98 390 L98 340 M82 355 Q98 330 114 355"/><path d="M602 390 L602 340 M586 355 Q602 330 618 355"/><path d="M140 532 Q125 505 140 485 Q155 505 140 532Z"/><path d="M560 532 L560 480 M548 495 L560 475 L572 495"/><path d="M250 565 Q230 535 250 515 Q270 535 250 565Z"/><path d="M450 565 Q430 535 450 515 Q470 535 450 565Z"/></g>
+<!-- lion companion, stylized wireframe -->
+<g class="figure" transform="translate(170 500) scale(.72)">
+<path d="M-75 25 Q-105 -35 -55 -80 Q0 -125 55 -80 Q105 -35 75 25 Q50 85 -5 80 Q-60 80 -75 25Z" fill="url(#body)"/>
+<path d="M-42 -35 Q-5 -65 35 -35 L45 20 Q0 65 -45 20Z" fill="url(#body)"/>
+<path d="M-25 -5 L-15 -10 M15 -10 L25 -5 M-8 20 Q0 28 8 20 M-12 35 L12 35" class="wire"/>
+<path d="M-70 -55 L-110 -85 M70 -55 L110 -85 M-65 45 L-90 90 M65 45 L90 90" class="gold"/>
+</g>
+</g>
+<ellipse class="projection" cx="350" cy="620" rx="245" ry="32"/><ellipse class="projection" cx="350" cy="620" rx="185" ry="20" style="animation-delay:1s"/>
+<path class="scan" d="M80 260 H620"/>
+<g><circle class="spark" cx="140" cy="210" r="3"/><circle class="spark" cx="555" cy="300" r="2"/><circle class="spark" cx="210" cy="460" r="2"/><circle class="spark" cx="500" cy="180" r="3"/><circle class="spark" cx="350" cy="90" r="2"/></g>
+</svg>
+</section>
 <aside class="panel">
-<h1>DURGA AI</h1><p class="muted">Lightweight ten-arm 3D prototype for your current Windows PC.</p>
-<button class="primary" id="standby">Standby</button>
-<button id="blessing">Blessing mode</button>
-<button id="protection">Protection mode</button>
-<button id="task">Task assigned</button>
-<p class="muted">Drag to rotate. Scroll or pinch to zoom.</p>
-<div id="status" role="status">Loading avatar…</div>
+<h1>DURGA AI</h1><p class="muted">A transparent, blue holographic assistant for SURAKSHA IT STATION.</p>
+<button class="primary" data-mode="standby">Standby</button><button data-mode="blessing">Blessing mode</button><button data-mode="protection">Protection mode</button><button data-mode="task">Task assigned</button>
+<p class="muted">The hologram floats with animated light rings, particles and scanning effects. This lightweight version is designed for your current Windows PC.</p>
+<div class="legend"><span class="dot"></span> HOLOGRAM ACTIVE</div><div id="status" role="status" aria-live="polite">DURGA AI is standing by.</div>
 </aside>
 </main>
-<script type="module">
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-const canvas=document.querySelector('#view'),status=document.querySelector('#status');
-const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x031226,.045);
-const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(0,2.0,8.8);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
-const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,2,0);controls.minDistance=5;controls.maxDistance=12;
-scene.add(new THREE.HemisphereLight(0x9beaff,0x08162a,2.1));
-const light=new THREE.PointLight(0x1a9cff,65,18);light.position.set(0,4,4);scene.add(light);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,120),new THREE.MeshBasicMaterial({color:0x28cfff,transparent:true,opacity:.38}));ring.rotation.x=Math.PI/2.3;ring.position.y=1.4;scene.add(ring);
-const particles=new THREE.Group();scene.add(particles);
-for(let i=0;i<90;i++){let p=new THREE.Mesh(new THREE.SphereGeometry(.018,6,6),new THREE.MeshBasicMaterial({color:0x70eaff,transparent:true,opacity:.55}));p.userData={a:Math.random()*Math.PI*2,r:2+Math.random()*1.5,y:Math.random()*4};particles.add(p)}
-let avatar=null,mode='standby';
-new GLTFLoader().load('/assets/durga/durga_master.glb',g=>{
- avatar=g.scene;avatar.position.y=-.05;scene.add(avatar);
- avatar.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.93;o.material.emissive=new THREE.Color(0x06345a);o.material.emissiveIntensity=.35}});
- status.textContent='Avatar loaded. Choose a mode or rotate the model.';
-},undefined,e=>{status.textContent='Model failed to load. Check the assets/durga folder.';console.error(e)});
-function setMode(m){mode=m;status.textContent=({standby:'DURGA AI is standing by.',blessing:'Blessing mode active: right palm presented in boon-giving gesture.',protection:'Protection mode active: open palm and protective aura.',task:'Task assigned: ten-arm form activated.'})[m];light.color.set(m==='protection'?0x39eaff:m==='blessing'?0x9bdcff:0x1a9cff);ring.material.opacity=m==='task'?.8:.38;ring.scale.setScalar(m==='task'?1.13:1)}
-document.querySelector('#standby').onclick=()=>setMode('standby');
-document.querySelector('#blessing').onclick=()=>setMode('blessing');
-document.querySelector('#protection').onclick=()=>setMode('protection');
-document.querySelector('#task').onclick=()=>setMode('task');
-function resize(){let w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(canvas);resize();
-const clock=new THREE.Clock();function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();ring.rotation.z+=.0015;particles.children.forEach(p=>{p.position.set(Math.cos(p.userData.a+t*.12)*p.userData.r,p.userData.y+Math.sin(t+p.userData.a)*.12,Math.sin(p.userData.a+t*.12)*p.userData.r)});if(avatar&&mode==='standby')avatar.rotation.y=Math.sin(t*.22)*.025;controls.update();renderer.render(scene,camera)}animate();
+<script>
+const canvas=document.querySelector('#stars'),ctx=canvas.getContext('2d');let w=0,h=0,stars=[];
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);w=r.width;h=r.height;canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,s:.5+Math.random()*1.5,v:.15+Math.random()*.45}))}
+function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.y-=p.v;if(p.y<0){p.y=h;p.x=Math.random()*w}ctx.fillStyle='rgba(111,232,255,.65)';ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill()}requestAnimationFrame(draw)}
+new ResizeObserver(resize).observe(canvas);resize();draw();
+const status=document.querySelector('#status'),stage=document.querySelector('.stage');
+const messages={standby:'DURGA AI is standing by and ready for your command.',blessing:'Blessing mode selected: the hologram glows warmly in gold.',protection:'Protection mode selected: the protective cyan aura is intensified.',task:'Task assigned: holographic energy rings are activated.'};
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mode;status.textContent=messages[m];document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('primary',x===b));stage.dataset.mode=m}));
 </script>
 </body></html>
