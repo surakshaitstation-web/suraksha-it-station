@@ -276,7 +276,7 @@ const key = new THREE.DirectionalLight(0xffe5c2, 2.5); key.position.set(-3,5,6);
 const rim = new THREE.PointLight(0x27cfff, 18, 14); rim.position.set(2,2,3); scene.add(rim);
 const avatarRoot = new THREE.Group(); scene.add(avatarRoot);
 let mixer = null, model = null, clips = [], currentAction = null, bones = [];
-let speaking = false, working = false;
+let speaking = false, working = false, modelBaseY = 0;
 const clock = new THREE.Clock();
 
 function collectGlbStrings(value, out = [], seen = new Set()) {
@@ -379,7 +379,7 @@ function animate() {
   const t=clock.getElapsedTime(), dt=Math.min(clock.getDelta(),.05);
   if(mixer)mixer.update(dt);
   if(model) {
-    model.position.y += Math.sin(t*1.4)*.00045;
+    model.position.y = modelBaseY + Math.sin(t*1.4)*.035;
     for(const item of bones) {
       const {bone,base,name}=item;
       bone.rotation.x=base.x; bone.rotation.y=base.y; bone.rotation.z=base.z;
