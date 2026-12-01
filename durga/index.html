@@ -317,24 +317,20 @@ async function resolveModelUrl() {
   return matches[0];
 }
 function fitModel(object) {
-  // Keep the imported rig at a stable scale, but frame it as a cinematic head-and-shoulders portrait.
+  // Frame the complete rig as a floating holographic woman, not a face-only portrait.
   object.updateMatrixWorld(true);
   const originalBox = new THREE.Box3().setFromObject(object);
   const originalSize = originalBox.getSize(new THREE.Vector3());
   const originalCenter = originalBox.getCenter(new THREE.Vector3());
   const height = Math.max(originalSize.y, originalSize.x, originalSize.z, 0.01);
-  const scale = 3.0 / height;
+  const scale = 2.65 / height;
   object.scale.setScalar(scale);
   object.position.set(-originalCenter.x * scale, -originalCenter.y * scale, -originalCenter.z * scale);
   object.updateMatrixWorld(true);
 
-  const head = bones.find(item => /head/i.test(item.name));
-  const headPoint = new THREE.Vector3(0, 1.05, 0);
-  if (head) head.bone.getWorldPosition(headPoint);
-  const lookY = headPoint.y + 0.045;
-  camera.fov = 27;
-  camera.position.set(headPoint.x, lookY + 0.015, headPoint.z + 1.55);
-  camera.lookAt(headPoint.x, lookY, headPoint.z);
+  camera.fov = 38;
+  camera.position.set(0, 0.18, 5.9);
+  camera.lookAt(0, 0.02, 0);
   camera.near = 0.05;
   camera.far = 30;
   camera.updateProjectionMatrix();
@@ -362,7 +358,7 @@ async function loadAvatar() {
       node.castShadow = false; node.frustumCulled = false;
       if (node.material) {
         const mats = Array.isArray(node.material) ? node.material : [node.material];
-        for (const mat of mats) { mat.side = THREE.DoubleSide; if (mat.transparent) mat.opacity = Math.max(mat.opacity ?? 1, .82); mat.needsUpdate = true; }
+        for (const mat of mats) { mat.side = THREE.DoubleSide; mat.transparent = true; mat.opacity = Math.min(mat.opacity ?? 1, .76); mat.depthWrite = false; if (mat.color) mat.color.lerp(new THREE.Color(0x72dfff), .16); if (mat.emissive) { mat.emissive.set(0x0876b8); mat.emissiveIntensity = Math.max(mat.emissiveIntensity || 0, .42); } mat.needsUpdate = true; }
       }
       if (node.morphTargetInfluences) node.userData.morphs = node.morphTargetDictionary || {};
     }
@@ -406,7 +402,7 @@ loadAvatar().catch(error => {
   canvas.style.display = "none";
   const fallbackCanvas = stage.querySelector("canvas:not(.durga-rig-canvas)");
   if (fallbackCanvas) { fallbackCanvas.style.display = "block"; fallbackCanvas.style.visibility = "visible"; }
-  document.getElementById("status").textContent = "● HOLOGRAM ONLINE · BUILT-IN AVATAR";
+  document.getElementById("status").textContent = "● AVATAR DOWNLOAD FAILED · FALLBACK MODE";
   document.getElementById("reply").textContent = "The optional downloadable rig could not be reached, so DURGA has switched to the built-in animated hologram. Conversation and task controls remain available.";
 });
 function resize() {
