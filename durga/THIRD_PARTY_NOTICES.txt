@@ -1,0 +1,8 @@
+DURGA AI — THIRD-PARTY ASSET NOTICE
+
+Avatar model: Female Adult 02
+Source: https://models.codelove.in/models/female-adult-02/
+Format: glTF 2.0 binary (GLB), rigged female humanoid model.
+License: MIT (as stated by the model publisher; the publisher states that the license notice is embedded in the GLB and included in its complete animation pack).
+
+The model is loaded from the publisher's public catalog at runtime. Please retain the model's embedded copyright and license metadata when using or redistributing the asset. The publisher's current license and download terms should be checked before production release.
