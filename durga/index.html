@@ -193,8 +193,15 @@ liveButton.addEventListener("click", async () => {
     return;
   }
   liveButton.disabled = true;
-  liveButton.textContent = "Connecting…";
+  liveButton.textContent = "Allow microphone…";
   try {
+    // Ask for microphone permission directly from this button click before WebRTC starts.
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Microphone access is unavailable. Open this page in Chrome over HTTPS.");
+    }
+    const micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    micStream.getTracks().forEach(track => track.stop());
+    liveButton.textContent = "Connecting to DURGA…";
     durgaConversation = await Conversation.startSession({
       agentId: DURGA_AGENT_ID,
       onConnect: () => {
@@ -209,13 +216,18 @@ liveButton.addEventListener("click", async () => {
         stageEl.classList.remove("state-speaking");
       },
       onModeChange: (event) => liveState(event.mode),
+      onStatusChange: (event) => {
+        if (event.status === "connecting") statusEl.textContent = "● CONNECTING TO DURGA…";
+        if (event.status === "connected") statusEl.textContent = "● CONNECTED · DURGA IS LISTENING";
+        if (event.status === "disconnected") statusEl.textContent = "● DISCONNECTED";
+      },
       onMessage: (message) => {
         if (message && message.message) replyEl.textContent = message.message;
       },
       onError: (error) => {
         console.error("DURGA live conversation:", error);
-        statusEl.textContent = "● CONNECTION ERROR · CHECK CONSOLE";
-        replyEl.textContent = "I could not connect just now. Please check your internet and microphone permission, then try again.";
+        statusEl.textContent = "● LIVE VOICE ERROR";
+        replyEl.textContent = "The live voice connection reported an error: " + (error?.message || String(error)) + ". Check microphone permission and the ElevenLabs agent's browser access settings.";
       }
     });
   } catch (error) {
@@ -223,7 +235,8 @@ liveButton.addEventListener("click", async () => {
     durgaConversation = null;
     liveButton.textContent = "▶ Start live conversation with DURGA";
     statusEl.textContent = "● CONNECTION FAILED";
-    replyEl.textContent = "Connection failed. Please allow microphone access and reload the page. If it continues, check the ElevenLabs agent settings.";
+    const reason = error?.message || String(error);
+    replyEl.textContent = "Could not start live conversation: " + reason + ". In Chrome, allow microphone access for surakshitstation.pages.dev, then try again. If permission is already allowed, check the ElevenLabs agent's public access and allowed domains.";
   } finally {
     liveButton.disabled = false;
   }
@@ -234,7 +247,7 @@ document.getElementById("send").addEventListener("click", async (event) => {
   const text = commandInput.value.trim();
   if (!text) return;
   commandInput.value = "";
-  try { await durgaConversation.sendUserMessage({text}); }
+  try { await durgaConversation.sendUserMessage(text); }
   catch(e) { replyEl.textContent = "I could not send that message. Please reconnect and try again."; }
 }, true);
 commandInput.addEventListener("keydown", async (event) => {
