@@ -316,12 +316,26 @@ async function resolveModelUrl() {
   return matches[0];
 }
 function fitModel(object) {
-  const box = new THREE.Box3().setFromObject(object);
-  const size = box.getSize(new THREE.Vector3());
-  const center = box.getCenter(new THREE.Vector3());
-  const scale = 3.35 / Math.max(size.y, .01);
+  // Fit the complete imported model to the actual stage bounds.
+  object.updateMatrixWorld(true);
+  const originalBox = new THREE.Box3().setFromObject(object);
+  const originalSize = originalBox.getSize(new THREE.Vector3());
+  const originalCenter = originalBox.getCenter(new THREE.Vector3());
+  const height = Math.max(originalSize.y, originalSize.x, originalSize.z, 0.01);
+  const scale = 3.55 / height;
   object.scale.setScalar(scale);
-  object.position.set(-center.x*scale, -1.52-box.min.y*scale, -center.z*scale);
+  object.position.set(-originalCenter.x * scale, -originalCenter.y * scale, -originalCenter.z * scale);
+  object.updateMatrixWorld(true);
+
+  const fittedBox = new THREE.Box3().setFromObject(object);
+  const sphere = fittedBox.getBoundingSphere(new THREE.Sphere());
+  const radius = Math.max(sphere.radius, 1);
+  camera.position.set(0, 0.05, Math.max(5.4, radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.18));
+  camera.lookAt(0, 0, 0);
+  camera.near = 0.1;
+  camera.far = camera.position.z + radius * 5;
+  camera.updateProjectionMatrix();
+  modelBaseY = 0;
 }
 function chooseClip(patterns) {
   return clips.find(c => patterns.some(p => p.test(c.name)));
@@ -338,13 +352,13 @@ async function loadAvatar() {
   const url = await resolveModelUrl();
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(url);
-  model = gltf.scene;
+  model = gltf.scene;\n  model.visible = true;
   model.traverse(node => {
     if (node.isMesh) {
       node.castShadow = false; node.frustumCulled = false;
       if (node.material) {
         const mats = Array.isArray(node.material) ? node.material : [node.material];
-        for (const mat of mats) { mat.transparent = true; mat.opacity = .88; mat.depthWrite = false; mat.side = THREE.DoubleSide; }
+        for (const mat of mats) { mat.side = THREE.DoubleSide; if (mat.transparent) mat.opacity = Math.max(mat.opacity ?? 1, .82); mat.needsUpdate = true; }
       }
       if (node.morphTargetInfluences) node.userData.morphs = node.morphTargetDictionary || {};
     }
@@ -361,7 +375,7 @@ async function loadAvatar() {
     // The model is still animated below with gentle skeletal movement if no idle clip is embedded.
   }
   document.getElementById("reply").textContent = "Free rigged 3D female avatar loaded. Live conversation, task controls and language settings are preserved.";
-  document.getElementById("status").textContent = "● RIGGED 3D AVATAR ONLINE";
+  document.getElementById("status").textContent = "● RIGGED 3D AVATAR ONLINE";\n  canvas.style.opacity = "1"; canvas.style.visibility = "visible";
 }
 loadAvatar().catch(error => {
   console.error("DURGA free 3D avatar failed to load:",error);
