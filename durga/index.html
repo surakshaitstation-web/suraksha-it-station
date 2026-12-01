@@ -25,6 +25,17 @@
 .stage.state-working .avatar-art{filter:hue-rotate(185deg) saturate(1.25) drop-shadow(0 0 20px #ffd45b) drop-shadow(0 0 45px #d68a12);}
 .stage.state-composing .avatar-art{filter:hue-rotate(75deg) saturate(1.25) drop-shadow(0 0 20px #5dff9b) drop-shadow(0 0 45px #0a9b62);}
 .stage.state-delivering .avatar-art{filter:hue-rotate(135deg) saturate(1.3) drop-shadow(0 0 20px #ff6674) drop-shadow(0 0 45px #c91535);}
+
+/* FIX: ENABLE THE LIVE THREE.JS AVATAR */
+/* The uploaded JPG is a still background asset; the animated Three.js avatar was being hidden by an earlier CSS override. */
+.stage canvas{visibility:visible!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;z-index:2!important;display:block!important}
+.stage .avatar-art{display:none!important}
+.stage .holo-props{z-index:4!important}
+.stage .tag{z-index:5!important}
+.stage.state-speaking canvas{filter:drop-shadow(0 0 10px rgba(65,220,255,.5))}
+.stage.state-working canvas{filter:drop-shadow(0 0 12px rgba(255,190,55,.55))}
+.stage.state-composing canvas{filter:drop-shadow(0 0 12px rgba(60,255,145,.5))}
+.stage.state-delivering canvas{filter:drop-shadow(0 0 12px rgba(255,65,90,.55))}
 </style></head><body><header>SURAKSHA IT STATION · <span>DURGA AI</span></header><main><section class="stage" id="stage"><div class="tag" id="tag">DURGA AI · BLUE HOLOGRAM / STANDBY</div><img class="avatar-art" src="durga-ai-avatar.jpg" alt="DURGA AI goddess hologram: ten-armed Durga with crown, sari, symbolic weapons, blessing hand and lion companion"><div class="holo-props" aria-hidden="true"><div class="holo-globe"><span class="globe-equator"></span></div><div class="holo-wand"></div><div class="speech-wave"></div><div class="speech-wave wave-two"></div><div class="speech-wave wave-three"></div></div></section><aside class="panel"><h1>DURGA AI</h1><p class="sub">Human-inspired animated 3D holographic assistant.</p><div class="actions"><button id="standby" class="active">◉ Standby · Two hands</button><button id="task">✦ Assign task · Ten arms</button><button id="bless">✋ Blessing mode</button><button id="protect">◇ Protection mode</button></div><div class="status" id="status">● 3D HOLOGRAM ONLINE · STANDBY</div><div class="command"><input id="cmd" placeholder="Type a command…" aria-label="Type a command"><button class="send" id="send">Send</button></div><label class="hint" for="language">Conversation language</label><select id="language" style="width:100%;background:#03111f;border:1px solid #23627e;color:white;border-radius:10px;padding:11px"><option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="bn-IN">বাংলা (Bengali)</option></select><button class="mic" id="mic">🎙 Speak one command</button><button class="mic" id="handsfree">◎ Enable hands-free conversation</button><div class="hint">Hands-free mode listens while this page remains open. You can stop it at any time.</div><div class="reply" id="reply" aria-live="polite">Namaste. I am DURGA AI. Choose English, Hindi or Bengali, then speak or type.</div><div class="hint">Try “assign task”, “standby”, “blessing”, “protection”, “what can you do?” Voice recognition requires microphone permission. Multilingual speech support depends on browser/OS language services. A connected AI service is required for open-ended conversation.</div></aside></main>
 <section class="workspace" aria-label="DURGA AI task workspace"><div class="workspace-shell">
 <h2>Mission & Task Control Centre</h2>
