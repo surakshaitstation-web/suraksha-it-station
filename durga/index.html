@@ -43,7 +43,51 @@
 .stage.state-speaking .avatar-art{opacity:.98!important;animation:durgaSpeaking 1.35s ease-in-out infinite!important;filter:drop-shadow(0 0 20px #65eaff) drop-shadow(0 0 52px #087acb)!important}
 @keyframes durgaIdleFloat{0%,100%{transform:scale(1) translateY(0);opacity:.78}50%{transform:scale(1.012) translateY(-5px);opacity:.9}}
 @keyframes durgaSpeaking{0%,100%{transform:scale(1) translateY(0);opacity:.88}50%{transform:scale(1.018) translateY(-4px);opacity:1}}
-</style></head><body><header>SURAKSHA IT STATION · <span>DURGA AI</span></header><main><section class="stage" id="stage"><div class="tag" id="tag">DURGA AI · BLUE HOLOGRAM / STANDBY</div><img class="avatar-art" src="durga-ai-avatar.jpg" alt="DURGA AI goddess hologram: ten-armed Durga with crown, sari, symbolic weapons, blessing hand and lion companion"><div class="holo-props" aria-hidden="true"><div class="holo-globe"><span class="globe-equator"></span></div><div class="holo-wand"></div><div class="speech-wave"></div><div class="speech-wave wave-two"></div><div class="speech-wave wave-three"></div></div></section><aside class="panel"><h1>DURGA AI</h1><p class="sub">Human-inspired animated 3D holographic assistant.</p><div class="actions"><button id="standby" class="active">◉ Standby · Two hands</button><button id="task">✦ Assign task · Ten arms</button><button id="bless">✋ Blessing mode</button><button id="protect">◇ Protection mode</button></div><div class="status" id="status">● 3D HOLOGRAM ONLINE · STANDBY</div><div class="command"><input id="cmd" placeholder="Type a command…" aria-label="Type a command"><button class="send" id="send">Send</button></div><label class="hint" for="language">Conversation language</label><select id="language" style="width:100%;background:#03111f;border:1px solid #23627e;color:white;border-radius:10px;padding:11px"><option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="bn-IN">বাংলা (Bengali)</option></select><button class="mic" id="liveConversation">▶ Start live conversation with DURGA</button><button class="mic" id="mic">🎙 Speak one command (legacy)</button><button class="mic" id="handsfree">◎ Enable hands-free conversation</button><div class="hint">Live conversation uses ElevenLabs speech recognition and female voice. Click Start once, allow microphone access, and speak naturally; click again to end the session.</div><div class="reply" id="reply" aria-live="polite">Namaste. I am DURGA AI. Choose English, Hindi or Bengali, then speak or type.</div><div class="hint">Try “assign task”, “standby”, “blessing”, “protection”, “what can you do?” Voice recognition requires microphone permission. Multilingual speech support depends on browser/OS language services. A connected AI service is required for open-ended conversation.</div></aside></main>
+</style>
+<style id="durga-human-avatar-final">
+/* Final avatar override: the supplied female hologram is the visual avatar.
+   Disable the old procedural mannequin so it cannot cover the human image. */
+#stage canvas { display:none !important; visibility:hidden !important; }
+#stage > .avatar-art {
+  display:block !important; visibility:visible !important;
+  position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important;
+  object-fit:cover !important; object-position:center 38% !important;
+  z-index:0 !important; opacity:.82 !important;
+  mix-blend-mode:screen !important; pointer-events:none !important;
+  transform-origin:50% 58%;
+  filter:drop-shadow(0 0 15px rgba(50,205,255,.85)) drop-shadow(0 0 38px rgba(0,120,220,.55)) !important;
+  animation:durgaHumanIdle 5s ease-in-out infinite !important;
+}
+#stage.state-speaking > .avatar-art {
+  opacity:.98 !important;
+  animation:durgaHumanSpeak 1.7s ease-in-out infinite !important;
+  filter:drop-shadow(0 0 22px rgba(90,230,255,.95)) drop-shadow(0 0 55px rgba(0,130,255,.7)) !important;
+}
+#stage.state-working > .avatar-art {
+  filter:sepia(.28) saturate(1.65) hue-rotate(350deg) drop-shadow(0 0 24px #ffc34b) !important;
+}
+#stage.state-composing > .avatar-art {
+  filter:hue-rotate(65deg) saturate(1.45) drop-shadow(0 0 24px #45ff9b) !important;
+}
+#stage.state-delivering > .avatar-art {
+  filter:hue-rotate(305deg) saturate(1.55) drop-shadow(0 0 25px #ff526c) !important;
+}
+#stage .holo-props { z-index:4 !important; }
+#stage .tag { z-index:5 !important; }
+@keyframes durgaHumanIdle {
+  0%,100% { transform:translateY(0) scale(1); opacity:.78; }
+  50% { transform:translateY(-6px) scale(1.012); opacity:.9; }
+}
+@keyframes durgaHumanSpeak {
+  0%,100% { transform:translateY(0) scale(1); opacity:.88; }
+  50% { transform:translateY(-4px) scale(1.018); opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  #stage > .avatar-art { animation:none !important; }
+}
+</style>
+</head><body><header>SURAKSHA IT STATION · <span>DURGA AI</span></header><main><section class="stage" id="stage"><div class="tag" id="tag">DURGA AI · BLUE HOLOGRAM / STANDBY</div><img class="avatar-art" src="durga-ai-avatar.jpg" alt="DURGA AI goddess hologram: ten-armed Durga with crown, sari, symbolic weapons, blessing hand and lion companion"><div class="holo-props" aria-hidden="true"><div class="holo-globe"><span class="globe-equator"></span></div><div class="holo-wand"></div><div class="speech-wave"></div><div class="speech-wave wave-two"></div><div class="speech-wave wave-three"></div></div></section><aside class="panel"><h1>DURGA AI</h1><p class="sub">Human-inspired animated 3D holographic assistant.</p><div class="actions"><button id="standby" class="active">◉ Standby · Two hands</button><button id="task">✦ Assign task · Ten arms</button><button id="bless">✋ Blessing mode</button><button id="protect">◇ Protection mode</button></div><div class="status" id="status">● 3D HOLOGRAM ONLINE · STANDBY</div><div class="command"><input id="cmd" placeholder="Type a command…" aria-label="Type a command"><button class="send" id="send">Send</button></div><label class="hint" for="language">Conversation language</label><select id="language" style="width:100%;background:#03111f;border:1px solid #23627e;color:white;border-radius:10px;padding:11px"><option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="bn-IN">বাংলা (Bengali)</option></select><button class="mic" id="liveConversation">▶ Start live conversation with DURGA</button><button class="mic" id="mic">🎙 Speak one command (legacy)</button><button class="mic" id="handsfree">◎ Enable hands-free conversation</button><div class="hint">Live conversation uses ElevenLabs speech recognition and female voice. Click Start once, allow microphone access, and speak naturally; click again to end the session.</div><div class="reply" id="reply" aria-live="polite">Namaste. I am DURGA AI. Choose English, Hindi or Bengali, then speak or type.</div><div class="hint">Try “assign task”, “standby”, “blessing”, “protection”, “what can you do?” Voice recognition requires microphone permission. Multilingual speech support depends on browser/OS language services. A connected AI service is required for open-ended conversation.</div></aside></main>
 <section class="workspace" aria-label="DURGA AI task workspace"><div class="workspace-shell">
 <h2>Mission & Task Control Centre</h2>
 <p class="workspace-note">Assign work to DURGA AI and organise your business workflows. Tasks are saved in this browser on this device.</p>
