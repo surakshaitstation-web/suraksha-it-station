@@ -420,4 +420,27 @@ window.addEventListener("durga-avatar-speaking",e=>{speaking=!!e.detail; if(spea
 window.addEventListener("durga-avatar-working",e=>{working=!!e.detail; if(working)playClip([/thoughtful/i,/work/i,/idle/i]);else playClip([/idle/i,/stand/i]);});
 </script>
 
+
+<style id="durga-avatar-safe-fallback">
+/* Keep the uploaded human hologram visible whenever the optional remote GLB rig fails. */
+#stage > canvas:not(.durga-rig-canvas) { display:none !important; visibility:hidden !important; }
+#stage > img.avatar-art {
+  display:block !important; visibility:visible !important;
+  position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important;
+  object-fit:contain !important; object-position:center 45% !important;
+  z-index:1 !important; opacity:.88 !important;
+  mix-blend-mode:screen !important; pointer-events:none !important;
+  animation:durgaHumanIdle 5s ease-in-out infinite !important;
+}
+#stage > canvas.durga-rig-canvas {
+  display:block !important; visibility:visible !important;
+  position:absolute !important; inset:0 !important;
+  width:100% !important; height:100% !important;
+  z-index:2 !important; pointer-events:none !important;
+}
+#stage.rig-loaded > img.avatar-art { opacity:0 !important; }
+#stage .holo-props { z-index:4 !important; }
+#stage .tag { z-index:5 !important; }
+</style>
 </body></html>
