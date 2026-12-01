@@ -317,7 +317,7 @@ async function resolveModelUrl() {
   return matches[0];
 }
 function fitModel(object) {
-  // Fit the complete imported model to the actual stage bounds.
+  // Keep the imported rig at a stable scale, but frame it as a cinematic head-and-shoulders portrait.
   object.updateMatrixWorld(true);
   const originalBox = new THREE.Box3().setFromObject(object);
   const originalSize = originalBox.getSize(new THREE.Vector3());
@@ -328,15 +328,16 @@ function fitModel(object) {
   object.position.set(-originalCenter.x * scale, -originalCenter.y * scale, -originalCenter.z * scale);
   object.updateMatrixWorld(true);
 
-  const fittedBox = new THREE.Box3().setFromObject(object);
-  const sphere = fittedBox.getBoundingSphere(new THREE.Sphere());
-  const radius = Math.max(sphere.radius, 1);
-  camera.position.set(0, 0.05, Math.max(5.4, radius / Math.sin(THREE.MathUtils.degToRad(camera.fov * 0.5)) * 1.18));
-  camera.lookAt(0, 0, 0);
-  camera.near = 0.1;
-  camera.far = camera.position.z + radius * 5;
+  const head = bones.find(item => /head/i.test(item.name));
+  const headPoint = new THREE.Vector3(0, 1.05, 0);
+  if (head) head.bone.getWorldPosition(headPoint);
+  const lookY = headPoint.y + 0.045;
+  camera.fov = 27;
+  camera.position.set(headPoint.x, lookY + 0.015, headPoint.z + 1.55);
+  camera.lookAt(headPoint.x, lookY, headPoint.z);
+  camera.near = 0.05;
+  camera.far = 30;
   camera.updateProjectionMatrix();
-  // Preserve the vertical centering offset; the idle animation must not reset it.
   modelBaseY = object.position.y;
 }
 function chooseClip(patterns) {
@@ -372,6 +373,22 @@ async function loadAvatar() {
   });
   fitModel(model);
   avatarRoot.add(model);
+
+  // Add restrained Indian-inspired forehead jewellery to the rig's head bone when available.
+  const headRig = bones.find(item => /head/i.test(item.name));
+  if (headRig) {
+    const ornament = new THREE.Group();
+    const gold = new THREE.MeshStandardMaterial({color:0xd7a83e,metalness:.78,roughness:.28,emissive:0x6b3b08,emissiveIntensity:.22});
+    const red = new THREE.MeshStandardMaterial({color:0xb51f3b,metalness:.22,roughness:.35,emissive:0x3d0712,emissiveIntensity:.25});
+    const setting = new THREE.Mesh(new THREE.SphereGeometry(.033,16,12),gold);
+    const bindi = new THREE.Mesh(new THREE.SphereGeometry(.019,16,12),red);
+    setting.position.set(0,.105,.105); bindi.position.set(0,.108,.137);
+    ornament.add(setting,bindi);
+    const tikka = new THREE.Mesh(new THREE.SphereGeometry(.014,12,10),gold);
+    tikka.position.set(0,.16,.105); ornament.add(tikka);
+    headRig.bone.add(ornament);
+  }
+
   clips = gltf.animations || [];
   mixer = new THREE.AnimationMixer(model);
   if (!playClip([/idle/i,/stand/i])) {
@@ -413,6 +430,16 @@ function animate() {
     }
     if(speaking && mixer && !clips.some(c=>/talk|speak|conversation/i.test(c.name))) playClip([/talk/i,/speak/i,/conversation/i]);
     else if(!speaking && mixer && currentAction && /talk|speak|conversation/i.test(currentAction.getClip().name)) playClip([/idle/i,/stand/i]);
+    // Animate available jaw/lip blendshapes in time with the live voice.
+    model.traverse(node => {
+      if (!node.isMesh || !node.morphTargetInfluences || !node.morphTargetDictionary) return;
+      for (const [name,index] of Object.entries(node.morphTargetDictionary)) {
+        if (/jawopen|mouthopen|viseme_aa|viseme_oh|mouth_open/i.test(name)) {
+          const target = speaking ? .12 + Math.abs(Math.sin(t*7.2))*.34 : 0;
+          node.morphTargetInfluences[index] = THREE.MathUtils.lerp(node.morphTargetInfluences[index] || 0,target,.38);
+        }
+      }
+    });
   }
   renderer.render(scene,camera);
 }
