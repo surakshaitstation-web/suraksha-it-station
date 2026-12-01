@@ -258,226 +258,33 @@ commandInput.addEventListener("keydown", async (event) => {
 });
 </script>
 
-<style id="durga-rigged-avatar-v1">
-/* Free rigged female GLB avatar layer. Keep existing task controls, audio and task API. */
-#stage.rig-loaded > canvas:not(.durga-rig-canvas) { display:none !important; visibility:hidden !important; }
-#stage > .avatar-art { display:none !important; }
-#stage > .durga-rig-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:2; pointer-events:none; }
-#stage .holo-props { z-index:4 !important; }
-#stage .tag { z-index:5 !important; }
-#stage.state-speaking > .durga-rig-canvas { filter:drop-shadow(0 0 15px rgba(60,220,255,.8)); }
-#stage.state-working > .durga-rig-canvas { filter:drop-shadow(0 0 18px rgba(255,190,55,.9)) sepia(.18); }
-#stage.state-composing > .durga-rig-canvas { filter:drop-shadow(0 0 18px rgba(60,255,145,.8)) hue-rotate(35deg); }
-#stage.state-delivering > .durga-rig-canvas { filter:drop-shadow(0 0 18px rgba(255,65,90,.85)) hue-rotate(300deg); }
-</style>
-<script type="module" id="DURGA_RIGGED_FREE_AVATAR_V1">
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
-import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js";
-import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js";
 
-const stage = document.getElementById("stage");
-const canvas = document.createElement("canvas");
-canvas.className = "durga-rig-canvas";
-stage.appendChild(canvas);
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
-camera.position.set(0, 1.35, 8.7);
-const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-scene.add(new THREE.HemisphereLight(0xb9edff, 0x15243b, 2.1));
-const key = new THREE.DirectionalLight(0xffe5c2, 2.5); key.position.set(-3,5,6); scene.add(key);
-const rim = new THREE.PointLight(0x27cfff, 18, 14); rim.position.set(2,2,3); scene.add(rim);
-const avatarRoot = new THREE.Group(); scene.add(avatarRoot);
-let mixer = null, model = null, clips = [], currentAction = null, bones = [];
-let speaking = false, working = false, modelBaseY = 0;
-const clock = new THREE.Clock();
-
-function collectGlbStrings(value, out = [], seen = new Set()) {
-  if (!value || typeof value !== "object" || seen.has(value)) return out;
-  seen.add(value);
-  if (Array.isArray(value)) { for (const v of value) collectGlbStrings(v,out,seen); return out; }
-  for (const [k,v] of Object.entries(value)) {
-    if (typeof v === "string" && /\.glb(?:[?#].*)?$/i.test(v)) out.push(v);
-    else if (v && typeof v === "object") collectGlbStrings(v,out,seen);
-  }
-  return out;
-}
-function findTarget(value, seen = new Set()) {
-  if (!value || typeof value !== "object" || seen.has(value)) return null;
-  seen.add(value);
-  if (Array.isArray(value)) { for (const v of value) { const hit=findTarget(v,seen); if(hit)return hit; } return null; }
-  const label = [value.name,value.title,value.slug,value.id,value.model].filter(x=>typeof x==="string").join(" ").toLowerCase();
-  if (label.includes("female adult 02") || label.includes("female-adult-02")) return value;
-  for (const v of Object.values(value)) if(v && typeof v==="object"){const hit=findTarget(v,seen);if(hit)return hit;}
-  return null;
-}
-async function resolveModelUrl() {
-  const catalogUrl = "https://models.codelove.in/catalog.json";
-  try {
-    const catalog = await fetch(catalogUrl,{mode:"cors"}).then(r=>{if(!r.ok)throw Error("catalog unavailable");return r.json();});
-    const target = findTarget(catalog);
-    if (target) {
-      const paths = collectGlbStrings(target);
-      if (paths.length) return new URL(paths[0], catalogUrl).href;
-    }
-  } catch(e) { console.warn("DURGA avatar catalog lookup:",e); }
-  // Resolve the actual download URL from the model's published page rather than guessing a file path.
-  const page = "https://models.codelove.in/models/female-adult-02/";
-  const html = await fetch(page,{mode:"cors"}).then(r=>{if(!r.ok)throw Error("model page unavailable");return r.text();});
-  const matches = [...html.matchAll(/(?:href|src)=["']([^"']+\\.glb(?:\?[^"']*)?)["']/gi)].map(m=>new URL(m[1],page).href);
-  if (!matches.length) throw Error("Could not locate the published GLB download link.");
-  return matches[0];
-}
-function fitModel(object) {
-  // Frame the complete rig as a floating holographic woman, not a face-only portrait.
-  object.updateMatrixWorld(true);
-  const originalBox = new THREE.Box3().setFromObject(object);
-  const originalSize = originalBox.getSize(new THREE.Vector3());
-  const originalCenter = originalBox.getCenter(new THREE.Vector3());
-  const height = Math.max(originalSize.y, originalSize.x, originalSize.z, 0.01);
-  const scale = 2.65 / height;
-  object.scale.setScalar(scale);
-  object.position.set(-originalCenter.x * scale, -originalCenter.y * scale, -originalCenter.z * scale);
-  object.updateMatrixWorld(true);
-
-  camera.fov = 38;
-  camera.position.set(0, 0.18, 5.9);
-  camera.lookAt(0, 0.02, 0);
-  camera.near = 0.05;
-  camera.far = 30;
-  camera.updateProjectionMatrix();
-  modelBaseY = object.position.y;
-}
-function chooseClip(patterns) {
-  return clips.find(c => patterns.some(p => p.test(c.name)));
-}
-function playClip(patterns) {
-  if (!mixer) return false;
-  const clip = chooseClip(patterns);
-  if (!clip) return false;
-  const next = mixer.clipAction(clip);
-  if (currentAction && currentAction !== next) currentAction.fadeOut(.25);
-  next.reset().fadeIn(.25).play(); currentAction = next; return true;
-}
-async function loadAvatar() {
-  const url = await resolveModelUrl();
-  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const gltf = await loader.loadAsync(url);
-  model = gltf.scene;
-  model.visible = true;
-  model.traverse(node => {
-    if (node.isMesh) {
-      node.castShadow = false; node.frustumCulled = false;
-      if (node.material) {
-        const mats = Array.isArray(node.material) ? node.material : [node.material];
-        for (const mat of mats) { mat.side = THREE.DoubleSide; mat.transparent = true; mat.opacity = Math.min(mat.opacity ?? 1, .76); mat.depthWrite = false; if (mat.color) mat.color.lerp(new THREE.Color(0x72dfff), .16); if (mat.emissive) { mat.emissive.set(0x0876b8); mat.emissiveIntensity = Math.max(mat.emissiveIntensity || 0, .42); } mat.needsUpdate = true; }
-      }
-      if (node.morphTargetInfluences) node.userData.morphs = node.morphTargetDictionary || {};
-    }
-    if (node.isBone) {
-      const n = (node.name || "").toLowerCase();
-      if (/head|neck|spine|upperarm|lowerarm|forearm|hand|shoulder/i.test(n)) bones.push({bone:node,base:node.rotation.clone(),name:n});
-    }
-  });
-  fitModel(model);
-  avatarRoot.add(model);
-
-  // Add restrained Indian-inspired forehead jewellery to the rig's head bone when available.
-  const headRig = bones.find(item => /head/i.test(item.name));
-  if (headRig) {
-    const ornament = new THREE.Group();
-    const gold = new THREE.MeshStandardMaterial({color:0xd7a83e,metalness:.78,roughness:.28,emissive:0x6b3b08,emissiveIntensity:.22});
-    const red = new THREE.MeshStandardMaterial({color:0xb51f3b,metalness:.22,roughness:.35,emissive:0x3d0712,emissiveIntensity:.25});
-    const setting = new THREE.Mesh(new THREE.SphereGeometry(.033,16,12),gold);
-    const bindi = new THREE.Mesh(new THREE.SphereGeometry(.019,16,12),red);
-    setting.position.set(0,.105,.105); bindi.position.set(0,.108,.137);
-    ornament.add(setting,bindi);
-    const tikka = new THREE.Mesh(new THREE.SphereGeometry(.014,12,10),gold);
-    tikka.position.set(0,.16,.105); ornament.add(tikka);
-    headRig.bone.add(ornament);
-  }
-
-  clips = gltf.animations || [];
-  mixer = new THREE.AnimationMixer(model);
-  if (!playClip([/idle/i,/stand/i])) {
-    // The model is still animated below with gentle skeletal movement if no idle clip is embedded.
-  }
-  document.getElementById("reply").textContent = "Free rigged 3D female avatar loaded. Live conversation, task controls and language settings are preserved.";
-  document.getElementById("status").textContent = "● RIGGED 3D AVATAR ONLINE";
-  stage.classList.add("rig-loaded");
-  canvas.style.opacity = "1"; canvas.style.visibility = "visible";
-}
-loadAvatar().catch(error => {
-  console.error("DURGA free 3D avatar failed to load:",error);
-  // Never leave the stage empty: restore the built-in animated Three.js humanoid scene.
-  stage.classList.remove("rig-loaded");
-  canvas.style.display = "none";
-  const fallbackCanvas = stage.querySelector("canvas:not(.durga-rig-canvas)");
-  if (fallbackCanvas) { fallbackCanvas.style.display = "block"; fallbackCanvas.style.visibility = "visible"; }
-  document.getElementById("status").textContent = "● AVATAR DOWNLOAD FAILED · FALLBACK MODE";
-  document.getElementById("reply").textContent = "The optional downloadable rig could not be reached, so DURGA has switched to the built-in animated hologram. Conversation and task controls remain available.";
-});
-function resize() {
-  const w=stage.clientWidth,h=stage.clientHeight;
-  if(!w||!h)return;
-  camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h,false);
-}
-new ResizeObserver(resize).observe(stage); resize();
-function animate() {
-  requestAnimationFrame(animate);
-  const t=clock.getElapsedTime(), dt=Math.min(clock.getDelta(),.05);
-  if(mixer)mixer.update(dt);
-  if(model) {
-    model.position.y = modelBaseY + Math.sin(t*1.4)*.035;
-    for(const item of bones) {
-      const {bone,base,name}=item;
-      bone.rotation.x=base.x; bone.rotation.y=base.y; bone.rotation.z=base.z;
-      if(/head|neck/i.test(name)) { bone.rotation.y += Math.sin(t*.8)*.035; if(speaking)bone.rotation.x += Math.sin(t*5)*.035; }
-      if(/upperarm|shoulder/i.test(name)) { bone.rotation.z += Math.sin(t*(speaking?3.4:1.1))* (speaking?.055:.018); }
-      if(/forearm|lowerarm|hand/i.test(name) && speaking) bone.rotation.x += Math.sin(t*4+name.length)*.045;
-    }
-    if(speaking && mixer && !clips.some(c=>/talk|speak|conversation/i.test(c.name))) playClip([/talk/i,/speak/i,/conversation/i]);
-    else if(!speaking && mixer && currentAction && /talk|speak|conversation/i.test(currentAction.getClip().name)) playClip([/idle/i,/stand/i]);
-    // Animate available jaw/lip blendshapes in time with the live voice.
-    model.traverse(node => {
-      if (!node.isMesh || !node.morphTargetInfluences || !node.morphTargetDictionary) return;
-      for (const [name,index] of Object.entries(node.morphTargetDictionary)) {
-        if (/jawopen|mouthopen|viseme_aa|viseme_oh|mouth_open/i.test(name)) {
-          const target = speaking ? .12 + Math.abs(Math.sin(t*7.2))*.34 : 0;
-          node.morphTargetInfluences[index] = THREE.MathUtils.lerp(node.morphTargetInfluences[index] || 0,target,.38);
-        }
-      }
-    });
-  }
-  renderer.render(scene,camera);
-}
-animate();
-window.addEventListener("durga-avatar-speaking",e=>{speaking=!!e.detail; if(speaking)playClip([/talk/i,/speak/i,/conversation/i]);else playClip([/idle/i,/stand/i]);});
-window.addEventListener("durga-avatar-working",e=>{working=!!e.detail; if(working)playClip([/thoughtful/i,/work/i,/idle/i]);else playClip([/idle/i,/stand/i]);});
-</script>
-
-
-<style id="durga-avatar-safe-fallback">
-/* Keep the uploaded human hologram visible whenever the optional remote GLB rig fails. */
-#stage > canvas:not(.durga-rig-canvas) { display:none !important; visibility:hidden !important; }
+<style id="durga-restore-female-hologram">
+/* Restore the supplied full-scene female hologram. Disable the experimental 3D mannequin/rig layer. */
+#stage > canvas { display:none !important; visibility:hidden !important; }
 #stage > img.avatar-art {
   display:block !important; visibility:visible !important;
   position:absolute !important; inset:0 !important;
   width:100% !important; height:100% !important;
-  object-fit:contain !important; object-position:center 45% !important;
-  z-index:1 !important; opacity:.88 !important;
+  object-fit:cover !important; object-position:center 45% !important;
+  z-index:1 !important; opacity:.9 !important;
   mix-blend-mode:screen !important; pointer-events:none !important;
+  filter:drop-shadow(0 0 16px rgba(50,205,255,.8)) drop-shadow(0 0 38px rgba(0,120,220,.5)) !important;
   animation:durgaHumanIdle 5s ease-in-out infinite !important;
 }
-#stage > canvas.durga-rig-canvas {
-  display:block !important; visibility:visible !important;
-  position:absolute !important; inset:0 !important;
-  width:100% !important; height:100% !important;
-  z-index:2 !important; pointer-events:none !important;
+#stage.state-speaking > img.avatar-art {
+  opacity:1 !important;
+  animation:durgaHumanSpeak 1.7s ease-in-out infinite !important;
 }
-#stage.rig-loaded > img.avatar-art { opacity:0 !important; }
 #stage .holo-props { z-index:4 !important; }
 #stage .tag { z-index:5 !important; }
+@keyframes durgaHumanIdle {
+  0%,100% { transform:translateY(0) scale(1); opacity:.84; }
+  50% { transform:translateY(-5px) scale(1.012); opacity:.94; }
+}
+@keyframes durgaHumanSpeak {
+  0%,100% { transform:translateY(0) scale(1); }
+  50% { transform:translateY(-4px) scale(1.018); }
+}
 </style>
 </body></html>
