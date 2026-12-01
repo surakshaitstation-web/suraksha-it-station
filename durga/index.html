@@ -323,7 +323,7 @@ function fitModel(object) {
   const originalSize = originalBox.getSize(new THREE.Vector3());
   const originalCenter = originalBox.getCenter(new THREE.Vector3());
   const height = Math.max(originalSize.y, originalSize.x, originalSize.z, 0.01);
-  const scale = 3.55 / height;
+  const scale = 3.0 / height;
   object.scale.setScalar(scale);
   object.position.set(-originalCenter.x * scale, -originalCenter.y * scale, -originalCenter.z * scale);
   object.updateMatrixWorld(true);
@@ -336,7 +336,8 @@ function fitModel(object) {
   camera.near = 0.1;
   camera.far = camera.position.z + radius * 5;
   camera.updateProjectionMatrix();
-  modelBaseY = 0;
+  // Preserve the vertical centering offset; the idle animation must not reset it.
+  modelBaseY = object.position.y;
 }
 function chooseClip(patterns) {
   return clips.find(c => patterns.some(p => p.test(c.name)));
