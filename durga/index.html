@@ -36,7 +36,7 @@
 .stage.state-working canvas{filter:drop-shadow(0 0 12px rgba(255,190,55,.55))}
 .stage.state-composing canvas{filter:drop-shadow(0 0 12px rgba(60,255,145,.5))}
 .stage.state-delivering canvas{filter:drop-shadow(0 0 12px rgba(255,65,90,.55))}
-</style></head><body><header>SURAKSHA IT STATION · <span>DURGA AI</span></header><main><section class="stage" id="stage"><div class="tag" id="tag">DURGA AI · BLUE HOLOGRAM / STANDBY</div><img class="avatar-art" src="durga-ai-avatar.jpg" alt="DURGA AI goddess hologram: ten-armed Durga with crown, sari, symbolic weapons, blessing hand and lion companion"><div class="holo-props" aria-hidden="true"><div class="holo-globe"><span class="globe-equator"></span></div><div class="holo-wand"></div><div class="speech-wave"></div><div class="speech-wave wave-two"></div><div class="speech-wave wave-three"></div></div></section><aside class="panel"><h1>DURGA AI</h1><p class="sub">Human-inspired animated 3D holographic assistant.</p><div class="actions"><button id="standby" class="active">◉ Standby · Two hands</button><button id="task">✦ Assign task · Ten arms</button><button id="bless">✋ Blessing mode</button><button id="protect">◇ Protection mode</button></div><div class="status" id="status">● 3D HOLOGRAM ONLINE · STANDBY</div><div class="command"><input id="cmd" placeholder="Type a command…" aria-label="Type a command"><button class="send" id="send">Send</button></div><label class="hint" for="language">Conversation language</label><select id="language" style="width:100%;background:#03111f;border:1px solid #23627e;color:white;border-radius:10px;padding:11px"><option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="bn-IN">বাংলা (Bengali)</option></select><button class="mic" id="mic">🎙 Speak one command</button><button class="mic" id="handsfree">◎ Enable hands-free conversation</button><div class="hint">Hands-free mode listens while this page remains open. You can stop it at any time.</div><div class="reply" id="reply" aria-live="polite">Namaste. I am DURGA AI. Choose English, Hindi or Bengali, then speak or type.</div><div class="hint">Try “assign task”, “standby”, “blessing”, “protection”, “what can you do?” Voice recognition requires microphone permission. Multilingual speech support depends on browser/OS language services. A connected AI service is required for open-ended conversation.</div></aside></main>
+</style></head><body><header>SURAKSHA IT STATION · <span>DURGA AI</span></header><main><section class="stage" id="stage"><div class="tag" id="tag">DURGA AI · BLUE HOLOGRAM / STANDBY</div><img class="avatar-art" src="durga-ai-avatar.jpg" alt="DURGA AI goddess hologram: ten-armed Durga with crown, sari, symbolic weapons, blessing hand and lion companion"><div class="holo-props" aria-hidden="true"><div class="holo-globe"><span class="globe-equator"></span></div><div class="holo-wand"></div><div class="speech-wave"></div><div class="speech-wave wave-two"></div><div class="speech-wave wave-three"></div></div></section><aside class="panel"><h1>DURGA AI</h1><p class="sub">Human-inspired animated 3D holographic assistant.</p><div class="actions"><button id="standby" class="active">◉ Standby · Two hands</button><button id="task">✦ Assign task · Ten arms</button><button id="bless">✋ Blessing mode</button><button id="protect">◇ Protection mode</button></div><div class="status" id="status">● 3D HOLOGRAM ONLINE · STANDBY</div><div class="command"><input id="cmd" placeholder="Type a command…" aria-label="Type a command"><button class="send" id="send">Send</button></div><label class="hint" for="language">Conversation language</label><select id="language" style="width:100%;background:#03111f;border:1px solid #23627e;color:white;border-radius:10px;padding:11px"><option value="en-IN">English</option><option value="hi-IN">हिन्दी (Hindi)</option><option value="bn-IN">বাংলা (Bengali)</option></select><button class="mic" id="liveConversation">▶ Start live conversation with DURGA</button><button class="mic" id="mic">🎙 Speak one command (legacy)</button><button class="mic" id="handsfree">◎ Enable hands-free conversation</button><div class="hint">Live conversation uses ElevenLabs speech recognition and female voice. Click Start once, allow microphone access, and speak naturally; click again to end the session.</div><div class="reply" id="reply" aria-live="polite">Namaste. I am DURGA AI. Choose English, Hindi or Bengali, then speak or type.</div><div class="hint">Try “assign task”, “standby”, “blessing”, “protection”, “what can you do?” Voice recognition requires microphone permission. Multilingual speech support depends on browser/OS language services. A connected AI service is required for open-ended conversation.</div></aside></main>
 <section class="workspace" aria-label="DURGA AI task workspace"><div class="workspace-shell">
 <h2>Mission & Task Control Centre</h2>
 <p class="workspace-note">Assign work to DURGA AI and organise your business workflows. Tasks are saved in this browser on this device.</p>
@@ -115,4 +115,79 @@ syncTasks();
 
 function resize(){let w=host.clientWidth,h=host.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h)}new ResizeObserver(resize).observe(host);
 function animate(){requestAnimationFrame(animate);let t=clock.getElapsedTime();avatar.position.y=Math.sin(t*1.25)*.045;avatar.rotation.y=Math.sin(t*.25)*.055;halo.rotation.z=t*.08;globe.rotation.y=t*.75;globe.rotation.x=Math.sin(t*.6)*.12;wand.rotation.z=mode==='task'?Math.sin(t*2.2)*.24:Math.sin(t*.8)*.06;arms.forEach(a=>{if(a.primary){a.pivot.rotation.z=(activityState==='speaking'?Math.sin(t*5+a.i)*.035:0)+(mode==='task'?Math.sin(t*2+a.i)*.10:0)}else if(mode==='task'||mode==='protect'){a.pivot.rotation.z=Math.sin(t*1.8+a.i)*.11;a.pivot.rotation.x=Math.cos(t*1.4+a.i)*.045}else a.pivot.rotation.z=0});lip.scale.y=activityState==='speaking'?.65+Math.abs(Math.sin(t*12))*.9:.45;dust.forEach(d=>d.p.position.y=d.y+Math.sin(t+d.k)*.09);renderer.render(scene,camera)}animate();
-</script></body></html>
+</script>
+<script type="module">
+import { Conversation } from "https://cdn.jsdelivr.net/npm/@elevenlabs/client/+esm";
+const DURGA_AGENT_ID = "agent_8001m8sdnrwxf4392a4tshgra8jb";
+let durgaConversation = null;
+const liveButton = document.getElementById("liveConversation");
+const statusEl = document.getElementById("status");
+const replyEl = document.getElementById("reply");
+const stageEl = document.getElementById("stage");
+const commandInput = document.getElementById("cmd");
+function liveState(mode) {
+  const speaking = mode === "speaking";
+  stageEl.classList.toggle("state-speaking", speaking);
+  if (speaking) statusEl.textContent = "● DURGA IS SPEAKING";
+  else if (durgaConversation) statusEl.textContent = "● LIVE CONVERSATION · LISTENING";
+}
+liveButton.addEventListener("click", async () => {
+  if (durgaConversation) {
+    const old = durgaConversation; durgaConversation = null;
+    try { await old.endSession(); } catch(e) {}
+    liveButton.textContent = "▶ Start live conversation with DURGA";
+    statusEl.textContent = "● HOLOGRAM ONLINE · STANDBY";
+    stageEl.classList.remove("state-speaking");
+    return;
+  }
+  liveButton.disabled = true;
+  liveButton.textContent = "Connecting…";
+  try {
+    durgaConversation = await Conversation.startSession({
+      agentId: DURGA_AGENT_ID,
+      onConnect: () => {
+        liveButton.textContent = "■ End live conversation";
+        statusEl.textContent = "● CONNECTED · DURGA IS LISTENING";
+        replyEl.textContent = "DURGA AI is connected. Speak naturally in English, Hindi or Bengali.";
+      },
+      onDisconnect: () => {
+        durgaConversation = null;
+        liveButton.textContent = "▶ Start live conversation with DURGA";
+        statusEl.textContent = "● HOLOGRAM ONLINE · STANDBY";
+        stageEl.classList.remove("state-speaking");
+      },
+      onModeChange: (event) => liveState(event.mode),
+      onMessage: (message) => {
+        if (message && message.message) replyEl.textContent = message.message;
+      },
+      onError: (error) => {
+        console.error("DURGA live conversation:", error);
+        statusEl.textContent = "● CONNECTION ERROR · CHECK CONSOLE";
+        replyEl.textContent = "I could not connect just now. Please check your internet and microphone permission, then try again.";
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    durgaConversation = null;
+    liveButton.textContent = "▶ Start live conversation with DURGA";
+    statusEl.textContent = "● CONNECTION FAILED";
+    replyEl.textContent = "Connection failed. Please allow microphone access and reload the page. If it continues, check the ElevenLabs agent settings.";
+  } finally {
+    liveButton.disabled = false;
+  }
+});
+document.getElementById("send").addEventListener("click", async () => {
+  const text = commandInput.value.trim();
+  if (!text || !durgaConversation) return;
+  commandInput.value = "";
+  try { await durgaConversation.sendUserMessage({text}); }
+  catch(e) { replyEl.textContent = "I could not send that message. Please reconnect and try again."; }
+});
+commandInput.addEventListener("keydown", async (event) => {
+  if (event.key === "Enter" && durgaConversation) {
+    event.preventDefault();
+    document.getElementById("send").click();
+  }
+});
+</script>
+</body></html>
