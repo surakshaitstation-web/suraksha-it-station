@@ -123,7 +123,7 @@ makeArm(-1,1,0,true);makeArm(1,-1,1,true);let angles=[1.55,1.15,.65,.15,-.15,-.6
 const globe=ball(avatar,cyan,-1.02,.82,.12,.2,.2,.2);let wand=link(avatar,gold,[1,.5,.1],[1,1.25,.1],.025);ball(avatar,gold,1,1.3,.1,.1,.1,.1);
 const floor=new T.Group();scene.add(floor);for(let i=0;i<3;i++){let r=new T.Mesh(new T.TorusGeometry(1.1+i*.22,.012,8,100),i===1?gold:cyan);r.rotation.x=Math.PI/2;r.position.y=-1.55;floor.add(r)}
 const dust=[];for(let i=0;i<100;i++){let p=ball(scene,cyan,(Math.random()-.5)*7,Math.random()*5-2.5,(Math.random()-.5)*2-1,.012,.012,.012);dust.push({p,y:p.position.y,k:Math.random()*6})}
-let mode='standby',clock=new T.Clock();let femaleVoice=null;const languageSelect=document.getElementById('language');function chooseFemaleVoice(){if(!('speechSynthesis'in window))return;const voices=speechSynthesis.getVoices(),lang=languageSelect.value;const candidates=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));femaleVoice=candidates.find(v=>/female|woman|zira|heera|samantha|karen|moira|susan/i.test(v.name+' '+v.voiceURI))||candidates[0]||voices.find(v=>v.lang.toLowerCase().startsWith('en'))||null}if('speechSynthesis'in window){chooseFemaleVoice();speechSynthesis.onvoiceschanged=chooseFemaleVoice}languageSelect.onchange=chooseFemaleVoice;let activityState='standby';function setVisualState(s){activityState=s;host.classList.remove('state-speaking','state-working','state-composing','state-delivering');if(s!=='standby')host.classList.add('state-'+s);const labels={standby:'HOLOGRAM / STANDBY',speaking:'BLUE HOLOGRAM / SPEAKING',working:'GOLDEN HOLOGRAM / WORKING',composing:'GREEN HOLOGRAM / COMPOSING',delivering:'RED HOLOGRAM / DELIVERING'};document.getElementById('tag').textContent='DURGA AI · '+(labels[s]||labels.standby)}let elevenAudio=null;
+let mode='standby',clock=new T.Clock();let femaleVoice=null;const languageSelect=document.getElementById('language');function chooseFemaleVoice(){if(!('speechSynthesis'in window))return;const voices=speechSynthesis.getVoices(),lang=languageSelect.value;const candidates=voices.filter(v=>v.lang.toLowerCase().startsWith(lang.slice(0,2).toLowerCase()));femaleVoice=candidates.find(v=>/female|woman|zira|heera|samantha|karen|moira|susan/i.test(v.name+' '+v.voiceURI))||candidates[0]||voices.find(v=>v.lang.toLowerCase().startsWith('en'))||null}if('speechSynthesis'in window){chooseFemaleVoice();speechSynthesis.onvoiceschanged=chooseFemaleVoice}languageSelect.onchange=chooseFemaleVoice;let activityState='standby';function setVisualState(s){activityState=s;window.dispatchEvent(new CustomEvent('durga-avatar-working',{detail:s==='working'}));host.classList.remove('state-speaking','state-working','state-composing','state-delivering');if(s!=='standby')host.classList.add('state-'+s);const labels={standby:'HOLOGRAM / STANDBY',speaking:'BLUE HOLOGRAM / SPEAKING',working:'GOLDEN HOLOGRAM / WORKING',composing:'GREEN HOLOGRAM / COMPOSING',delivering:'RED HOLOGRAM / DELIVERING'};document.getElementById('tag').textContent='DURGA AI · '+(labels[s]||labels.standby)}let elevenAudio=null;
 async function speak(t){
   document.getElementById('reply').textContent=t;
   setVisualState('speaking');
@@ -178,7 +178,7 @@ const stageEl = document.getElementById("stage");
 const commandInput = document.getElementById("cmd");
 function liveState(mode) {
   const speaking = mode === "speaking";
-  stageEl.classList.toggle("state-speaking", speaking);
+  stageEl.classList.toggle("state-speaking", speaking);\n  window.dispatchEvent(new CustomEvent("durga-avatar-speaking",{detail:speaking}));
   if (speaking) statusEl.textContent = "● DURGA IS SPEAKING";
   else if (durgaConversation) statusEl.textContent = "● LIVE CONVERSATION · LISTENING";
 }
@@ -243,4 +243,158 @@ commandInput.addEventListener("keydown", async (event) => {
   }
 });
 </script>
+
+<style id="durga-rigged-avatar-v1">
+/* Free rigged female GLB avatar layer. Keep existing task controls, audio and task API. */
+#stage > canvas:not(.durga-rig-canvas) { display:none !important; visibility:hidden !important; }
+#stage > .avatar-art { display:none !important; }
+#stage > .durga-rig-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:2; pointer-events:none; }
+#stage .holo-props { z-index:4 !important; }
+#stage .tag { z-index:5 !important; }
+#stage.state-speaking > .durga-rig-canvas { filter:drop-shadow(0 0 15px rgba(60,220,255,.8)); }
+#stage.state-working > .durga-rig-canvas { filter:drop-shadow(0 0 18px rgba(255,190,55,.9)) sepia(.18); }
+#stage.state-composing > .durga-rig-canvas { filter:drop-shadow(0 0 18px rgba(60,255,145,.8)) hue-rotate(35deg); }
+#stage.state-delivering > .durga-rig-canvas { filter:drop-shadow(0 0 18px rgba(255,65,90,.85)) hue-rotate(300deg); }
+</style>
+<script type="module" id="DURGA_RIGGED_FREE_AVATAR_V1">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js";
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/libs/meshopt_decoder.module.js";
+
+const stage = document.getElementById("stage");
+const canvas = document.createElement("canvas");
+canvas.className = "durga-rig-canvas";
+stage.appendChild(canvas);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(34, 1, .1, 100);
+camera.position.set(0, 1.35, 8.7);
+const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+scene.add(new THREE.HemisphereLight(0xb9edff, 0x15243b, 2.1));
+const key = new THREE.DirectionalLight(0xffe5c2, 2.5); key.position.set(-3,5,6); scene.add(key);
+const rim = new THREE.PointLight(0x27cfff, 18, 14); rim.position.set(2,2,3); scene.add(rim);
+const avatarRoot = new THREE.Group(); scene.add(avatarRoot);
+let mixer = null, model = null, clips = [], currentAction = null, bones = [];
+let speaking = false, working = false;
+const clock = new THREE.Clock();
+
+function collectGlbStrings(value, out = [], seen = new Set()) {
+  if (!value || typeof value !== "object" || seen.has(value)) return out;
+  seen.add(value);
+  if (Array.isArray(value)) { for (const v of value) collectGlbStrings(v,out,seen); return out; }
+  for (const [k,v] of Object.entries(value)) {
+    if (typeof v === "string" && /\\.glb(?:[?#].*)?$/i.test(v)) out.push(v);
+    else if (v && typeof v === "object") collectGlbStrings(v,out,seen);
+  }
+  return out;
+}
+function findTarget(value, seen = new Set()) {
+  if (!value || typeof value !== "object" || seen.has(value)) return null;
+  seen.add(value);
+  if (Array.isArray(value)) { for (const v of value) { const hit=findTarget(v,seen); if(hit)return hit; } return null; }
+  const label = [value.name,value.title,value.slug,value.id,value.model].filter(x=>typeof x==="string").join(" ").toLowerCase();
+  if (label.includes("female adult 02") || label.includes("female-adult-02")) return value;
+  for (const v of Object.values(value)) if(v && typeof v==="object"){const hit=findTarget(v,seen);if(hit)return hit;}
+  return null;
+}
+async function resolveModelUrl() {
+  const catalogUrl = "https://models.codelove.in/catalog.json";
+  try {
+    const catalog = await fetch(catalogUrl,{mode:"cors"}).then(r=>{if(!r.ok)throw Error("catalog unavailable");return r.json();});
+    const target = findTarget(catalog);
+    if (target) {
+      const paths = collectGlbStrings(target);
+      if (paths.length) return new URL(paths[0], catalogUrl).href;
+    }
+  } catch(e) { console.warn("DURGA avatar catalog lookup:",e); }
+  // Resolve the actual download URL from the model's published page rather than guessing a file path.
+  const page = "https://models.codelove.in/models/female-adult-02/";
+  const html = await fetch(page,{mode:"cors"}).then(r=>{if(!r.ok)throw Error("model page unavailable");return r.text();});
+  const matches = [...html.matchAll(/(?:href|src)=["']([^"']+\\.glb(?:\\?[^"']*)?)["']/gi)].map(m=>new URL(m[1],page).href);
+  if (!matches.length) throw Error("Could not locate the published GLB download link.");
+  return matches[0];
+}
+function fitModel(object) {
+  const box = new THREE.Box3().setFromObject(object);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+  const scale = 3.35 / Math.max(size.y, .01);
+  object.scale.setScalar(scale);
+  object.position.set(-center.x*scale, -1.52-box.min.y*scale, -center.z*scale);
+}
+function chooseClip(patterns) {
+  return clips.find(c => patterns.some(p => p.test(c.name)));
+}
+function playClip(patterns) {
+  if (!mixer) return false;
+  const clip = chooseClip(patterns);
+  if (!clip) return false;
+  const next = mixer.clipAction(clip);
+  if (currentAction && currentAction !== next) currentAction.fadeOut(.25);
+  next.reset().fadeIn(.25).play(); currentAction = next; return true;
+}
+async function loadAvatar() {
+  const url = await resolveModelUrl();
+  const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+  const gltf = await loader.loadAsync(url);
+  model = gltf.scene;
+  model.traverse(node => {
+    if (node.isMesh) {
+      node.castShadow = false; node.frustumCulled = false;
+      if (node.material) {
+        const mats = Array.isArray(node.material) ? node.material : [node.material];
+        for (const mat of mats) { mat.transparent = true; mat.opacity = .88; mat.depthWrite = false; mat.side = THREE.DoubleSide; }
+      }
+      if (node.morphTargetInfluences) node.userData.morphs = node.morphTargetDictionary || {};
+    }
+    if (node.isBone) {
+      const n = (node.name || "").toLowerCase();
+      if (/head|neck|spine|upperarm|lowerarm|forearm|hand|shoulder/i.test(n)) bones.push({bone:node,base:node.rotation.clone(),name:n});
+    }
+  });
+  fitModel(model);
+  avatarRoot.add(model);
+  clips = gltf.animations || [];
+  mixer = new THREE.AnimationMixer(model);
+  if (!playClip([/idle/i,/stand/i])) {
+    // The model is still animated below with gentle skeletal movement if no idle clip is embedded.
+  }
+  document.getElementById("reply").textContent = "Free rigged 3D female avatar loaded. Live conversation, task controls and language settings are preserved.";
+  document.getElementById("status").textContent = "● RIGGED 3D AVATAR ONLINE";
+}
+loadAvatar().catch(error => {
+  console.error("DURGA free 3D avatar failed to load:",error);
+  document.getElementById("status").textContent = "● 3D AVATAR LOAD FAILED";
+  document.getElementById("reply").textContent = "The free 3D model could not be loaded from its source. Check the browser network/CORS connection; the existing conversation and task controls remain available.";
+});
+function resize() {
+  const w=stage.clientWidth,h=stage.clientHeight;
+  if(!w||!h)return;
+  camera.aspect=w/h; camera.updateProjectionMatrix(); renderer.setSize(w,h,false);
+}
+new ResizeObserver(resize).observe(stage); resize();
+function animate() {
+  requestAnimationFrame(animate);
+  const t=clock.getElapsedTime(), dt=Math.min(clock.getDelta(),.05);
+  if(mixer)mixer.update(dt);
+  if(model) {
+    model.position.y += Math.sin(t*1.4)*.00045;
+    for(const item of bones) {
+      const {bone,base,name}=item;
+      bone.rotation.x=base.x; bone.rotation.y=base.y; bone.rotation.z=base.z;
+      if(/head|neck/i.test(name)) { bone.rotation.y += Math.sin(t*.8)*.035; if(speaking)bone.rotation.x += Math.sin(t*5)*.035; }
+      if(/upperarm|shoulder/i.test(name)) { bone.rotation.z += Math.sin(t*(speaking?3.4:1.1))* (speaking?.055:.018); }
+      if(/forearm|lowerarm|hand/i.test(name) && speaking) bone.rotation.x += Math.sin(t*4+name.length)*.045;
+    }
+    if(speaking && mixer && !clips.some(c=>/talk|speak|conversation/i.test(c.name))) playClip([/talk/i,/speak/i,/conversation/i]);
+    else if(!speaking && mixer && currentAction && /talk|speak|conversation/i.test(currentAction.getClip().name)) playClip([/idle/i,/stand/i]);
+  }
+  renderer.render(scene,camera);
+}
+animate();
+window.addEventListener("durga-avatar-speaking",e=>{speaking=!!e.detail; if(speaking)playClip([/talk/i,/speak/i,/conversation/i]);else playClip([/idle/i,/stand/i]);});
+window.addEventListener("durga-avatar-working",e=>{working=!!e.detail; if(working)playClip([/thoughtful/i,/work/i,/idle/i]);else playClip([/idle/i,/stand/i]);});
+</script>
+
 </body></html>
