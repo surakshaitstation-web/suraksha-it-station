@@ -178,7 +178,8 @@ const stageEl = document.getElementById("stage");
 const commandInput = document.getElementById("cmd");
 function liveState(mode) {
   const speaking = mode === "speaking";
-  stageEl.classList.toggle("state-speaking", speaking);\n  window.dispatchEvent(new CustomEvent("durga-avatar-speaking",{detail:speaking}));
+  stageEl.classList.toggle("state-speaking", speaking);
+  window.dispatchEvent(new CustomEvent("durga-avatar-speaking",{detail:speaking}));
   if (speaking) statusEl.textContent = "● DURGA IS SPEAKING";
   else if (durgaConversation) statusEl.textContent = "● LIVE CONVERSATION · LISTENING";
 }
@@ -246,7 +247,7 @@ commandInput.addEventListener("keydown", async (event) => {
 
 <style id="durga-rigged-avatar-v1">
 /* Free rigged female GLB avatar layer. Keep existing task controls, audio and task API. */
-#stage > canvas:not(.durga-rig-canvas) { display:none !important; visibility:hidden !important; }
+#stage.rig-loaded > canvas:not(.durga-rig-canvas) { display:none !important; visibility:hidden !important; }
 #stage > .avatar-art { display:none !important; }
 #stage > .durga-rig-canvas { position:absolute; inset:0; width:100%; height:100%; display:block; z-index:2; pointer-events:none; }
 #stage .holo-props { z-index:4 !important; }
@@ -352,7 +353,8 @@ async function loadAvatar() {
   const url = await resolveModelUrl();
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(url);
-  model = gltf.scene;\n  model.visible = true;
+  model = gltf.scene;
+  model.visible = true;
   model.traverse(node => {
     if (node.isMesh) {
       node.castShadow = false; node.frustumCulled = false;
@@ -375,12 +377,19 @@ async function loadAvatar() {
     // The model is still animated below with gentle skeletal movement if no idle clip is embedded.
   }
   document.getElementById("reply").textContent = "Free rigged 3D female avatar loaded. Live conversation, task controls and language settings are preserved.";
-  document.getElementById("status").textContent = "● RIGGED 3D AVATAR ONLINE";\n  canvas.style.opacity = "1"; canvas.style.visibility = "visible";
+  document.getElementById("status").textContent = "● RIGGED 3D AVATAR ONLINE";
+  stage.classList.add("rig-loaded");
+  canvas.style.opacity = "1"; canvas.style.visibility = "visible";
 }
 loadAvatar().catch(error => {
   console.error("DURGA free 3D avatar failed to load:",error);
-  document.getElementById("status").textContent = "● 3D AVATAR LOAD FAILED";
-  document.getElementById("reply").textContent = "The free 3D model could not be loaded from its source. Check the browser network/CORS connection; the existing conversation and task controls remain available.";
+  // Never leave the stage empty: restore the built-in animated Three.js humanoid scene.
+  stage.classList.remove("rig-loaded");
+  canvas.style.display = "none";
+  const fallbackCanvas = stage.querySelector("canvas:not(.durga-rig-canvas)");
+  if (fallbackCanvas) { fallbackCanvas.style.display = "block"; fallbackCanvas.style.visibility = "visible"; }
+  document.getElementById("status").textContent = "● HOLOGRAM ONLINE · BUILT-IN AVATAR";
+  document.getElementById("reply").textContent = "The optional downloadable rig could not be reached, so DURGA has switched to the built-in animated hologram. Conversation and task controls remain available.";
 });
 function resize() {
   const w=stage.clientWidth,h=stage.clientHeight;
