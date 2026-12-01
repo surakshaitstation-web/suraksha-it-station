@@ -11,7 +11,15 @@
 @keyframes magicRelease{0%{transform:scale(.9);box-shadow:0 0 12px #43ffb0}70%{transform:scale(1.35);box-shadow:0 0 45px #43ffb0,0 0 90px #19d989}100%{transform:scale(1.05);box-shadow:0 0 22px #43ffb0}}
 @keyframes wandSpark{0%,100%{filter:brightness(1);transform:rotate(24deg)}50%{filter:brightness(2.2);transform:rotate(8deg) translateY(-12px)}}
 
-/* Uploaded female hologram portrait: use this as the visible avatar while retaining the existing controls and task engine. */
+/* Fix: the Three.js procedural mannequin was rendering over the uploaded hologram. Use the uploaded scene as the main visual and keep CSS globe/wand and state effects above it. */
+.stage canvas{visibility:hidden!important}
+.stage .avatar-art{display:block!important;position:absolute;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 44%;z-index:0!important;opacity:.78!important;mix-blend-mode:screen;filter:drop-shadow(0 0 12px #39dfff) drop-shadow(0 0 28px #087acb);animation:floatHuman 4.5s ease-in-out infinite;pointer-events:none}
+.stage.state-speaking .avatar-art{opacity:.94!important;animation:floatHuman 1.15s ease-in-out infinite;filter:drop-shadow(0 0 18px #65eaff) drop-shadow(0 0 42px #087acb)}
+.stage.state-working .avatar-art{filter:hue-rotate(185deg) saturate(1.25) drop-shadow(0 0 20px #ffd45b) drop-shadow(0 0 42px #d68a12)}
+.stage.state-composing .avatar-art{filter:hue-rotate(75deg) saturate(1.25) drop-shadow(0 0 20px #5dff9b) drop-shadow(0 0 42px #0a9b62)}
+.stage.state-delivering .avatar-art{filter:hue-rotate(135deg) saturate(1.3) drop-shadow(0 0 20px #ff6674) drop-shadow(0 0 42px #c91535)}
+.stage .holo-props{z-index:4}
+
 .stage .avatar-art{display:block!important;opacity:.78;inset:4% 14% 3%;width:72%;height:93%;object-fit:contain;mix-blend-mode:screen;filter:drop-shadow(0 0 14px #39dfff) drop-shadow(0 0 34px #087acb);animation:floatHuman 4.5s ease-in-out infinite;}
 .stage.state-speaking .avatar-art{opacity:.96;animation:floatHuman 1.15s ease-in-out infinite;filter:drop-shadow(0 0 18px #65eaff) drop-shadow(0 0 48px #087acb);}
 .stage.state-working .avatar-art{filter:hue-rotate(185deg) saturate(1.25) drop-shadow(0 0 20px #ffd45b) drop-shadow(0 0 45px #d68a12);}
