@@ -176,13 +176,15 @@ liveButton.addEventListener("click", async () => {
     liveButton.disabled = false;
   }
 });
-document.getElementById("send").addEventListener("click", async () => {
+document.getElementById("send").addEventListener("click", async (event) => {
+  if (!durgaConversation) return;
+  event.stopImmediatePropagation();
   const text = commandInput.value.trim();
-  if (!text || !durgaConversation) return;
+  if (!text) return;
   commandInput.value = "";
   try { await durgaConversation.sendUserMessage({text}); }
   catch(e) { replyEl.textContent = "I could not send that message. Please reconnect and try again."; }
-});
+}, true);
 commandInput.addEventListener("keydown", async (event) => {
   if (event.key === "Enter" && durgaConversation) {
     event.preventDefault();
