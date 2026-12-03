@@ -1,0 +1,54 @@
+# SURAKSHA JARVIS — Phase 2 setup
+
+## Supabase project
+- Project: `suraksha-jarvis-ai`
+- Project ref: `fdydvukyarrnrojpcyum`
+- Region: Mumbai (`ap-south-1`)
+- API URL: `https://fdydvukyarrnrojpcyum.supabase.co`
+- Dashboard: https://supabase.com/dashboard/project/fdydvukyarrnrojpcyum
+
+The browser console uses only the Supabase **publishable** key. Never add a Supabase secret/service-role key or an AI provider key to HTML, JavaScript served to browsers, GitHub, or any `NEXT_PUBLIC_*` variable.
+
+## Database foundation deployed
+The initial schema includes 21 RLS-enabled public tables covering:
+- Organisation, profiles, membership and role assignments
+- Departments, AI employee registry, task queue and founder approvals
+- Leads, services, projects and business operations
+- Courses, students, lessons, assignments, assessment results
+- Employers, vacancies and candidate applications
+- Invoices, transactions and audit logs
+
+Seed data includes eight departments and 16 AI employee role definitions. All employee roles begin as `planned`; they are not connected to an AI execution provider yet.
+
+## First owner account bootstrap
+1. Visit `/jarvis-admin/` after the Cloudflare Pages deployment completes.
+2. Create an account using the founder's email and a strong unique password.
+3. Verify the email if Supabase requests it, then sign in.
+4. In Supabase Dashboard → SQL Editor, run the statement below after replacing the email with the exact verified founder email:
+
+```sql
+insert into public.org_memberships (org_id, user_id, role)
+select '52b5e9bc-0243-468c-85cd-0a03f4952276'::uuid, id, 'founder'
+from auth.users
+where lower(email) = lower('YOUR_VERIFIED_FOUNDER_EMAIL')
+on conflict (org_id, user_id)
+do update set role = 'founder';
+```
+
+5. Refresh the JARVIS console. The founder account can now view the employee directory, create tasks and manage approval records.
+
+Do not expose the founder role assignment as a public sign-up option. The membership table intentionally has no browser-side insert/update/delete policy.
+
+## Cloudflare Pages
+The repository is connected to Cloudflare Pages. This commit should trigger the configured Git integration deployment. Once the deployment succeeds, open:
+
+`https://surakshitstation.pages.dev/jarvis-admin/`
+
+If the project uses a different production domain, use that domain with `/jarvis-admin/`. No Cloudflare secret is needed for this first browser-only console; the publishable Supabase key is designed for browser use and is restricted by RLS.
+
+## Remaining Phase 2 work
+- Assign and verify the founder membership.
+- Connect a server-side AI provider (OpenAI, Anthropic/Claude, Gemini or another chosen provider) through Cloudflare Pages Functions secrets.
+- Add server-side task execution, result logging, and approval gates. Financial, publishing, contract, payment and external communication actions must remain founder-approved.
+- Export the live schema into version-controlled Supabase migrations using the Supabase CLI before future schema changes.
+- Add MFA, backup/recovery and production auth redirect settings before inviting other users.
