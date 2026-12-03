@@ -20,6 +20,12 @@ The initial schema includes 21 RLS-enabled public tables covering:
 
 Seed data includes eight departments and 16 AI employee role definitions. All employee roles begin as `planned`; they are not connected to an AI execution provider yet.
 
+## Authentication redirect configuration
+Before creating the first account, open Supabase Dashboard → Authentication → URL Configuration:
+- Set **Site URL** to `https://surakshitstation.pages.dev`.
+- Add `https://surakshitstation.pages.dev/**` to the allowed Redirect URLs.
+- If you use a different production/custom domain, add that domain too.
+
 ## First owner account bootstrap
 1. Visit `/jarvis-admin/` after the Cloudflare Pages deployment completes.
 2. Create an account using the founder's email and a strong unique password.
