@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURAKSHA JARVIS — Operations Console</title>
+<meta name="description" content="Private SURAKSHA JARVIS AI operations console">
+<style>
+:root{color-scheme:dark;--bg:#09111f;--panel:#111e31;--line:#263953;--ink:#edf4ff;--muted:#9db0c9;--accent:#65d5c4;--warn:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142b43 0,#09111f 55%);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;border:1px solid #3a756e;border-radius:13px;display:grid;place-items:center;color:var(--accent);font-weight:800;font-size:20px}
+h1{font-size:21px;margin:0}h2{font-size:17px;margin:0 0 14px}p{color:var(--muted);margin:5px 0}
+.panel{background:rgba(17,30,49,.94);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0;box-shadow:0 12px 32px #0002}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.stat{font-size:28px;font-weight:750;color:var(--accent)}
+input,select,textarea,button{font:inherit;border-radius:9px;border:1px solid var(--line);padding:11px;background:#0b1728;color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}button{background:#176b65;border:0;font-weight:700;cursor:pointer}button.secondary{background:#253b55}button.danger{background:#754448}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto;padding:8px 12px}
+small,.muted{color:var(--muted)}.hidden{display:none!important}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#203d50;color:#a8e8dc;font-size:12px}
+#notice{padding:12px;border-radius:10px;background:#172d40;color:#cfe4f7;margin:12px 0;white-space:pre-wrap}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.row{flex-direction:column}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="mark">S</div><div><h1>SURAKSHA JARVIS</h1><p>Central AI employee & operations console</p></div></div><div class="actions"><span id="who" class="muted"></span><button id="logout" class="secondary hidden" type="button">Sign out</button></div></header>
+<div id="notice" role="status">Private console. Sign in to continue. Your access is controlled by Supabase authentication and database policies.</div>
+<section id="auth" class="panel">
+<h2>Founder / team sign in</h2><p>Create your first account or sign in. New accounts do not receive founder privileges automatically; the owner role is assigned securely by the database administrator.</p>
+<div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div>
+</div><div class="actions" style="margin-top:14px"><button id="signin" type="button">Sign in</button><button id="signup" type="button" class="secondary">Create account</button></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="grid">
+<div class="panel"><p>Departments</p><div class="stat" id="deptCount">—</div></div>
+<div class="panel"><p>AI employee roles</p><div class="stat" id="agentCount">—</div></div>
+<div class="panel"><p>Open tasks</p><div class="stat" id="taskCount">—</div></div>
+</div>
+<div class="panel"><h2>AI employee directory</h2><div id="agents"><p>Loading…</p></div></div>
+<div class="panel"><h2>Assign a task</h2><p>Tasks are queued for review; this console does not autonomously execute AI actions yet.</p>
+<label for="taskTitle">Task title</label><input id="taskTitle" maxlength="180" placeholder="e.g. Prepare CSR proposal outline">
+<label for="taskAgent">Assign to employee</label><select id="taskAgent"></select>
+<label for="taskPriority">Priority</label><select id="taskPriority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select>
+<label for="taskInstructions">Instructions / expected output</label><textarea id="taskInstructions" placeholder="Describe the task, constraints and expected deliverable."></textarea>
+<button id="createTask" type="button" style="margin-top:12px">Create task</button></div>
+<div class="panel"><h2>Task queue</h2><div id="tasks"><p>Loading…</p></div></div>
+<div class="panel"><h2>Founder approval queue</h2><p>External publishing, spending, contracts, financial commitments and other consequential actions must remain subject to founder approval.</p><div id="approvals"><p>No approvals loaded.</p></div></div>
+</section>
+<footer class="muted"><small>Private business workspace · Never place service-role or AI-provider secrets in this browser application.</small></footer>
+</main>
+<script>
+(() => {
+ const SUPABASE_URL = "https://fdydvukyarrnrojpcyum.supabase.co";
+ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8";
+ const ORG_ID = "52b5e9bc-0243-468c-85cd-0a03f4952276";
+ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+ const $ = id => document.getElementById(id);
+ const notice = msg => $("notice").textContent = msg;
+ const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let currentUser = null, agents = [];
+ function showAuth(){ $("auth").classList.remove("hidden"); $("dashboard").classList.add("hidden"); $("logout").classList.add("hidden"); $("who").textContent=""; }
+ function showDashboard(){ $("auth").classList.add("hidden"); $("dashboard").classList.remove("hidden"); $("logout").classList.remove("hidden"); $("who").textContent=currentUser?.email || ""; }
+ async function load(){
+  const {data:membership,error:meErr}=await client.from("org_memberships").select("role").eq("org_id",ORG_ID).eq("user_id",currentUser.id).maybeSingle();
+  if(meErr) throw meErr;
+  if(!membership){ showAuth(); notice("Your account is signed in, but it has not yet been granted access to the SURAKSHA IT STATION workspace. Ask the project owner to assign your founder/admin role. No business records are exposed to this account."); return; }
+  if(!["founder","admin","manager"].includes(membership.role)){ showAuth(); notice("Your workspace role is "+membership.role+". This first release of the operations console is restricted to founder, admin and manager accounts."); return; }
+  showDashboard(); notice("Authenticated · Workspace role: "+membership.role);
+  const [d,a,t,ap]=await Promise.all([
+   client.from("departments").select("id,name").eq("org_id",ORG_ID).order("name"),
+   client.from("ai_agents").select("id,name,role_title,purpose,status,approval_required,department_id").eq("org_id",ORG_ID).order("name"),
+   client.from("agent_tasks").select("id,title,status,priority,created_at,agent_id").eq("org_id",ORG_ID).order("created_at",{ascending:false}).limit(40),
+   client.from("approvals").select("id,action_type,action_summary,status,created_at").eq("org_id",ORG_ID).order("created_at",{ascending:false}).limit(30)
+  ]);
+  for(const r of [d,a,t,ap]) if(r.error) throw r.error;
+  $("deptCount").textContent=d.data.length; $("agentCount").textContent=a.data.length;
+  agents=a.data; $("taskAgent").innerHTML=agents.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.name)+'</option>').join("");
+  $("agents").innerHTML=agents.map(x=>'<div class="item"><strong>'+safe(x.name)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>'+safe(x.role_title)+' · '+safe(x.purpose)+'</p></div>').join("");
+  $("taskCount").textContent=t.data.filter(x=>!["completed","cancelled"].includes(x.status)).length;
+  $("tasks").innerHTML=t.data.length?t.data.map(x=>'<div class="item"><strong>'+safe(x.title)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>Priority: '+safe(x.priority)+' · '+safe(agents.find(a=>a.id===x.agent_id)?.name||"Unassigned")+'</p></div>').join(""):"<p>No tasks yet. Create the first task above.</p>";
+  $("approvals").innerHTML=ap.data.length?ap.data.map(x=>'<div class="item"><strong>'+safe(x.action_summary)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>'+safe(x.action_type)+'</p>'+(x.status==="pending"?'<div class="actions"><button data-approve="'+safe(x.id)+'">Approve</button><button class="danger" data-reject="'+safe(x.id)+'">Reject</button></div>':"")+'</div>').join(""):"<p>No approval requests yet.</p>";
+ }
+ async function refresh(){try{const {data,error}=await client.auth.getUser();if(error)throw error;currentUser=data.user;if(!currentUser){showAuth();return;}await load();}catch(e){notice("Could not load workspace: "+e.message);}}
+ $("signin").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)notice(error.message);else await refresh();};
+ $("signup").onclick=async()=>{const {data,error}=await client.auth.signUp({email:$("email").value.trim(),password:$("password").value});if(error)notice(error.message);else notice(data.session?"Account created.":"Account created. Check your email for the verification link, then sign in. The owner role must be assigned separately.");};
+ $("logout").onclick=async()=>{await client.auth.signOut();currentUser=null;showAuth();notice("Signed out.");};
+ $("createTask").onclick=async()=>{if(!currentUser)return;const title=$("taskTitle").value.trim(),instructions=$("taskInstructions").value.trim();if(!title||!instructions){notice("Enter a task title and instructions.");return;}const {error}=await client.from("agent_tasks").insert({org_id:ORG_ID,agent_id:$("taskAgent").value||null,created_by:currentUser.id,title,instructions,priority:$("taskPriority").value});if(error)notice(error.message);else{$("taskTitle").value="";$("taskInstructions").value="";notice("Task added to the queue.");await load();}};
+ $("approvals").onclick=async e=>{const approve=e.target.closest("[data-approve]"),reject=e.target.closest("[data-reject]");const target=approve||reject;if(!target)return;const status=approve?"approved":"rejected";const {error}=await client.from("approvals").update({status,decided_by:currentUser.id,decided_at:new Date().toISOString()}).eq("id",target.dataset.approve||target.dataset.reject).eq("status","pending");if(error)notice(error.message);else{notice("Approval queue updated.");await load();}};
+ client.auth.onAuthStateChange((_event,session)=>{if(session?.user){currentUser=session.user;setTimeout(refresh,0);}else if(!currentUser)showAuth();});
+ refresh();
+})();
+</script></body></html>
