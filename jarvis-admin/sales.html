@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SURAKSHA JARVIS — Sales Desk</title>
+<style>
+:root{color-scheme:dark;--bg:#09111f;--panel:#111e31;--line:#263953;--ink:#edf4ff;--muted:#9db0c9;--accent:#65d5c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142b43 0,#09111f 55%);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center}.panel{background:rgba(17,30,49,.95);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}p,small{color:var(--muted)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select,textarea,button{font:inherit;border-radius:9px;border:1px solid var(--line);padding:11px;background:#0b1728;color:var(--ink);width:100%}textarea{min-height:85px}button{background:#176b65;border:0;font-weight:700;cursor:pointer}button.secondary{background:#253b55}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto}.stat{font-size:28px;font-weight:750;color:var(--accent)}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#203d50;color:#a8e8dc;font-size:12px}#notice{padding:12px;border-radius:10px;background:#172d40;margin:12px 0;white-space:pre-wrap}.hidden{display:none!important}@media(max-width:700px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+</head>
+<body><main>
+<header class="top"><div><h1>SURAKSHA JARVIS — Sales Desk</h1><p>Internal service catalogue and customer lead pipeline</p></div><div class="actions"><a href="/jarvis-admin/" style="color:#9db0c9">Operations console</a><button id="logout" class="secondary hidden" type="button">Sign out</button></div></header>
+<div id="notice">Sign in with an authorised SURAKSHA workspace account.</div>
+<section id="auth" class="panel"><h2>Founder / team sign in</h2><label for="email">Email</label><input id="email" type="email" autocomplete="email"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><div class="actions" style="margin-top:12px"><button id="signin" type="button">Sign in</button></div></section>
+<section id="desk" class="hidden">
+<div class="grid">
+<div class="panel"><p>Prepared service offers (not yet public)</p><div class="stat" id="serviceCount">—</div></div>
+<div class="panel"><p>Customer leads in pipeline</p><div class="stat" id="leadCount">—</div></div>
+</div>
+<div class="panel"><h2>Service catalogue</h2><p>These offers are internal drafts. Public publishing and final pricing require Founder approval.</p><div id="services"></div></div>
+<div class="panel"><h2>Record a new enquiry</h2><p>Enter only information needed to respond. Do not add passwords, payment details or sensitive personal information. Recording a lead does not send a message.</p>
+<label for="leadName">Name *</label><input id="leadName" maxlength="120" required>
+<label for="leadBusiness">Business / organisation (optional)</label><input id="leadBusiness" maxlength="160">
+<label for="leadEmail">Email (optional)</label><input id="leadEmail" type="email" maxlength="180">
+<label for="leadPhone">Phone (optional)</label><input id="leadPhone" maxlength="30">
+<label for="leadInterest">Service interest *</label><select id="leadInterest"><option value="">Select</option><option>Website Development</option><option>Social Media Management</option><option>Both services</option><option>Other / To be assessed</option></select>
+<label for="leadSource">Source</label><select id="leadSource"><option>Website enquiry</option><option>Referral</option><option>Existing relationship</option><option>Founder research</option><option>Other</option></select>
+<label for="leadNotes">Requirement / follow-up notes</label><textarea id="leadNotes" maxlength="2000"></textarea>
+<label><input id="leadConsent" type="checkbox" style="width:auto"> I have permission to record these details for business follow-up.</label>
+<button id="saveLead" type="button" style="margin-top:12px">Save lead (no message sent)</button></div>
+<div class="panel"><h2>Lead pipeline</h2><div id="leads">Loading…</div></div>
+</section>
+<footer><small>Private workspace. All external communications, publishing, quotations and financial commitments remain subject to Founder approval.</small></footer>
+</main>
+<script>
+(()=> {
+ const URL="https://fdydvukyarrnrojpcyum.supabase.co",KEY="sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8",ORG="52b5e9bc-0243-468c-85cd-0a03f4952276";
+ const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id),safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ let user=null;
+ function notice(s){$("notice").textContent=s}
+ async function refresh(){
+  const {data,error}=await db.auth.getUser();if(error)throw error;user=data.user;
+  if(!user){$("auth").classList.remove("hidden");$("desk").classList.add("hidden");$("logout").classList.add("hidden");return}
+  const {data:m,error:me}=await db.from("org_memberships").select("role").eq("org_id",ORG).eq("user_id",user.id).maybeSingle();
+  if(me)throw me;if(!m||!["founder","admin","manager"].includes(m.role)){notice("Signed in, but this account is not authorised for the sales desk.");return}
+  $("auth").classList.add("hidden");$("desk").classList.remove("hidden");$("logout").classList.remove("hidden");notice("Signed in · "+m.role+" · External actions are not enabled.");
+  await load();
+ }
+ async function load(){
+  const [s,l]=await Promise.all([db.from("services").select("id,name,division,description,is_published").eq("org_id",ORG).order("name"),db.from("leads").select("id,full_name,email,phone,source,interest,status,notes,created_at").eq("org_id",ORG).order("created_at",{ascending:false}).limit(100)]);
+  if(s.error)throw s.error;if(l.error)throw l.error;
+  $("serviceCount").textContent=s.data.length;$("leadCount").textContent=l.data.length;
+  $("services").innerHTML=s.data.map(x=>'<div class="item"><strong>'+safe(x.name)+'</strong> <span class="pill">'+(x.is_published?'Published':'Internal draft')+'</span><p>'+safe(x.division)+' · '+safe(x.description)+'</p></div>').join("")||"<p>No service offers yet.</p>";
+  $("leads").innerHTML=l.data.map(x=>'<div class="item"><strong>'+safe(x.full_name)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>'+safe(x.interest)+' · '+safe(x.source)+' · '+safe(new Date(x.created_at).toLocaleDateString())+'</p><p>'+safe(x.email)+' '+safe(x.phone)+'</p><p>'+safe(x.notes)+'</p><label>Update pipeline stage</label><div class="actions"><select data-stage="'+safe(x.id)+'"><option '+(x.status==="new"?"selected":"")+' value="new">New</option><option '+(x.status==="contacted"?"selected":"")+' value="contacted">Contacted</option><option '+(x.status==="qualified"?"selected":"")+' value="qualified">Qualified</option><option '+(x.status==="proposal"?"selected":"")+' value="proposal">Proposal</option><option '+(x.status==="won"?"selected":"")+' value="won">Won</option><option '+(x.status==="lost"?"selected":"")+' value="lost">Lost</option></select><button data-update="'+safe(x.id)+'" class="secondary">Save stage</button></div></div>').join("")||"<p>No leads recorded yet.</p>";
+ }
+ $("signin").onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)notice(error.message);else try{await refresh()}catch(e){notice(e.message)}};
+ $("logout").onclick=async()=>{await db.auth.signOut();user=null;await refresh();notice("Signed out.")};
+ $("saveLead").onclick=async()=>{
+  const name=$("leadName").value.trim(),interest=$("leadInterest").value;
+  if(!name||!interest||!$("leadConsent").checked){notice("Enter a name and service interest, and confirm you have permission to record the details.");return}
+  if(!$("leadEmail").value.trim()&&!$("leadPhone").value.trim()){notice("Enter at least one contact method: email or phone.");return}
+  const {error}=await db.from("leads").insert({org_id:ORG,full_name:name,email:$("leadEmail").value.trim()||null,phone:$("leadPhone").value.trim()||null,source:$("leadSource").value,interest:($("leadBusiness").value.trim()?$("leadBusiness").value.trim()+" — ":"")+interest,notes:$("leadNotes").value.trim()||null,status:"new"});
+  if(error){notice("Could not save lead: "+error.message);return}
+  ["leadName","leadBusiness","leadEmail","leadPhone","leadNotes"].forEach(id=>$(id).value="");$("leadInterest").value="";$("leadConsent").checked=false;notice("Lead saved. No message was sent.");await load();
+ };
+ $("leads").onclick=async e=>{const b=e.target.closest("[data-update]");if(!b)return;const id=b.dataset.update,stage=$("leads").querySelector('[data-stage="'+id+'"]').value;const {error}=await db.from("leads").update({status:stage}).eq("id",id);if(error)notice("Could not update stage: "+error.message);else{notice("Lead stage updated. This does not contact the lead.");await load()}};
+ db.auth.onAuthStateChange(()=>setTimeout(()=>refresh().catch(e=>notice(e.message)),0));
+ refresh().catch(e=>notice("Could not load sales desk: "+e.message));
+})();
+</script></body></html>
