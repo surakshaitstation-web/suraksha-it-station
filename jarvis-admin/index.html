@@ -31,7 +31,7 @@ label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
 <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
 <div><label for="email">Email</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
 <div><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters"></div>
-</div><div class="actions" style="margin-top:14px"><button id="signin" type="button">Sign in</button><button id="signup" type="button" class="secondary">Create account</button></div>
+</div><div class="actions" style="margin-top:14px"><button id="signin" type="button">Sign in</button><button id="signup" type="button" class="secondary">Create account</button><button id="resend" type="button" class="secondary">Resend confirmation email</button></div>
 </section>
 <section id="dashboard" class="hidden">
 <div class="grid">
@@ -90,6 +90,7 @@ label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
  async function refresh(){try{const {data,error}=await client.auth.getUser();if(error)throw error;currentUser=data.user;if(!currentUser){showAuth();return;}await load();}catch(e){notice("Could not load workspace: "+e.message);}}
  $("signin").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)notice(error.message);else await refresh();};
  $("signup").onclick=async()=>{const {data,error}=await client.auth.signUp({email:$("email").value.trim(),password:$("password").value,options:{emailRedirectTo:window.location.origin+"/jarvis-admin/"}});if(error)notice(error.message);else notice(data.session?"Account created.":"Account created. Check your email for the verification link, then sign in. The owner role must be assigned separately.");};
+  $("resend").onclick=async()=>{const email=$("email").value.trim();if(!email){notice("Enter your registered email address first.");return;}const {error}=await client.auth.resend({type:"signup",email,options:{emailRedirectTo:window.location.origin+"/jarvis-admin/"}});if(error)notice("Could not resend confirmation: "+error.message);else notice("If this account is awaiting confirmation, a fresh confirmation email has been requested. Check your inbox and spam folder.");};
  $("logout").onclick=async()=>{await client.auth.signOut();currentUser=null;showAuth();notice("Signed out.");};
  $("testGemini").onclick=async()=>{
   const button=$("testGemini"),output=$("geminiResponse"),prompt=$("geminiPrompt").value.trim();
