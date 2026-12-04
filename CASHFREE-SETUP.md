@@ -11,7 +11,14 @@ In Cloudflare Dashboard, open **Workers & Pages → surakshitstation → Setting
 
 Add this regular variable:
 
-- `CASHFREE_ENV`: `sandbox` for testing, or `production` after Cashfree activates your live account and credentials.
+- `CASHFREE_ENV`: keep `sandbox` while testing; change to `production` only after live testing is approved.
+
+For production credentials, add these separate encrypted secrets:
+
+- `CASHFREE_PROD_CLIENT_ID`: your live Cashfree App ID / Client ID
+- `CASHFREE_PROD_CLIENT_SECRET`: your live Cashfree Secret Key
+
+Keep the existing `CASHFREE_CLIENT_ID` and `CASHFREE_CLIENT_SECRET` as sandbox credentials. The server selects the matching pair from `CASHFREE_ENV`; never place either secret in browser code.
 
 Set the variables for the correct environment (Preview and Production as needed), then redeploy the Pages project.
 
@@ -35,7 +42,7 @@ Do not test with real customer funds while in sandbox.
 
 ## 4. Go live
 
-After Cashfree approves the merchant account and provides live credentials, replace the two secrets with live values, set `CASHFREE_ENV=production`, and redeploy. Confirm a low-value live transaction and refund it if appropriate.
+After Cashfree approves the merchant account and provides live credentials, add the two `CASHFREE_PROD_*` secrets above, verify both names and encrypted values in Cloudflare, then obtain Founder approval before changing `CASHFREE_ENV` to `production`. Redeploy and verify a low-value live transaction before accepting customer payments.
 
 ## Routes
 
