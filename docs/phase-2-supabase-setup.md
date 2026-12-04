@@ -58,3 +58,14 @@ If the project uses a different production domain, use that domain with `/jarvis
 - Add server-side task execution, result logging, and approval gates. Financial, publishing, contract, payment and external communication actions must remain founder-approved.
 - Export the live schema into version-controlled Supabase migrations using the Supabase CLI before future schema changes.
 - Add MFA, backup/recovery and production auth redirect settings before inviting other users.
+
+## Gemini connection test
+The JARVIS console includes a Gemini test panel backed by the Cloudflare Pages Function at `/api/jarvis/gemini`.
+
+- Set `GEMINI_API_KEY` as a **Secret** in Cloudflare Pages → Settings → Variables and secrets → Production. Never put this key in GitHub or browser JavaScript.
+- The function validates the Supabase access token and checks the caller's membership in the SURAKSHA organisation. Only `founder`, `admin` and `manager` roles are allowed.
+- The function calls the Gemini Developer API using `gemini-3.8-flash`; the API key is sent in the server-side `x-goog-api-key` header.
+- Open `https://surakshitstation.pages.dev/jarvis-admin/`, sign in with an authorised account, and use **Gemini AI connection test**.
+- This is a connection test only. It does not process the task queue or execute external actions. Publishing, payments, spending, contracts and outbound communications remain subject to founder approval.
+
+The Pages Function currently allows the production origin `https://surakshitstation.pages.dev`. If the site moves to a custom domain, update the allowed origin in `functions/api/jarvis/gemini.js` before using the endpoint there.
