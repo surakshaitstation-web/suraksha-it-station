@@ -5,9 +5,6 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 const clean = (value, max) => String(value || "").trim().slice(0, max);
 
 export async function onRequestPost({ request, env }) {
-  if (!env.CASHFREE_CLIENT_ID || !env.CASHFREE_CLIENT_SECRET) {
-    return json({ error: "Online payments are not configured yet. Please contact the website administrator." }, 503);
-  }
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
 
@@ -25,6 +22,11 @@ export async function onRequestPost({ request, env }) {
   }
 
   const mode = env.CASHFREE_ENV === "production" ? "production" : "sandbox";
+  const clientId = mode === "production" ? env.CASHFREE_PROD_CLIENT_ID : env.CASHFREE_CLIENT_ID;
+  const clientSecret = mode === "production" ? env.CASHFREE_PROD_CLIENT_SECRET : env.CASHFREE_CLIENT_SECRET;
+  if (!clientId || !clientSecret) {
+    return json({ error: "The selected Cashfree environment is not fully configured. Please contact the website administrator." }, 503);
+  }
   const base = mode === "production" ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
   const orderId = "SIT_" + Date.now() + "_" + crypto.randomUUID().replace(/-/g, "").slice(0, 12);
   const origin = new URL(request.url).origin;
@@ -51,8 +53,8 @@ export async function onRequestPost({ request, env }) {
       headers: {
         "Content-Type": "application/json",
         "x-api-version": API_VERSION,
-        "x-client-id": env.CASHFREE_CLIENT_ID,
-        "x-client-secret": env.CASHFREE_CLIENT_SECRET,
+        "x-client-id": clientId,
+        "x-client-secret": clientSecret,
         "x-idempotency-key": crypto.randomUUID()
       },
       body: JSON.stringify(payload)
