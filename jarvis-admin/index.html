@@ -19,6 +19,12 @@ small,.muted{color:var(--muted)}.hidden{display:none!important}.item{padding:12p
 .pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#203d50;color:#a8e8dc;font-size:12px}
 #notice{padding:12px;border-radius:10px;background:#172d40;color:#cfe4f7;margin:12px 0;white-space:pre-wrap}
 label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
+.quick-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.quick-link{display:flex;align-items:center;min-height:54px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#14263b;color:var(--ink);text-decoration:none;font-weight:650;transition:transform .15s,border-color .15s}
+.quick-link:hover{transform:translateY(-2px);border-color:var(--accent);background:#1a3449}
+.quick-link.primary-link{background:linear-gradient(120deg,#176b65,#245b82);border-color:#65d5c4}
+.quick-note{font-size:12px;margin-top:12px}
+@media(max-width:760px){.quick-links{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.row{flex-direction:column}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
@@ -34,6 +40,22 @@ label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
 </div><div class="actions" style="margin-top:14px"><button id="signin" type="button">Sign in</button><button id="signup" type="button" class="secondary">Create account</button><button id="resend" type="button" class="secondary">Resend confirmation email</button></div>
 </section>
 <section id="dashboard" class="hidden">
+<section class="panel" id="quickLinks">
+<h2>Founder Desktop Connector · Quick Access</h2>
+<p>Use this as your central launchpad for SURAKSHA websites, business consoles and connected service dashboards. External links open in a new tab; you may need to sign in to each service separately.</p>
+<div class="quick-links">
+<a class="quick-link primary-link" href="/jarvis-admin/">↗ Open JARVIS Console</a>
+<a class="quick-link" href="/">SURAKSHA IT STATION Website</a>
+<a class="quick-link" href="/academy/">SURAKSHA Online Academy</a>
+<a class="quick-link" href="/jarvis-admin/sales">Sales Desk</a>
+<a class="quick-link" href="https://supabase.com/dashboard/project/fdydvukyarrnrojpcyum" target="_blank" rel="noopener noreferrer">Supabase Project</a>
+<a class="quick-link" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer">Cloudflare Dashboard</a>
+<a class="quick-link" href="https://github.com/surakshaitstation-web/suraksha-it-station" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+<a class="quick-link" href="https://merchant.cashfree.com/" target="_blank" rel="noopener noreferrer">Cashfree Merchant</a>
+<a class="quick-link" href="https://postiz.com/" target="_blank" rel="noopener noreferrer">Postiz</a>
+</div>
+<p class="quick-note">Security note: these are shortcut links, not shared logins or live integrations. Keep passwords and API keys inside their official secure services.</p>
+</section>
 <div class="grid">
 <div class="panel"><p>Departments</p><div class="stat" id="deptCount">—</div></div>
 <div class="panel"><p>AI employee roles</p><div class="stat" id="agentCount">—</div></div>
