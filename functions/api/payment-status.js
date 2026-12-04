@@ -4,16 +4,19 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 });
 
 export async function onRequestGet({ request, env }) {
-  if (!env.CASHFREE_CLIENT_ID || !env.CASHFREE_CLIENT_SECRET) return json({ error: "Payment verification is not configured." }, 503);
   const orderId = new URL(request.url).searchParams.get("order_id") || "";
   if (!/^SIT_[A-Za-z0-9_-]{8,80}$/.test(orderId)) return json({ error: "Invalid order reference." }, 400);
-  const base = env.CASHFREE_ENV === "production" ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
+  const mode = env.CASHFREE_ENV === "production" ? "production" : "sandbox";
+  const clientId = mode === "production" ? env.CASHFREE_PROD_CLIENT_ID : env.CASHFREE_CLIENT_ID;
+  const clientSecret = mode === "production" ? env.CASHFREE_PROD_CLIENT_SECRET : env.CASHFREE_CLIENT_SECRET;
+  if (!clientId || !clientSecret) return json({ error: "Payment verification is not configured for the selected environment." }, 503);
+  const base = mode === "production" ? "https://api.cashfree.com/pg" : "https://sandbox.cashfree.com/pg";
   try {
     const response = await fetch(base + "/orders/" + encodeURIComponent(orderId), {
       headers: {
         "x-api-version": API_VERSION,
-        "x-client-id": env.CASHFREE_CLIENT_ID,
-        "x-client-secret": env.CASHFREE_CLIENT_SECRET
+        "x-client-id": clientId,
+        "x-client-secret": clientSecret
       }
     });
     const data = await response.json();
