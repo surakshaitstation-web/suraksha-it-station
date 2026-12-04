@@ -51,7 +51,7 @@
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const form=document.getElementById('payment-form'),button=document.getElementById('pay-button'),statusBox=document.getElementById('pay-status');
-function showStatus(message,type=''){statusBox.textContent=message;statusBox.className='pay-status'+(type?' '+type);statusBox.style.display='block';}
+function showStatus(message,type=''){statusBox.textContent=message;statusBox.className='pay-status'+(type?' '+type:'');statusBox.style.display='block';}
 button.addEventListener('click',()=>showStatus('Checking your details…'));
 form.addEventListener('invalid',()=>showStatus('Please complete all required fields and check your mobile number and payment amount.','error'),true);
 const params=new URLSearchParams(location.search),returnedOrder=params.get('order_id');
