@@ -6,6 +6,22 @@
 <style>
 :root{color-scheme:dark;--bg:#09111f;--panel:#111e31;--line:#263953;--ink:#edf4ff;--muted:#9db0c9;--accent:#65d5c4}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142b43 0,#09111f 55%);color:var(--ink);font:15px/1.5 system-ui,Segoe UI,sans-serif}main{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center}.panel{background:rgba(17,30,49,.95);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 12px}p,small{color:var(--muted)}label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,select,textarea,button{font:inherit;border-radius:9px;border:1px solid var(--line);padding:11px;background:#0b1728;color:var(--ink);width:100%}textarea{min-height:85px}button{background:#176b65;border:0;font-weight:700;cursor:pointer}button.secondary{background:#253b55}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{width:auto}.stat{font-size:28px;font-weight:750;color:var(--accent)}.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#203d50;color:#a8e8dc;font-size:12px}#notice{padding:12px;border-radius:10px;background:#172d40;margin:12px 0;white-space:pre-wrap}.hidden{display:none!important}@media(max-width:700px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}}
+
+/* Promotional artwork and service posters */
+.promo-hero{position:relative;overflow:hidden;border:1px solid #2d566b;border-radius:20px;margin:14px 0;background:#0d263b}
+.promo-hero img{display:block;width:100%;height:auto}
+.promo-hero-cta{position:absolute;left:6.2%;bottom:8%;display:inline-flex;align-items:center;justify-content:center;width:auto;padding:12px 20px;background:#65d5c4;color:#062236;text-decoration:none;border-radius:10px;font-weight:800;box-shadow:0 8px 24px #00131f55}
+.promo-heading{margin:24px 0 6px;font-size:21px}
+.promo-sub{margin:0 0 14px}
+.poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
+.poster-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:#111e31}
+.poster-card img{display:block;width:100%;height:auto}
+.poster-copy{padding:16px}
+.poster-copy h3{margin:0 0 6px;font-size:18px}
+.poster-copy p{margin:0 0 12px}
+.poster-copy a{display:inline-block;width:auto;text-decoration:none;background:#176b65;color:#fff;padding:10px 14px;border-radius:9px;font-weight:700}
+@media(max-width:700px){.poster-grid{grid-template-columns:1fr}.promo-hero-cta{left:5%;bottom:5%;padding:9px 12px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){.poster-card{transition:transform .18s ease,border-color .18s ease}.poster-card:hover{transform:translateY(-3px);border-color:#65d5c4}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
 </head>
@@ -14,6 +30,23 @@
 <div id="notice">Sign in with an authorised SURAKSHA workspace account.</div>
 <section id="auth" class="panel"><h2>Founder / team sign in</h2><label for="email">Email</label><input id="email" type="email" autocomplete="email"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><div class="actions" style="margin-top:12px"><button id="signin" type="button">Sign in</button></div></section>
 <section id="desk" class="hidden">
+<div class="promo-hero">
+ <img src="/assets/marketing/sales-hero.svg" alt="SURAKSHA IT STATION — business website design and social media management services">
+ <a class="promo-hero-cta" href="#leadInterest">Discuss your project</a>
+</div>
+<h2 class="promo-heading">Digital services to help your business show up professionally</h2>
+<p class="promo-sub">Explore our current service offerings and tell us what your business needs.</p>
+<div class="poster-grid" aria-label="SURAKSHA IT STATION service posters">
+ <article class="poster-card">
+  <img src="/assets/marketing/website-development-poster.svg" alt="Poster: business website design and development">
+  <div class="poster-copy"><h3>Business Website Design &amp; Development</h3><p>Responsive business websites, landing pages and portfolio sites, with scope and delivery confirmed before quotation.</p><a href="#leadInterest" data-service-choice="Website Development">Enquire about websites</a></div>
+ </article>
+ <article class="poster-card">
+  <img src="/assets/marketing/social-media-poster.svg" alt="Poster: social media management">
+  <div class="poster-copy"><h3>Social Media Management</h3><p>Monthly content planning, branded post and caption drafts, creative resizing and reporting where data is available.</p><a href="#leadInterest" data-service-choice="Social Media Management">Enquire about social media</a></div>
+ </article>
+</div>
+
 <div class="grid">
 <div class="panel"><p>Prepared service offers (not yet public)</p><div class="stat" id="serviceCount">—</div></div>
 <div class="panel"><p>Customer leads in pipeline</p><div class="stat" id="leadCount">—</div></div>
