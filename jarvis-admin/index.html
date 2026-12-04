@@ -40,6 +40,10 @@ label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
 <div class="panel"><p>Open tasks</p><div class="stat" id="taskCount">—</div></div>
 </div>
 <div class="panel"><h2>AI employee directory</h2><div id="agents"><p>Loading…</p></div></div>
+<div class="panel"><h2>Gemini AI connection test</h2><p>Send a test prompt to Gemini through the secure server function. This test does not execute tasks or external actions.</p>
+<label for="geminiPrompt">Test prompt</label><textarea id="geminiPrompt" maxlength="3000">Introduce yourself as SURAKSHA JARVIS and briefly explain how you can help manage the SURAKSHA business divisions. Do not claim to perform external actions.</textarea>
+<button id="testGemini" type="button" style="margin-top:12px">Test Gemini connection</button>
+<div id="geminiResponse" role="status" aria-live="polite" class="hidden" style="white-space:pre-wrap;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:14px"></div></div>
 <div class="panel"><h2>Assign a task</h2><p>Tasks are queued for review; this console does not autonomously execute AI actions yet.</p>
 <label for="taskTitle">Task title</label><input id="taskTitle" maxlength="180" placeholder="e.g. Prepare CSR proposal outline">
 <label for="taskAgent">Assign to employee</label><select id="taskAgent"></select>
@@ -87,6 +91,20 @@ label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
  $("signin").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)notice(error.message);else await refresh();};
  $("signup").onclick=async()=>{const {data,error}=await client.auth.signUp({email:$("email").value.trim(),password:$("password").value});if(error)notice(error.message);else notice(data.session?"Account created.":"Account created. Check your email for the verification link, then sign in. The owner role must be assigned separately.");};
  $("logout").onclick=async()=>{await client.auth.signOut();currentUser=null;showAuth();notice("Signed out.");};
+ $("testGemini").onclick=async()=>{
+  const button=$("testGemini"),output=$("geminiResponse"),prompt=$("geminiPrompt").value.trim();
+  if(!prompt){output.classList.remove("hidden");output.textContent="Enter a test prompt first.";return;}
+  button.disabled=true;button.textContent="Connecting to Gemini…";output.classList.remove("hidden");output.textContent="Sending your request securely…";
+  try{
+   const {data:{session},error:sessionError}=await client.auth.getSession();
+   if(sessionError||!session?.access_token)throw new Error("Your sign-in session has expired. Sign in again.");
+   const response=await fetch("/api/jarvis/gemini",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+session.access_token},body:JSON.stringify({prompt})});
+   const data=await response.json();
+   if(!response.ok)throw new Error(data.error||"Gemini request failed.");
+   output.textContent="Connected · "+data.model+"\n\n"+data.text;
+  }catch(error){output.textContent="Connection test failed: "+error.message;}
+  finally{button.disabled=false;button.textContent="Test Gemini connection";}
+ };
  $("createTask").onclick=async()=>{if(!currentUser)return;const title=$("taskTitle").value.trim(),instructions=$("taskInstructions").value.trim();if(!title||!instructions){notice("Enter a task title and instructions.");return;}const {error}=await client.from("agent_tasks").insert({org_id:ORG_ID,agent_id:$("taskAgent").value||null,created_by:currentUser.id,title,instructions,priority:$("taskPriority").value});if(error)notice(error.message);else{$("taskTitle").value="";$("taskInstructions").value="";notice("Task added to the queue.");await load();}};
  $("approvals").onclick=async e=>{const approve=e.target.closest("[data-approve]"),reject=e.target.closest("[data-reject]");const target=approve||reject;if(!target)return;const status=approve?"approved":"rejected";const {error}=await client.from("approvals").update({status,decided_by:currentUser.id,decided_at:new Date().toISOString()}).eq("id",target.dataset.approve||target.dataset.reject).eq("status","pending");if(error)notice(error.message);else{notice("Approval queue updated.");await load();}};
  client.auth.onAuthStateChange((_event,session)=>{if(session?.user){currentUser=session.user;setTimeout(refresh,0);}else if(!currentUser)showAuth();});
