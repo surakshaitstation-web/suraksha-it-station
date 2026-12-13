@@ -11,7 +11,7 @@ const ROLES = ["founder", "admin", "manager"];
 const MAX_INSTRUCTIONS = 12000;
 
 async function getAuthorisedUser(request) {
-  const match = (request.headers.get("Authorization") || "").match(/^Bearer\\s+(.+)$/i);
+  const match = (request.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!match) return { error: json({ error: "Please sign in to the JARVIS workspace." }, 401) };
   const token = match[1];
   const userResponse = await fetch(SUPABASE_URL + "/auth/v1/user", {
