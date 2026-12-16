@@ -84,12 +84,16 @@ async function poll(service) {
       continue;
     }
     const now=new Date().toISOString();
-    await db("agent_tasks?id=eq."+task.id+"&org_id=eq."+ORG_ID+"&status=eq.queued",service,{
+    const taskClaim=await db("agent_tasks?id=eq."+task.id+"&org_id=eq."+ORG_ID+"&status=eq.queued",service,{
       method:"PATCH",headers:{Prefer:"return=representation"},
       body:JSON.stringify({status:"running",execution_owner:"hermes-local-worker",started_at:now,
         completed_at:null,error_message:null,execution_attempts:Number(task.execution_attempts||0)+1,
         lease_expires_at:new Date(Date.now()+5*60*1000).toISOString(),updated_at:now})
     });
+    if(!Array.isArray(taskClaim)||taskClaim.length!==1){
+      await db("agent_task_delegations?id=eq."+delegation.id+"&org_id=eq."+ORG_ID+"&state=eq.running",service,{method:"PATCH",body:JSON.stringify({state:"queued",updated_at:now})});
+      continue;
+    }
     return {task:{id:task.id,title:task.title,instructions:task.instructions,priority:task.priority,
       role_title:agent?.role_title||"SURAKSHA Specialist",purpose:agent?.purpose||"Internal business support"}};
   }
