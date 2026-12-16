@@ -38,6 +38,32 @@ async function db(path,service,options={}) {
 }
 function uuid(value){return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(String(value||""));}
 async function poll(service) {
+  // Recover abandoned child tasks after their five-minute execution lease expires.
+  const expired=await db("agent_tasks?select=id,execution_attempts&org_id=eq."+ORG_ID+
+    "&status=eq.running&parent_task_id=not.is.null&lease_expires_at=lt."+encodeURIComponent(new Date().toISOString())+
+    "&limit=10",service);
+  for(const task of (expired||[])){
+    const now=new Date().toISOString();
+    const delegations=await db("agent_task_delegations?select=id&org_id=eq."+ORG_ID+
+      "&child_task_id=eq."+task.id+"&state=eq.running&limit=1",service);
+    const delegation=Array.isArray(delegations)?delegations[0]:null;
+    if(!delegation) continue;
+    if(Number(task.execution_attempts||0)<3){
+      await db("agent_tasks?id=eq."+task.id+"&org_id=eq."+ORG_ID+"&status=eq.running",service,{
+        method:"PATCH",body:JSON.stringify({status:"queued",execution_owner:null,lease_expires_at:null,updated_at:now})
+      });
+      await db("agent_task_delegations?id=eq."+delegation.id+"&org_id=eq."+ORG_ID+"&state=eq.running",service,{
+        method:"PATCH",body:JSON.stringify({state:"queued",updated_at:now})
+      });
+    } else {
+      await db("agent_tasks?id=eq."+task.id+"&org_id=eq."+ORG_ID+"&status=eq.running",service,{
+        method:"PATCH",body:JSON.stringify({status:"failed",error_message:"Worker lease expired after the retry limit.",completed_at:now,lease_expires_at:null,updated_at:now})
+      });
+      await db("agent_task_delegations?id=eq."+delegation.id+"&org_id=eq."+ORG_ID+"&state=eq.running",service,{
+        method:"PATCH",body:JSON.stringify({state:"failed",updated_at:now})
+      });
+    }
+  }
   const rows=await db("agent_task_delegations?select=id,org_id,parent_task_id,child_task_id,orchestrator,provider,state,depth,idempotency_key&org_id=eq."+ORG_ID+"&state=eq.queued&orchestrator=eq.hermes&order=created_at.asc&limit=5",service);
   for(const delegation of (rows||[])){
     const claimed=await db("agent_task_delegations?id=eq."+delegation.id+"&org_id=eq."+ORG_ID+"&state=eq.queued&select=id,child_task_id,parent_task_id,provider,depth",service,{
