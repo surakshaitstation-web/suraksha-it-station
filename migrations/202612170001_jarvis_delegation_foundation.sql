@@ -18,6 +18,33 @@ ALTER TABLE public.agent_tasks
   ADD COLUMN IF NOT EXISTS lease_expires_at timestamptz,
   ADD COLUMN IF NOT EXISTS idempotency_key text;
 
+-- Prevent an operator from attaching a child task to a parent in another organisation.
+CREATE OR REPLACE FUNCTION public.enforce_agent_task_parent_org()
+RETURNS trigger
+LANGUAGE plpgsql
+SET search_path TO ''
+AS $
+DECLARE
+  parent_org uuid;
+BEGIN
+  IF NEW.parent_task_id IS NULL THEN
+    RETURN NEW;
+  END IF;
+  SELECT t.org_id INTO parent_org
+  FROM public.agent_tasks t
+  WHERE t.id = NEW.parent_task_id;
+  IF parent_org IS NULL OR parent_org <> NEW.org_id THEN
+    RAISE EXCEPTION 'Parent task must belong to the same organisation.';
+  END IF;
+  RETURN NEW;
+END;
+$;
+
+DROP TRIGGER IF EXISTS agent_tasks_parent_org_guard ON public.agent_tasks;
+CREATE TRIGGER agent_tasks_parent_org_guard
+BEFORE INSERT OR UPDATE OF parent_task_id, org_id ON public.agent_tasks
+FOR EACH ROW EXECUTE FUNCTION public.enforce_agent_task_parent_org();
+
 CREATE INDEX IF NOT EXISTS agent_tasks_parent_task_idx
   ON public.agent_tasks (org_id, parent_task_id)
   WHERE parent_task_id IS NOT NULL;
