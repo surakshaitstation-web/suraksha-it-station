@@ -244,7 +244,7 @@ BEGIN
   ) THEN
     RAISE EXCEPTION 'Worker authentication failed.' USING ERRCODE = '42501';
   END IF;
-  IF p_status NOT IN ('completed','failed') THEN
+  IF p_status IS NULL OR p_status NOT IN ('completed','failed') THEN
     RAISE EXCEPTION 'Invalid worker result status.';
   END IF;
   IF p_status = 'completed' AND (p_result IS NULL OR length(btrim(p_result)) = 0) THEN
