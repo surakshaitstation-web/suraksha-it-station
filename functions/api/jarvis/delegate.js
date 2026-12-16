@@ -27,6 +27,8 @@ export async function onRequestPost({request}){
   const title=String(body.title||"").trim().slice(0,180);
   const instructions=String(body.instructions||"").trim().slice(0,12000);
   const idempotency=String(body.idempotency_key||"").trim();
+  const priority=String(body.priority||"normal");
+  if(!["low","normal","high","urgent"].includes(priority))return json({error:"Priority must be low, normal, high or urgent."},400);
   if(!/^[0-9a-f-]{36}$/i.test(parentId)||!/^[0-9a-f-]{36}$/i.test(agentId)||!title||!instructions||idempotency.length<8||idempotency.length>120)
     return json({error:"parent_task_id, agent_id, title, instructions and an 8–120 character idempotency_key are required."},400);
   const parents=await db("agent_tasks?select=id,status&org_id=eq."+ORG_ID+"&id=eq."+parentId+"&limit=1",token);
@@ -41,7 +43,7 @@ export async function onRequestPost({request}){
   const created=await db("agent_tasks?select=id,title,status&org_id=eq."+ORG_ID,token,{
    method:"POST",headers:{Prefer:"return=representation"},
    body:JSON.stringify({org_id:ORG_ID,agent_id:agentId,created_by:user.id,parent_task_id:parentId,
-    idempotency_key:idempotency,title,instructions,priority:String(body.priority||"normal"),
+    idempotency_key:idempotency,title,instructions,priority,
     status:"queued",execution_owner:"hermes"})
   });
   const child=Array.isArray(created)?created[0]:null;
