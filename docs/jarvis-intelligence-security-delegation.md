@@ -87,3 +87,37 @@ source is explicitly integrated and tested.
   authentication setting and is not changed by this branch.
 - Supabase reports overlapping permissive SELECT policies on several tables.
   Review them for performance and least privilege; do not remove policies blindly.
+
+
+## Hermes bridge implementation slice
+
+The branch now includes:
+
+- `POST /api/jarvis/delegate`: authenticated founder/admin/manager endpoint that
+  creates an organisation-scoped child task and a Hermes delegation record.
+- `GET /api/jarvis/bridge`: worker-token-only poll endpoint. It rejects browser
+  Origin requests and returns only queued Hermes child tasks in the configured
+  organisation.
+- `POST /api/jarvis/bridge`: worker-token-only completion endpoint that stores
+  draft output or a bounded failure result.
+- `worker/jarvis_worker.py`: outbound-only Python worker using the local Hermes
+  OpenAI-compatible chat-completions endpoint on loopback.
+- `jarvis-admin/delegation.html`: authenticated UI to select a parent task and
+  existing AI employee and create a child task.
+- Five-minute child-task leases and bounded stale-lease recovery up to three
+  attempts.
+
+The bridge currently uses a Cloudflare server-side Supabase service-role secret
+because the worker has no user session. This credential bypasses RLS. It is never
+sent to the browser or worker, and the bridge restricts access to the existing
+organisation and a narrow task/delegation contract. This is still a high-risk
+privileged boundary and must receive an independent security review before
+secrets are configured or the bridge is deployed. A dedicated least-privilege
+worker credential or Supabase Edge Function should be preferred where practical.
+
+### Current status
+
+The code is committed to the development branch only. It has not been deployed.
+The migration has not been applied. Cloudflare secrets have not been created.
+The local worker has not been started or installed as a service. No AI employee
+has been activated and no provider key has been added.
