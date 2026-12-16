@@ -12,6 +12,19 @@ function workerToken(env) {
   return token;
 }
 
+async function sameSecret(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  const enc = new TextEncoder();
+  const [left, right] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(a)),
+    crypto.subtle.digest("SHA-256", enc.encode(b))
+  ]);
+  const x = new Uint8Array(left), y = new Uint8Array(right);
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x[i] ^ y[i];
+  return diff === 0;
+}
+
 async function rpc(name, token, payload = {}) {
   const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/" + name, {
     method: "POST",
@@ -43,6 +56,9 @@ export async function onRequest({ request, env }) {
 
   try {
     const token = workerToken(env);
+    const match = (request.headers.get("Authorization") || "").match(/^Bearer\\s+(.+)$/i);
+    if (!match || !(await sameSecret(match[1], token)))
+      return json({ error: "Worker authentication failed." }, 401);
     if (request.method === "GET") {
       const result = await rpc("jarvis_worker_claim", token);
       return json(result && typeof result === "object" ? result : { task: null });
