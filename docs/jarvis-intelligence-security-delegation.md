@@ -107,13 +107,17 @@ The branch now includes:
 - Five-minute child-task leases and bounded stale-lease recovery up to three
   attempts.
 
-The bridge currently uses a Cloudflare server-side Supabase service-role secret
-because the worker has no user session. This credential bypasses RLS. It is never
-sent to the browser or worker, and the bridge restricts access to the existing
-organisation and a narrow task/delegation contract. This is still a high-risk
-privileged boundary and must receive an independent security review before
-secrets are configured or the bridge is deployed. A dedicated least-privilege
-worker credential or Supabase Edge Function should be preferred where practical.
+The bridge no longer uses the Supabase service-role key. It calls only two
+narrowly scoped Postgres RPCs using the project's publishable key:
+`jarvis_worker_claim` and `jarvis_worker_complete`. Both functions validate a
+high-entropy worker token against a SHA-256 digest in a private schema, are
+hard-scoped to the configured organisation, and perform claim/completion
+atomically. The raw worker token is stored only as a Cloudflare secret and in
+the local worker's ignored `.env`; Supabase stores only its digest. RPC execution
+is granted to `anon` solely because the worker has no Supabase user session;
+the RPCs expose no general table access or arbitrary SQL. Only AI employees
+whose status is explicitly `active` can receive tasks. The migration and
+credential registration are still pending review and explicit approval.
 
 ### Current status
 
