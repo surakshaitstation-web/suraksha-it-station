@@ -23,7 +23,7 @@ CREATE OR REPLACE FUNCTION public.enforce_agent_task_parent_org()
 RETURNS trigger
 LANGUAGE plpgsql
 SET search_path TO ''
-AS $
+AS $$
 DECLARE
   parent_org uuid;
 BEGIN
@@ -38,7 +38,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$$;
 
 DROP TRIGGER IF EXISTS agent_tasks_parent_org_guard ON public.agent_tasks;
 CREATE TRIGGER agent_tasks_parent_org_guard
