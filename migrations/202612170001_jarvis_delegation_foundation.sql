@@ -114,7 +114,7 @@ CREATE TABLE IF NOT EXISTS jarvis_private.worker_credentials (
 );
 REVOKE ALL ON TABLE jarvis_private.worker_credentials FROM PUBLIC, anon, authenticated;
 
-CREATE OR REPLACE FUNCTION public.jarvis_worker_claim(p_worker_token text)
+CREATE OR REPLACE FUNCTION jarvis_private.jarvis_worker_claim_internal(p_worker_token text)
 RETURNS jsonb
 LANGUAGE plpgsql
 SECURITY DEFINER
@@ -174,8 +174,8 @@ BEGIN
     AND d.orchestrator = 'hermes'
     AND t.status = 'queued' AND a.status = 'active'
   ORDER BY d.created_at ASC
-  FOR UPDATE OF d SKIP LOCKED
-  LIMIT 1;
+  LIMIT 1
+  FOR UPDATE OF d SKIP LOCKED;
 
   IF NOT FOUND THEN
     RETURN jsonb_build_object('task', NULL);
@@ -219,7 +219,7 @@ BEGIN
 END;
 $$;
 
-CREATE OR REPLACE FUNCTION public.jarvis_worker_complete(
+CREATE OR REPLACE FUNCTION jarvis_private.jarvis_worker_complete_internal(
   p_worker_token text,
   p_task_id uuid,
   p_status text,
@@ -282,6 +282,29 @@ BEGIN
   RETURN jsonb_build_object('ok', true, 'task_id', p_task_id, 'status', p_status);
 END;
 $$;
+
+-- Internal privileged routines stay in the non-exposed schema. Public RPCs below
+-- are SECURITY INVOKER wrappers; callers cannot reach internal objects via PostgREST.
+REVOKE ALL ON FUNCTION jarvis_private.jarvis_worker_claim_internal(text) FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION jarvis_private.jarvis_worker_complete_internal(text, uuid, text, text, text, text) FROM PUBLIC, anon, authenticated;
+GRANT USAGE ON SCHEMA jarvis_private TO anon;
+GRANT EXECUTE ON FUNCTION jarvis_private.jarvis_worker_claim_internal(text) TO anon;
+GRANT EXECUTE ON FUNCTION jarvis_private.jarvis_worker_complete_internal(text, uuid, text, text, text, text) TO anon;
+
+CREATE OR REPLACE FUNCTION public.jarvis_worker_claim(p_worker_token text)
+RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path TO ''
+AS $ SELECT jarvis_private.jarvis_worker_claim_internal(p_worker_token); $;
+
+CREATE OR REPLACE FUNCTION public.jarvis_worker_complete(
+  p_worker_token text, p_task_id uuid, p_status text,
+  p_result text DEFAULT NULL, p_error text DEFAULT NULL, p_execution_model text DEFAULT NULL
+)
+RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path TO ''
+AS $
+  SELECT jarvis_private.jarvis_worker_complete_internal(
+    p_worker_token, p_task_id, p_status, p_result, p_error, p_execution_model
+  );
+$;
 
 REVOKE ALL ON FUNCTION public.jarvis_worker_claim(text) FROM PUBLIC, authenticated;
 REVOKE ALL ON FUNCTION public.jarvis_worker_complete(text, uuid, text, text, text, text) FROM PUBLIC, authenticated;
