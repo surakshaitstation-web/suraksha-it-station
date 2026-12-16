@@ -56,7 +56,7 @@ export async function onRequest({ request, env }) {
 
   try {
     const token = workerToken(env);
-    const match = (request.headers.get("Authorization") || "").match(/^Bearer\\s+(.+)$/i);
+    const match = (request.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
     if (!match || !(await sameSecret(match[1], token)))
       return json({ error: "Worker authentication failed." }, 401);
     if (request.method === "GET") {
