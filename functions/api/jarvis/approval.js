@@ -6,7 +6,14 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 const SUPABASE_URL = "https://fdydvukyarrnrojpcyum.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8";
 const ORG_ID = "52b5e9bc-0243-468c-85cd-0a03f4952276";
-const ALLOWED_ORIGIN = "https://surakshitstation.pages.dev";
+function isAllowedOrigin(value) {
+  try {
+    const origin = new URL(value);
+    return origin.protocol === "https:" &&
+      (origin.hostname === "surakshitstation.pages.dev" || origin.hostname.endsWith(".surakshitstation.pages.dev")) &&
+      origin.origin === value;
+  } catch { return false; }
+}
 
 export async function onRequestPost({ request }) {
   if (!isAllowedOrigin(request.headers.get("Origin") || "")) return json({ error: "Request origin is not allowed." }, 403);
