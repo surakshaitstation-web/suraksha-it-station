@@ -46,8 +46,8 @@ After Cashfree approves the merchant account and provides live credentials, add 
 
 ## Routes
 
-- `POST /api/create-order`: validates customer details and amount, then creates a Cashfree order.
-- `GET /api/payment-status?order_id=...`: fetches authoritative order status from Cashfree.
+- `POST /checkout/create-order`: validates customer details and amount, then creates a Cashfree order.
+- `GET /checkout/payment-status?order_id=...`: fetches authoritative order status from Cashfree.
 - `POST /checkout/webhook`: validates the webhook signature and acknowledges the event.
 
-The checkout form permits payments from ₹1 to ₹1,00,000 for an agreed service/invoice. Adjust the server-side cap in `functions/api/create-order.js` if your approved business use case needs a different limit. The amount is supplied by the payer; reconcile it against your quotation/invoice before delivering paid services.
+The checkout form permits payments from ₹1 to ₹1,00,000 for an agreed service/invoice. Adjust the server-side cap in `functions/checkout/create-order.js` if your approved business use case needs a different limit. The amount is supplied by the payer; reconcile it against your quotation/invoice before delivering paid services.
