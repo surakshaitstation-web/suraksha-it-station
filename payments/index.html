@@ -19,12 +19,55 @@ main{padding:44px 0 70px}.layout{display:grid;grid-template-columns:minmax(0,1.5
 footer{background:#07152e;color:#d5e1f0;padding:24px 4%;text-align:center;font-size:12px}.site-footer-signature{margin-top:12px}.site-footer-inner{display:flex;justify-content:center;align-items:center;gap:12px}.site-footer-inner img{width:44px;height:44px;object-fit:contain}.site-footer-copy{display:grid;text-align:left}.site-footer-copy span{color:#9fe8ef;font-size:11px}.site-footer-copy small{font-size:11px;color:#b9c9df}
 @media(max-width:920px){.site-header-inner{flex-wrap:wrap;padding:10px}.site-links{overflow:auto;flex-wrap:nowrap;width:100%}.layout{grid-template-columns:1fr}.summary-card{position:static}.trust-grid{grid-template-columns:1fr}.trust-item+.trust-item{border-left:0;border-top:1px solid var(--line)}}
 @media(max-width:600px){.hero{padding:46px 0 58px}.hero p{font-size:15px}.field-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.form-card{padding:18px}.trust-item{padding:14px 17px}.summary-card{border-radius:17px}}
+</style><style id="secure-payment-visual">
+/* Premium, security-led payment experience */
+body{background:radial-gradient(circle at 8% 18%,#ffd9e8 0,transparent 28%),radial-gradient(circle at 94% 42%,#d9d2ff 0,transparent 28%),linear-gradient(135deg,#fff0f5 0%,#f4efff 48%,#e7fbf8 100%);background-attachment:fixed}
+.hero{background:radial-gradient(circle at 82% 20%,#f65e9b66,transparent 28%),radial-gradient(circle at 12% 100%,#7c68ff77,transparent 34%),linear-gradient(118deg,#0b1738 0%,#34327b 58%,#087c83 100%)}
+.trust-grid{background:linear-gradient(110deg,#fff2f7,#f2efff 52%,#e9fbf8);border-color:#e6d8ef;box-shadow:0 18px 44px #43275d18}
+.trust-item:nth-child(1) .trust-icon{background:linear-gradient(135deg,#ffd8e7,#ffedf4)}
+.trust-item:nth-child(2) .trust-icon{background:linear-gradient(135deg,#e1d9ff,#f1edff)}
+.trust-item:nth-child(3) .trust-icon{background:linear-gradient(135deg,#d4f5ef,#e9fffa)}
+.form-card{background:linear-gradient(145deg,#fff 0%,#fff5fa 48%,#f5f2ff 100%);border:1px solid #ead7e8;box-shadow:0 22px 55px #3c285a1b}
+.section-heading{padding:13px 15px;border-radius:15px;background:linear-gradient(100deg,#ffe5ef 0%,#eee8ff 56%,#e2f8f5 100%);margin-bottom:19px}
+.section-number{background:linear-gradient(135deg,#e84e91,#7155e8 60%,#079e9a);box-shadow:0 8px 18px #9d4b9e38}
+.field input,.field select,.field textarea{background:linear-gradient(135deg,#fff 0%,#fff8fc 100%);border:1px solid #e6cfe0;box-shadow:0 3px 10px #4a2e5a08}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#b65baf;box-shadow:0 0 0 4px #c45a9d20,0 5px 14px #4a2e5a0c}
+.service-select{background:linear-gradient(115deg,#fff0f6,#f0ebff,#e7fbf8)!important;border-color:#cfc0ec!important}
+.form-divider{height:2px;background:linear-gradient(90deg,#f2a8c7,#b8a9f4,#9ce0d9);opacity:.75}
+.terms{background:linear-gradient(110deg,#fff0f5,#f1edff);border-color:#e7cde0}
+.terms input{accent-color:#b34591}
+.submit-btn{background:linear-gradient(105deg,#d83f85 0%,#7250df 52%,#078f99 100%);box-shadow:0 13px 26px #7e3b9b40}
+.summary-card{background:linear-gradient(145deg,#fff 0%,#f5f0ff 55%,#e9faf7 100%);border:1px solid #dcd4f0;box-shadow:0 22px 50px #3c285a1b}
+.summary-head{background:radial-gradient(circle at 90% 0%,#e75c9a66,transparent 40%),linear-gradient(125deg,#111b40,#55439a 62%,#087e86)}
+.summary-line{border-color:#e8dced}
+.summary-total{padding:15px;border-radius:13px;background:linear-gradient(105deg,#ffe7f0,#eee9ff,#e2f8f4)}
+.summary-total strong{color:#a23d91}
+.secure-list{padding:16px;border-radius:14px;background:linear-gradient(135deg,#e8f9f5,#f1edff)}
+.secure-list div{font-weight:600}
+.secure-list b{color:#078b79}
+.declaration{background:linear-gradient(115deg,#ffe0eb 0%,#eee5ff 50%,#d9f7f1 100%);border:1px solid #e4cce3;box-shadow:0 16px 35px #4a2e5a12}
+.help-line{padding:17px;border-radius:14px;background:linear-gradient(100deg,#fff0f6,#f1edff,#e7faf6);border:1px solid #e5d8ec}
+.verification-band{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px auto 0}
+.verification-step{padding:15px;border-radius:15px;border:1px solid #e5d8ee;background:linear-gradient(145deg,#fff,#fff2f7);box-shadow:0 9px 22px #3c285a0c}
+.verification-step:nth-child(2){background:linear-gradient(145deg,#fff,#f1edff)}
+.verification-step:nth-child(3){background:linear-gradient(145deg,#fff,#e8f9f6)}
+.verification-step:nth-child(4){background:linear-gradient(145deg,#fff,#fff4e9)}
+.verification-step b{display:block;font-size:13px;color:#392e70;margin-bottom:4px}
+.verification-step span{display:block;font-size:11px;color:#68748e;line-height:1.45}
+.verification-step i{font-style:normal;display:inline-grid;place-items:center;width:29px;height:29px;border-radius:9px;color:#fff;background:linear-gradient(135deg,#d94b91,#7054df);margin-bottom:8px}
+@media(max-width:920px){.verification-band{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.verification-band{grid-template-columns:1fr}.section-heading{padding:11px}}
 </style></head>
 <body>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header>
 <section class="hero"><div class="wrap hero-content"><div class="eyebrow">A secure and transparent way to pay</div><h1>Simple payments. Clear commitments. Complete confidence.</h1><p>Make a payment only for a service, project, training programme, advertisement or subscription agreed with SURAKSHA IT STATION. Your payment journey is designed around clarity, security and customer trust.</p><div class="hero-pills"><span>🔒 Secure Cashfree checkout</span><span>✓ Confirmed services only</span><span>🤝 Customer-first commitment</span></div></div></section>
 <div class="wrap trust-strip"><div class="trust-grid"><div class="trust-item"><div class="trust-icon">🛡️</div><div><strong>Secure payment hand-off</strong><small>Payment details handled by Cashfree</small></div></div><div class="trust-item"><div class="trust-icon">📄</div><div><strong>Clear payment reference</strong><small>Link your payment to an agreed service or invoice</small></div></div><div class="trust-item"><div class="trust-icon">💬</div><div><strong>Human support</strong><small>Contact our team if you need assistance</small></div></div></div></div>
-<main><div class="wrap"><div class="layout">
+<div class="wrap"><div class="verification-band" aria-label="Payment security and verification steps">
+<div class="verification-step"><i>01</i><b>Customer details</b><span>Enter accurate contact and payer information so the order can be identified.</span></div>
+<div class="verification-step"><i>02</i><b>Review the amount</b><span>Match the selected service and amount with your approved quotation or invoice.</span></div>
+<div class="verification-step"><i>03</i><b>Bank-side authentication</b><span>Complete any OTP, UPI or card authentication only inside your bank or payment app/Cashfree checkout.</span></div>
+<div class="verification-step"><i>04</i><b>Payment confirmation</b><span>We verify the transaction status through the payment server before treating it as paid.</span></div>
+</div></div><main><div class="wrap"><div class="layout">
 <section class="form-card" aria-labelledby="payment-form-title">
 <div class="section-heading"><div class="section-number">01</div><div><h2 id="payment-form-title">Customer information</h2><p>Enter the details of the person or organisation making the payment.</p></div></div>
 <form id="payment-form">
