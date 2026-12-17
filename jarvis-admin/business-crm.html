@@ -26,6 +26,7 @@
 <div class="field"><label>Expected close date</label><input id="oppClose" type="date"></div>
 <div class="field full"><button type="submit">Create opportunity</button></div></form>
 <div class="tablewrap"><table><thead><tr><th>Opportunity</th><th>Business</th><th>Stage</th><th>Value</th><th>Expected close</th></tr></thead><tbody id="opps"></tbody></table></div></section>
+<section class="panel"><h2>Follow-up activity log</h2><form id="activityForm" class="grid"><div class="field"><label>Business lead *</label><select id="activityLead" required></select></div><div class="field"><label>Activity type</label><select id="activityType"><option>note</option><option>call</option><option>email</option><option>meeting</option><option>proposal</option><option>follow_up</option><option>status_change</option></select></div><div class="field full"><label>Activity / next step *</label><textarea id="activitySummary" required minlength="2" maxlength="3000"></textarea></div><div class="field"><label>Due date</label><input id="activityDue" type="datetime-local"></div><div class="field full"><button type="submit">Save activity</button></div></form><div id="activities"></div></section>
 </div></main>
 <script>
 (()=>{const URL="https://fdydvukyarrnrojpcyum.supabase.co",KEY="sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8",ORG="52b5e9bc-0243-468c-85cd-0a03f4952276";const db=window.supabase.createClient(URL,KEY),$=id=>document.getElementById(id);let user=null,rows=[];
