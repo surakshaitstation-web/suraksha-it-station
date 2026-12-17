@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#101b3d">
-<meta name="description" content="SURAKSHA AdReach advertiser workspace: manage your business profile, three free ad submissions and campaign reviews.">
+<meta name="description" content="SURAKSHA AdReach advertiser workspace: manage your business profile, five free ad submissions and campaign reviews.">
 <title>AdReach Advertiser Workspace | SURAKSHA IT STATION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,7 +22,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
 <body>
 <header><div class="wrap nav"><a class="brand" href="/"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION"><span>SURAKSHA IT STATION<small>LEARN. INNOVATE. GROW.</small></span></a><div class="actions"><a class="btn secondary" href="/advertise/">AdReach overview</a><a class="btn secondary" href="/">Main website</a><button id="signout" class="btn danger hidden" type="button">Sign out</button></div></div></header>
 <main class="wrap">
-<section class="intro"><h1>AdReach Advertiser Workspace</h1><p>Manage your business profile, submit advertisements for SURAKSHA review and track assisted publisher submissions. Three free submissions are available after business verification.</p></section>
+<section class="intro"><h1>AdReach Advertiser Workspace</h1><p>Manage your business profile, submit advertisements for SURAKSHA review and track assisted publisher submissions. Five free submissions are available after business verification.</p></section>
 <div id="message" class="notice" role="status" aria-live="polite">Sign in or create an advertiser account to continue.</div>
 <section id="auth" class="panel">
 <h2>Advertiser sign in</h2><p class="muted">Use a verified email address. New accounts must confirm their email before signing in.</p>
@@ -34,9 +34,9 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
 <section class="panel"><h2>Business profile</h2><p class="muted">Complete your business details. SURAKSHA reviews the information before enabling the free submission credits.</p>
 <form id="profileForm" class="grid">
 <div class="field"><label for="businessName">Business / company name *</label><input id="businessName" maxlength="160" required></div>
-<div class="field"><label for="contactName">Contact person *</label><input id="contactName" maxlength="120" required></div>
+<div class="field"><label for="contactName">Full name of advertiser *</label><input id="contactName" maxlength="120" required></div>
 <div class="field"><label for="contactEmail">Business email *</label><input id="contactEmail" type="email" required></div>
-<div class="field"><label for="phone">Phone / WhatsApp</label><input id="phone" type="tel" maxlength="40"></div>
+<div class="field"><label for="phone">Contact number / WhatsApp *</label><input id="phone" type="tel" minlength="7" maxlength="25" pattern="[+0-9() .-]{7,25}" autocomplete="tel" required></div>
 <div class="field"><label for="website">Website</label><input id="website" type="url" placeholder="https://example.com"></div>
 <div class="field"><label for="category">Business category *</label><input id="category" maxlength="120" required placeholder="e.g. Education, Retail, Professional services"></div>
 <div class="field"><label for="country">Country *</label><input id="country" maxlength="80" value="India" required></div>
@@ -79,7 +79,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
    if(error) throw error;
    profile=data;
    $("profileStatus").textContent=profile?.verification_status || "Not set";
-   $("credits").textContent=profile ? Math.max(0,3-profile.trial_submissions_used) : "3";
+   $("credits").textContent=profile ? Math.max(0,5-profile.trial_submissions_used) : "3";
    $("verificationNote").textContent=profile?.verification_note || (profile ? "Your profile is awaiting SURAKSHA verification." : "Create your profile to request business verification.");
    if(profile){
      $("businessName").value=profile.business_name||"";$("contactName").value=profile.contact_name||"";
@@ -87,7 +87,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
      $("website").value=profile.website||"";$("category").value=profile.business_category||"";
      $("country").value=profile.country||"India";$("marketingConsent").checked=!!profile.marketing_consent;$("campaignContactEmail").value=profile.contact_email||"";$("campaignContactPhone").value=profile.phone||"";
    }
-   $("campaignPanel").classList.toggle("hidden",!(profile && profile.verification_status==="verified" && profile.trial_submissions_used<3));
+   $("campaignPanel").classList.toggle("hidden",!(profile && profile.verification_status==="verified" && profile.trial_submissions_used<5));
  }
  async function loadCampaigns(){
    const {data,error}=await db.from("adreach_campaigns").select("*").eq("user_id",session.user.id).order("created_at",{ascending:false});
@@ -118,7 +118,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
      db.from("adreach_campaigns").select("*, advertiser_profiles(business_name,contact_email)").order("created_at",{ascending:false})
    ]);
    if(p.error) throw p.error;if(c.error) throw c.error;
-   $("adminProfiles").innerHTML=p.data.length?p.data.map(x=>'<div class="admin-item"><b>'+esc(x.business_name)+'</b> '+statusPill(x.verification_status)+'<p>'+esc(x.contact_name)+' · '+esc(x.contact_email)+' · '+esc(x.country)+'</p><p class="subtle">'+esc(x.website||"No website")+' · credits used '+x.trial_submissions_used+'/3</p>'+(x.verification_status==="pending"?'<div class="actions"><button class="btn" data-verify="'+esc(x.id)+'">Verify business</button><button class="btn danger" data-reject-profile="'+esc(x.id)+'">Reject</button></div>':'')+'</div>').join(""):"No advertiser profiles.";
+   $("adminProfiles").innerHTML=p.data.length?p.data.map(x=>'<div class="admin-item"><b>'+esc(x.business_name)+'</b> '+statusPill(x.verification_status)+'<p>'+esc(x.contact_name)+' · '+esc(x.contact_email)+' · '+esc(x.phone||"No contact number")+' · '+esc(x.country)+'</p><p class="subtle">'+esc(x.website||"No website")+' · credits used '+x.trial_submissions_used+'/5</p>'+(x.verification_status==="pending"?'<div class="actions"><button class="btn" data-verify="'+esc(x.id)+'">Verify business</button><button class="btn danger" data-reject-profile="'+esc(x.id)+'">Reject</button></div>':'')+'</div>').join(""):"No advertiser profiles.";
    $("adminCampaigns").innerHTML=c.data.length?c.data.map(x=>'<div class="admin-item"><b>'+esc(x.title)+'</b> '+statusPill(x.status)+'<p>'+esc(x.advertiser_profiles?.business_name||"Advertiser")+' · '+esc(x.advertiser_profiles?.contact_email||"")+'</p><p>'+esc(x.ad_copy)+'</p><p>Contact: '+esc(x.contact_email||"Not supplied")+' · '+esc(x.contact_phone||"Not supplied")+'</p>'+(x.creative_url?'<p><img src="'+esc(x.creative_url)+'" alt="Ad banner" style="width:min(100%,520px);border-radius:10px"></p>':'')+'<p><a href="'+esc(x.destination_url)+'" target="_blank" rel="noopener noreferrer">Open destination</a></p>'+(x.moderation_note?'<p class="subtle">Note: '+esc(x.moderation_note)+'</p>':'')+(x.status==="submitted"?'<div class="actions"><button class="btn" data-approve="'+esc(x.id)+'">Approve</button><button class="btn danger" data-reject-campaign="'+esc(x.id)+'">Reject</button></div>':'')+(x.status==="approved"||x.status==="published"?'<div class="field"><label>Publisher / directory name</label><input data-publisher="'+esc(x.id)+'" placeholder="Publisher name"><label>Submission page URL</label><input data-submission="'+esc(x.id)+'" type="url" placeholder="https://..."><label>Published ad URL (if live)</label><input data-live="'+esc(x.id)+'" type="url" placeholder="https://..."><label>Outcome</label><select data-outcome="'+esc(x.id)+'"><option value="submitted">Submitted</option><option value="published">Published</option><option value="failed">Could not publish</option></select><button class="btn" data-record="'+esc(x.id)+'" style="margin-top:8px">Record publisher outcome</button></div>':'')+'</div>').join(""):"No campaigns in the review queue.";
    $("adminProfiles").querySelectorAll("[data-verify]").forEach(b=>b.addEventListener("click",()=>reviewProfile(b.dataset.verify,"verified")));
    $("adminProfiles").querySelectorAll("[data-reject-profile]").forEach(b=>b.addEventListener("click",()=>reviewProfile(b.dataset.rejectProfile,"rejected")));
@@ -137,7 +137,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  $("signin").addEventListener("click",()=>run(async()=>{const {data,error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;session=data.session;await refresh();note("Signed in successfully.","success");}));
  $("signup").addEventListener("click",()=>run(async()=>{const {data,error}=await db.auth.signUp({email:$("authEmail").value.trim(),password:$("authPassword").value,options:{emailRedirectTo:location.origin+"/advertise/account/"}});if(error)throw error;if(data.session){session=data.session;await refresh();note("Account created. Complete your business profile.","success");}else note("Account created. Please check your email and confirm your address before signing in.","success");}));
  $("signout").addEventListener("click",()=>run(async()=>{await db.auth.signOut();session=null;profile=null;$("workspace").classList.add("hidden");$("auth").classList.remove("hidden");$("signout").classList.add("hidden");note("You have signed out.");}));
- $("profileForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!session)throw new Error("Please sign in again.");const values={business_name:$("businessName").value.trim(),contact_name:$("contactName").value.trim(),contact_email:$("contactEmail").value.trim(),phone:$("phone").value.trim()||null,website:$("website").value.trim()||null,business_category:$("category").value.trim(),country:$("country").value.trim(),marketing_consent:$("marketingConsent").checked};if(profile){const {error}=await db.from("advertiser_profiles").update(values).eq("id",profile.id);if(error)throw error;}else{const {error}=await db.from("advertiser_profiles").insert({...values,user_id:session.user.id});if(error)throw error;}note("Business profile saved. SURAKSHA will review it before enabling ad submissions.","success");await refresh();}));
+ $("profileForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!session)throw new Error("Please sign in again.");const values={business_name:$("businessName").value.trim(),contact_name:$("contactName").value.trim(),contact_email:$("contactEmail").value.trim(),phone:$("phone").value.trim(),website:$("website").value.trim()||null,business_category:$("category").value.trim(),country:$("country").value.trim(),marketing_consent:$("marketingConsent").checked};if(profile){const {error}=await db.from("advertiser_profiles").update(values).eq("id",profile.id);if(error)throw error;}else{const {error}=await db.from("advertiser_profiles").insert({...values,user_id:session.user.id});if(error)throw error;}note("Business profile saved. SURAKSHA will review it before enabling ad submissions.","success");await refresh();}));
 
  async function uploadBanner(){
    if(selectedBannerUrl && selectedBannerPath) return selectedBannerUrl;
@@ -167,7 +167,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
    if(!$("campaignForm").reportValidity()) return;
    if(!profile||profile.verification_status!=="verified")throw new Error("Your business profile must be verified first.");
    if(!profile.contact_email && !$("campaignContactEmail").value.trim())throw new Error("Enter a campaign contact email.");
-   if(profile.trial_submissions_used>=3)throw new Error("Your three free submissions have been used. Contact SURAKSHA for campaign support.");
+   if(profile.trial_submissions_used>=5)throw new Error("Your five free submissions have been used. Contact SURAKSHA for campaign support.");
    $("shareAd").disabled=true;
    const creative=await uploadBanner();
    const values={advertiser_id:profile.id,user_id:session.user.id,title:$("campaignTitle").value.trim(),ad_copy:$("adCopy").value.trim(),destination_url:$("destinationUrl").value.trim(),creative_url:creative,creative_path:selectedBannerPath,contact_email:$("campaignContactEmail").value.trim(),contact_phone:$("campaignContactPhone").value.trim()||null,banner_format:$("bannerFormat").value,target_market:$("targetMarket").value.trim()};
