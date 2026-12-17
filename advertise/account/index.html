@@ -68,7 +68,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  const ORG = "52b5e9bc-0243-468c-85cd-0a03f4952276";
  const db = window.supabase.createClient(URL, KEY);
  const $ = id => document.getElementById(id);
- let session = null, profile = null, isOperator = false, selectedBannerPath = null, selectedBannerUrl = null;
+ let session = null, profile = null, isOperator = false, selectedBannerPath = null, selectedBannerUrl = null, localPreviewUrl = null;
  $("year").textContent = new Date().getFullYear();
  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const note = (message, type="") => { $("message").textContent = message; $("message").className = "notice" + (type ? " " + type : ""); };
@@ -140,6 +140,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  $("profileForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!session)throw new Error("Please sign in again.");const values={business_name:$("businessName").value.trim(),contact_name:$("contactName").value.trim(),contact_email:$("contactEmail").value.trim(),phone:$("phone").value.trim()||null,website:$("website").value.trim()||null,business_category:$("category").value.trim(),country:$("country").value.trim()};if(profile){const {error}=await db.from("advertiser_profiles").update(values).eq("id",profile.id);if(error)throw error;}else{const {error}=await db.from("advertiser_profiles").insert({...values,user_id:session.user.id});if(error)throw error;}note("Business profile saved. SURAKSHA will review it before enabling ad submissions.","success");await refresh();}));
 
  async function uploadBanner(){
+   if(selectedBannerUrl && selectedBannerPath) return selectedBannerUrl;
    const file=$("creativeFile").files[0];
    if(!file) throw new Error("Please upload an ad banner or photo.");
    if(!["image/jpeg","image/png","image/webp"].includes(file.type)) throw new Error("Please use JPG, PNG or WebP format.");
@@ -158,10 +159,10 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
    $("previewContacts").textContent=[$("campaignContactEmail").value,$("campaignContactPhone").value].filter(Boolean).join(" · ")||"Contact details will appear here.";
    const ratio=$("bannerFormat").value;
    $("previewBanner").style.aspectRatio=ratio==="square"?"1 / 1":ratio==="portrait"?"9 / 16":"1200 / 628";
-   $("previewBanner").innerHTML=selectedBannerUrl?'<img src="'+esc(selectedBannerUrl)+'" alt="Advertisement banner preview">':'<span>Upload a banner to preview your advertisement</span>';
+   $("previewBanner").innerHTML=(selectedBannerUrl||localPreviewUrl)?'<img src="'+esc(selectedBannerUrl||localPreviewUrl)+'" alt="Advertisement banner preview">':'<span>Upload a banner to preview your advertisement</span>';
  }
  ["campaignTitle","adCopy","campaignContactEmail","campaignContactPhone","bannerFormat"].forEach(id=>$(id).addEventListener("input",updatePreview));
- $("creativeFile").addEventListener("change",()=>run(async()=>{const file=$("creativeFile").files[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Use JPG, PNG or WebP up to 5 MB.");const local=URL.createObjectURL(file);$("previewBanner").innerHTML='<img src="'+local+'" alt="Local advertisement banner preview">';updatePreview();}));
+ $("creativeFile").addEventListener("change",()=>run(async()=>{const file=$("creativeFile").files[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Use JPG, PNG or WebP up to 5 MB.");if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=URL.createObjectURL(file);updatePreview();}));
  async function shareAd(){
    if(!$("campaignForm").reportValidity()) return;
    if(!profile||profile.verification_status!=="verified")throw new Error("Your business profile must be verified first.");
@@ -173,13 +174,13 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
    if(error)throw error;
    const {error:submitError}=await db.rpc("submit_adreach_campaign",{target_campaign:campaign.id});
    if(submitError)throw submitError;
-   $("campaignForm").reset();selectedBannerPath=null;selectedBannerUrl=null;$("targetMarket").value="India";$("campaignContactEmail").value=profile.contact_email||"";$("campaignContactPhone").value=profile.phone||"";updatePreview();
+   $("campaignForm").reset();selectedBannerPath=null;selectedBannerUrl=null;localPreviewUrl=null;$("targetMarket").value="India";$("campaignContactEmail").value=profile.contact_email||"";$("campaignContactPhone").value=profile.phone||"";updatePreview();
    note("Your advertisement has been shared with SURAKSHA for moderation. One free submission credit has been used. This is not yet a public post; publisher placement will be recorded only after a genuine submission.","success");
    await refresh();
  }
  $("shareAd").addEventListener("click",()=>run(shareAd));
 
- $("campaignForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!profile||profile.verification_status!=="verified")throw new Error("Your business profile must be verified first.");const values={advertiser_id:profile.id,user_id:session.user.id,title:$("campaignTitle").value.trim(),ad_copy:$("adCopy").value.trim(),destination_url:$("destinationUrl").value.trim(),creative_url:selectedBannerUrl,creative_path:selectedBannerPath,contact_email:$("campaignContactEmail").value.trim(),contact_phone:$("campaignContactPhone").value.trim()||null,banner_format:$("bannerFormat").value,target_market:$("targetMarket").value.trim()};const {error}=await db.from("adreach_campaigns").insert(values);if(error)throw error;$("campaignForm").reset();$("targetMarket").value="India";note("Draft saved. Review it in Your campaigns; a free credit is used only when you choose Share ad posting.","success");await refresh();}));
+ $("campaignForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!profile||profile.verification_status!=="verified")throw new Error("Your business profile must be verified first.");await uploadBanner();const values={advertiser_id:profile.id,user_id:session.user.id,title:$("campaignTitle").value.trim(),ad_copy:$("adCopy").value.trim(),destination_url:$("destinationUrl").value.trim(),creative_url:selectedBannerUrl,creative_path:selectedBannerPath,contact_email:$("campaignContactEmail").value.trim(),contact_phone:$("campaignContactPhone").value.trim()||null,banner_format:$("bannerFormat").value,target_market:$("targetMarket").value.trim()};const {error}=await db.from("adreach_campaigns").insert(values);if(error)throw error;$("campaignForm").reset();selectedBannerPath=null;selectedBannerUrl=null;localPreviewUrl=null;$("targetMarket").value="India";$("campaignContactEmail").value=profile.contact_email||"";$("campaignContactPhone").value=profile.phone||"";updatePreview();note("Draft saved. Review it in Your campaigns; a free credit is used only when you choose Share ad posting.","success");await refresh();}));
  db.auth.getSession().then(async({data})=>{session=data.session;if(session){await refresh().catch(e=>note(e.message,"error"));}else{$("auth").classList.remove("hidden");}});
  db.auth.onAuthStateChange((_event,newSession)=>{session=newSession;if(!session){$("workspace").classList.add("hidden");$("auth").classList.remove("hidden");$("signout").classList.add("hidden");}});
 })();
