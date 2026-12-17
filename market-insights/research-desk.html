@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Research Desk prototype for source-led company research, disclosure discovery and risk education by SURAKSHA IT STATION.">
+<meta name="theme-color" content="#101b3d">
+<title>Research Desk | SURAKSHA IT STATION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#101b3d;--blue:#5146e5;--cyan:#12aebe;--ink:#202846;--muted:#68718a;--line:#e3e8f2;--pale:#f4f6ff;--green:#087f69;--amber:#805b12}
+*{box-sizing:border-box}body{margin:0;background:#f7f8fc;color:var(--ink);font:15px/1.6 'DM Sans',sans-serif}a{color:var(--blue);font-weight:700;text-decoration:none}.wrap{width:min(1080px,93%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:68px;display:flex;justify-content:space-between;align-items:center;gap:14px}.brand{font:800 15px Manrope;color:var(--navy)}.brand small{display:block;color:var(--blue);font:700 10px 'DM Sans';letter-spacing:1.5px}
+.hero{background:linear-gradient(120deg,#111a3b,#253d70 65%,#087b8a);color:#fff;padding:42px 0}.eyebrow{color:#8ce8e8;font-size:11px;letter-spacing:2px;font-weight:800;text-transform:uppercase}.hero h1{font:800 clamp(30px,5vw,44px)/1.15 Manrope;margin:9px 0}.hero p{color:#d5e2f4;max-width:760px;margin:0}.status{display:inline-block;margin-top:15px;padding:5px 10px;border:1px solid #f4d48b;border-radius:20px;color:#ffe5a6;font-size:11px;font-weight:700;letter-spacing:.3px}
+main{padding:28px 0 55px}.notice{background:#fff8e9;border:1px solid #f1dfb5;border-radius:13px;padding:15px 17px;color:#70531d;font-size:13px;margin-bottom:20px}.notice strong{display:block;margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px}.card h2,.card h3{font:800 17px Manrope;color:var(--navy);margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0}.tag{display:inline-block;margin-bottom:10px;padding:4px 8px;border-radius:20px;background:#eef0ff;color:#433bb1;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.section-title{font:800 23px Manrope;color:var(--navy);margin:30px 0 7px}.section-lead{color:var(--muted);font-size:13px;margin:0 0 16px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tools input,.tools select{padding:10px 12px;border:1px solid #ccd5e4;border-radius:9px;background:#fff;font:inherit}.tools input{flex:1;min-width:210px}
+.source-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.source{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px}.source h3{font:700 15px Manrope;margin:0 0 5px;color:var(--navy)}.source p{margin:0 0 8px;color:var(--muted);font-size:12px}.source .meta{font-size:11px;color:#56617a;margin-bottom:9px}.source a{font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px}.step b{font:800 20px Manrope;color:var(--blue)}.step h3{font:700 14px Manrope;margin:5px 0}.step p{font-size:12px;color:var(--muted);margin:0}
+.empty{background:#fff;border:1px dashed #c7d1e1;border-radius:14px;padding:22px;text-align:center;color:var(--muted);font-size:13px}
+footer{background:#07152d;color:#bdcbe0;padding:22px 0;font-size:12px}footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}footer a{color:#fff}
+@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid,.steps,.source-list{grid-template-columns:1fr}.nav{padding:12px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/market-insights/">SURAKSHA IT STATION<small>MARKET MONITORING & INSIGHTS</small></a><a href="/market-insights/">← Market Insights</a></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Evidence first · Risk aware</div><h1>Market Research Desk</h1><p>A prototype for finding original company disclosures, understanding financial evidence and learning how to assess investment risks. It does not currently retrieve live data, analyse a live company, or provide investment recommendations.</p><span class="status">PROTOTYPE · NO LIVE DATA CONNECTION</span></div></section>
+<main class="wrap">
+<div class="notice"><strong>Prototype and data-use notice</strong>This page is a source directory and research workflow demonstration. Links open original publishers. No exchange feed is scraped, copied, cached or redistributed here. Public availability does not automatically grant commercial reuse rights. Verify each source's current terms before using its data in a commercial service.</div>
+<h2 class="section-title">Research workflow</h2><p class="section-lead">A disciplined process for reviewing a company before drawing conclusions.</p>
+<div class="steps">
+<div class="step"><b>01</b><h3>Identify the company</h3><p>Confirm legal name, exchange, ticker and reporting entity.</p></div>
+<div class="step"><b>02</b><h3>Read original filings</h3><p>Review results, annual reports, shareholding and material announcements.</p></div>
+<div class="step"><b>03</b><h3>Check the numbers</h3><p>Compare periods and assess earnings, cash flow, debt and valuation inputs.</p></div>
+<div class="step"><b>04</b><h3>Explain the risks</h3><p>Record evidence, uncertainties, missing data and alternative explanations.</p></div>
+</div>
+<h2 class="section-title">Official source directory</h2><p class="section-lead">Search and filter this directory. Each link leads to the original organisation; availability and terms may change.</p>
+<div class="tools"><input id="search" type="search" placeholder="Search sources or information types…" aria-label="Search source directory"><select id="category" aria-label="Filter sources"><option value="all">All source categories</option><option value="exchange">Exchanges</option><option value="regulator">Regulator</option><option value="issuer">Company reports</option><option value="government">Government records</option></select></div>
+<div class="source-list" id="sources">
+<article class="source" data-category="exchange"><span class="tag">Exchange</span><h3>NSE India — Corporate Filings</h3><p>Company announcements, financial results and corporate disclosures.</p><div class="meta">Publisher: National Stock Exchange of India</div><a href="https://www.nseindia.com/companies-listing/corporate-filings-financial-results" target="_blank" rel="noopener">Open NSE financial results ↗</a></article>
+<article class="source" data-category="exchange"><span class="tag">Exchange</span><h3>NSE India — Announcements</h3><p>Company announcements and material disclosure notices.</p><div class="meta">Publisher: National Stock Exchange of India</div><a href="https://www.nseindia.com/companies-listing/corporate-filings-announcements" target="_blank" rel="noopener">Open NSE announcements ↗</a></article>
+<article class="source" data-category="exchange"><span class="tag">Exchange</span><h3>BSE India — Corporate Announcements</h3><p>Issuer announcements and exchange-published disclosure records.</p><div class="meta">Publisher: BSE Limited</div><a href="https://www.bseindia.com/corporates/ann.html" target="_blank" rel="noopener">Open BSE announcements ↗</a></article>
+<article class="source" data-category="exchange"><span class="tag">Exchange</span><h3>BSE India — Financial Results</h3><p>Company financial results filed with the exchange.</p><div class="meta">Publisher: BSE Limited</div><a href="https://www.bseindia.com/corporates/compresults.aspx" target="_blank" rel="noopener">Open BSE results ↗</a></article>
+<article class="source" data-category="regulator"><span class="tag">Regulator</span><h3>SEBI — Regulations</h3><p>Current securities-market regulations and amendments.</p><div class="meta">Publisher: Securities and Exchange Board of India</div><a href="https://www.sebi.gov.in/legal/regulations.html" target="_blank" rel="noopener">Open SEBI regulations ↗</a></article>
+<article class="source" data-category="regulator"><span class="tag">Regulator</span><h3>SEBI — Investor Education</h3><p>Investor awareness resources, guidance and cautionary information.</p><div class="meta">Publisher: Securities and Exchange Board of India</div><a href="https://investor.sebi.gov.in/" target="_blank" rel="noopener">Open SEBI investor portal ↗</a></article>
+<article class="source" data-category="issuer"><span class="tag">Company reports</span><h3>Company Investor Relations</h3><p>Annual reports, presentations and investor information published by each issuer.</p><div class="meta">Publisher: Individual listed company</div><span class="meta">Find the investor-relations link on the issuer's verified official website.</span></article>
+<article class="source" data-category="government"><span class="tag">Government records</span><h3>MCA — View Public Documents</h3><p>Company and LLP public-document service; some access may require login or payment.</p><div class="meta">Publisher: Ministry of Corporate Affairs</div><a href="https://www.mca.gov.in/content/mca/global/en/mca/document-related-services/view-public-documents-v3/download-documents.html" target="_blank" rel="noopener">Open MCA public documents ↗</a></article>
+</div><div id="noresults" class="empty" hidden>No matching sources. Try a different search term or category.</div>
+<h2 class="section-title">Implementation documents</h2><p class="section-lead">Technical feasibility and the fact-checked report structure for the first company review.</p><div class="grid"><article class="card"><span class="tag">Stage 2</span><h3>Zero-cost feasibility assessment</h3><p>Official filing routes, extraction workflow, limitations and release gates.</p><p style="margin-top:12px"><a href="STAGE-2-FEASIBILITY.md">Read feasibility assessment →</a></p></article><article class="card"><span class="tag">Report template</span><h3>Company research report</h3><p>Structured evidence, financial metrics, source references, calculations and risk review.</p><p style="margin-top:12px"><a href="COMPANY-RESEARCH-REPORT-TEMPLATE.md">Read report template →</a></p></article><article class="card"><span class="tag">Source governance</span><h3>Source register</h3><p>Source owners, access restrictions and verification steps before automation.</p><p style="margin-top:12px"><a href="SOURCE-REGISTER.md">Read source register →</a></p></article></div><h2 class="section-title">Company analysis framework</h2><p class="section-lead">These are research questions, not automatic pass/fail rules or a stock recommendation.</p>
+<div class="grid">
+<article class="card"><span class="tag">Business</span><h3>Revenue and profitability</h3><p>Are sales and operating margins improving across comparable periods? Are earnings driven by recurring operations?</p></article>
+<article class="card"><span class="tag">Cash flow</span><h3>Cash conversion</h3><p>Does operating cash flow broadly support reported profits? Are receivables or inventory growing unusually?</p></article>
+<article class="card"><span class="tag">Balance sheet</span><h3>Debt and liquidity</h3><p>Can the company service debt? Review borrowing costs, maturities, liquidity and working-capital needs.</p></article>
+<article class="card"><span class="tag">Governance</span><h3>Disclosure quality</h3><p>Read auditor remarks, related-party disclosures, promoter pledges and material exchange announcements.</p></article>
+<article class="card"><span class="tag">Valuation</span><h3>Price versus fundamentals</h3><p>Use valuation ratios only with verified, dated price and earnings inputs, comparable periods and relevant peers.</p></article>
+<article class="card"><span class="tag">Risk</span><h3>What could go wrong?</h3><p>Consider competition, regulation, cyclicality, concentration, dilution, liquidity and uncertainty in forecasts.</p></article>
+</div>
+<h2 class="section-title">Research output preview</h2><p class="section-lead">A live report will be shown only after permitted source retrieval and verification are implemented.</p>
+<div class="empty"><strong>No company report generated.</strong><br>This prototype contains no sample stock prices, fabricated company financials or live recommendations. The next integration stage requires confirmation of source access rights and a secure backend.</div>
+<div class="notice" style="margin-top:18px"><strong>Investment risk and regulatory boundary</strong>I'm not a financial advisor. This tool is for general education and disclosure navigation, not personalised investment advice. It does not provide buy/sell/hold calls, target prices or trade execution. A disclaimer does not replace any registration or legal obligations that may apply to a research or advisory service.</div>
+</main>
+<footer><div class="wrap"><span>© <span id="year"></span> SURAKSHA IT STATION · Research Desk prototype</span><span><a href="/market-insights/">Market Insights</a> · <a href="/market-insights/share-market-qa.html">Share Market Q&A</a></span></div></footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const search=document.getElementById('search'),category=document.getElementById('category'),cards=[...document.querySelectorAll('.source')],empty=document.getElementById('noresults');
+function filter(){const q=search.value.trim().toLowerCase(),c=category.value;let count=0;cards.forEach(card=>{const ok=(c==='all'||card.dataset.category===c)&&card.textContent.toLowerCase().includes(q);card.hidden=!ok;if(ok)count++;});empty.hidden=count!==0;}
+search.addEventListener('input',filter);category.addEventListener('change',filter);
+</script>
+</body></html>
