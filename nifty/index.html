@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#081a36">
 <meta name="description" content="Interactive simulated NIFTY 50 market chart by SURAKSHA IT STATION. Click the chart to open official NSE charting.">
-<title>NIFTY 50 Market Simulator | SURAKSHA IT STATION</title>
+<title>NIFTY 50 Trend Simulator | SURAKSHA IT STATION</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -24,17 +24,17 @@ footer{background:#061329;color:#b6c8df;padding:22px 0;font-size:12px}
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">SURAKSHA IT STATION<small>LEARN. INNOVATE. GROW.</small></a><nav class="links" aria-label="Main navigation"><a href="/">Home</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insights</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">Interactive market experience</div><h1>NIFTY 50 Market Simulator</h1><p>Explore an animated sample market chart. Click anywhere on the chart to continue to the official NSE charting platform for actual market information.</p></div></section>
+<section class="hero"><div class="wrap"><div class="eyebrow">Interactive market experience</div><h1>NIFTY 50 Market Simulator</h1><p>Explore an animated, trend-aligned illustration based on the latest available NIFTY 50 reference snapshot. Click the chart for official NSE market information.</p></div></section>
 <main class="wrap"><section class="panel">
-<h2>Explore the NIFTY-style chart</h2><p class="muted">An interactive, illustrative candlestick simulation for visitors. No exchange feed is connected.</p>
-<div class="status-row"><span class="sim-badge"><i class="dot"></i> SIMULATED MARKET MOVEMENT · NOT LIVE DATA</span><span class="hint">Animation refreshes automatically · indicative values only</span></div>
-<div class="metrics" aria-live="polite"><div class="metric"><span>Simulated index level</span><strong id="lastPrice">24,850.00</strong></div><div class="metric"><span>Simulated change</span><strong id="change">+0.00%</strong></div><div class="metric"><span>Session high</span><strong id="high">—</strong></div><div class="metric"><span>Session low</span><strong id="low">—</strong></div></div>
+<h2>Explore the NIFTY-style chart</h2><p class="muted">A 12-hour trend illustration anchored to the latest available NIFTY reference snapshot. Candles between reference points are simulated, not exchange ticks.</p>
+<div class="status-row"><span class="sim-badge"><i class="dot"></i> SIMULATED MARKET MOVEMENT · NOT LIVE DATA</span><span class="hint">Reference window: previous close to latest available session quote · 17 Dec 2026</span></div>
+<div class="metrics" aria-live="polite"><div class="metric"><span>Reference index level (as of 10:46 IST)</span><strong id="lastPrice">25,592.50</strong></div><div class="metric"><span>12-hour reference change</span><strong id="change">−0.29%</strong></div><div class="metric"><span>Session high</span><strong id="high">25,666.70</strong></div><div class="metric"><span>Session low</span><strong id="low">25,455.90</strong></div></div>
 <a class="chart-link" id="liveChartLink" href="https://charting.nseindia.in/" target="_blank" rel="noopener noreferrer" aria-label="Open official NSE charting platform in a new tab">
-<div class="chart-top"><strong>NIFTY 50 · Illustrative candlestick simulation</strong><span class="cta">Click chart to open live NSE chart ↗</span></div>
+<div class="chart-top"><strong>NIFTY 50 · 12-hour trend-aligned illustration</strong><span class="cta">Click chart to open official NSE chart ↗</span></div>
 <div class="chart-wrap"><canvas id="marketChart" role="img" aria-label="Animated illustrative candlestick chart. Click to open official NSE charting.">Simulated candlestick chart. Open the official NSE charting link below for real market data.</canvas><span class="chart-overlay">CLICK ANYWHERE ON THIS CHART TO VIEW OFFICIAL NSE CHARTING ↗</span></div>
 </a>
-<div class="actions"><a class="btn" href="https://charting.nseindia.in/" target="_blank" rel="noopener noreferrer">Open official NSE NIFTY chart ↗</a><a class="btn alt" href="/market-watch/">Back to Market Watch</a></div>
-<div class="note"><strong>Important disclosure:</strong> This chart uses generated sample values and animation only. It is not connected to NSE, does not display live or delayed exchange prices, and must not be used for trading or investment decisions. Clicking the chart or the NSE button opens the official NSE charting platform in a new tab.</div>
+<div class="actions"><a class="btn" href="https://charting.nseindia.in/" target="_blank" rel="noopener noreferrer">Open official NSE NIFTY chart ↗</a><a class="btn alt" href="https://www.tradingview.com/pricing/?share_your_love=suraksha_itstation" target="_blank" rel="noopener noreferrer" referrerpolicy="strict-origin-when-cross-origin">Explore TradingView via SURAKSHA referral ↗</a><a class="btn alt" href="/market-watch/">Back to Market Watch</a></div>
+<div class="note"><strong>Important disclosure:</strong> Trend reference: NIFTY 50 previous close 25,666.70 and reported index level 25,592.50 at 10:46 IST on 17 Dec 2026 (−0.29%). Reference range reported for the session: 25,455.90–25,599.00. The displayed path between those reference points is illustrative simulation, not actual exchange candles, a live feed, or a trading signal. Figures are a historical snapshot and may be stale. Verify current prices on NSE before making decisions. Clicking the chart opens official NSE charting. The TradingView referral link is a separate optional destination.</div>
 </section></main>
 <footer><div class="wrap">© <span id="year"></span> SURAKSHA IT STATION · Educational simulation, not investment advice.</div></footer>
 <script>
@@ -42,9 +42,18 @@ document.getElementById('year').textContent=new Date().getFullYear();
 (()=>{
  const canvas=document.getElementById('marketChart'),ctx=canvas.getContext('2d');
  const priceEl=document.getElementById('lastPrice'),changeEl=document.getElementById('change'),highEl=document.getElementById('high'),lowEl=document.getElementById('low');
- let candles=[],base=24850,frame=0,hoverX=null,width=900,height=430,dpr=1;
+ let candles=[],base=25592.50,frame=0,hoverX=null,width=900,height=430,dpr=1;
  const rand=(a,b)=>a+Math.random()*(b-a),fmt=n=>n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
- function seed(){let p=base; candles=[];for(let i=0;i<58;i++){let o=p,c=o+rand(-42,42),h=Math.max(o,c)+rand(5,24),l=Math.min(o,c)-rand(5,24);candles.push({o,c,h,l});p=c;}}
+ function seed(){
+  const startLevel=25666.70,endLevel=25592.50,count=58;
+  let p=startLevel;candles=[];
+  for(let i=0;i<count;i++){
+   const target=startLevel+(endLevel-startLevel)*(i+1)/count;
+   const o=p,noise=rand(-5.5,5.5),c=(i===count-1)?endLevel:target+noise;
+   const h=Math.max(o,c)+rand(1.5,8),l=Math.min(o,c)-rand(1.5,8);
+   candles.push({o,c,h,l});p=c;
+  }
+ }
  function resize(){const r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,2);width=Math.max(320,r.width);height=Math.max(280,r.height);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);draw();}
  function draw(){
   if(!candles.length)return;
@@ -57,9 +66,15 @@ document.getElementById('year').textContent=new Date().getFullYear();
   for(let i=0;i<candles.length;i++){const c=candles[i],x=pad.l+i*step+step/2,up=c.c>=c.o,col=up?'#0f9f83':'#e05260';ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(x,y(c.h));ctx.lineTo(x,y(c.l));ctx.stroke();ctx.fillStyle=col;let top=y(Math.max(c.o,c.c)),bh=Math.max(2,Math.abs(y(c.o)-y(c.c)));ctx.fillRect(x-body/2,top,body,bh);}
   const last=candles[candles.length-1],ly=y(last.c);ctx.setLineDash([4,4]);ctx.strokeStyle='#5146e5';ctx.beginPath();ctx.moveTo(pad.l,ly);ctx.lineTo(width-pad.r+4,ly);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#5146e5';ctx.fillRect(width-pad.r+6,ly-10,66,20);ctx.fillStyle='#fff';ctx.font='bold 10px DM Sans';ctx.fillText(fmt(last.c),width-pad.r+10,ly+4);
   if(hoverX!==null){ctx.strokeStyle='#8190a5';ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(hoverX,pad.t);ctx.lineTo(hoverX,pad.t+ch);ctx.stroke();ctx.setLineDash([]);}
-  const start=candles[0].c,delta=(last.c-start)/start*100,hi=Math.max(...candles.map(c=>c.h)),lo=Math.min(...candles.map(c=>c.l));priceEl.textContent=fmt(last.c);changeEl.textContent=(delta>=0?'+':'')+delta.toFixed(2)+'%';changeEl.style.color=delta>=0?'#0b8c72':'#d04454';highEl.textContent=fmt(hi);lowEl.textContent=fmt(lo);
+  const delta=(25592.50-25666.70)/25666.70*100;priceEl.textContent=fmt(25592.50);changeEl.textContent=delta.toFixed(2)+'%';changeEl.style.color='#d04454';highEl.textContent=fmt(25666.70);lowEl.textContent=fmt(25455.90);
  }
- function tick(){let prev=candles[candles.length-1].c,o=prev,c=o+rand(-18,18),h=Math.max(o,c)+rand(3,14),l=Math.min(o,c)-rand(3,14);candles.push({o,c,h,l});if(candles.length>58)candles.shift();draw();frame++;setTimeout(tick,900);}
+ function tick(){
+  const prev=candles[candles.length-1].c,o=prev;
+  const pulse=Math.sin(frame/3)*0.9+rand(-0.35,0.35),c=base+pulse;
+  const h=Math.max(o,c)+1.8,l=Math.min(o,c)-1.8;
+  candles[candles.length-1]={o:Math.min(o,c),c,h,l};draw();frame++;
+  setTimeout(tick,900);
+ }
  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();hoverX=e.clientX-r.left;draw();});
  canvas.addEventListener('pointerleave',()=>{hoverX=null;draw();});
  seed();resize();window.addEventListener('resize',resize);setTimeout(tick,900);
