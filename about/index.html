@@ -76,6 +76,28 @@ main>.section:nth-child(2) p strong{color:#fff}
 }
 @media(max-width:850px){.journey-flow{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}.journey-flow:before{inset:4% 3%}.journey-card{grid-column:auto!important;grid-row:auto!important}}
 @media(max-width:560px){.journey-flow{grid-template-columns:1fr}.journey-flow:before{inset:2% 2%;border-radius:24px}.journey-card img{height:185px}.main>.section:first-child .card{min-height:0}}
+
+/* Directional cyclic workflow arrows */
+.journey-flow{position:relative;isolation:isolate;gap:28px 28px;padding:16px 24px}
+.journey-flow:before{inset:4% 2%;border:2px dashed #d2b8e7;border-radius:38px;opacity:.6}
+.journey-arrows{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible;pointer-events:none}
+.journey-arrows path{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 3px 3px #4a32652a)}
+.journey-arrows .pink{stroke:#e94f91}
+.journey-arrows .violet{stroke:#7457e8}
+.journey-arrows .teal{stroke:#079e9a}
+.journey-arrows .gold{stroke:#e7a12c}
+.journey-arrows .feedback{stroke:#d34f91;stroke-width:4;stroke-dasharray:8 8}
+.journey-card{z-index:2}
+.journey-card:nth-child(2) .journey-number{background:linear-gradient(135deg,#7655e8,#a34ecb)}
+.journey-card:nth-child(3) .journey-number{background:linear-gradient(135deg,#e84e91,#f08b55)}
+.journey-card:nth-child(4) .journey-number{background:linear-gradient(135deg,#e78a32,#d74d80)}
+.journey-card:nth-child(5) .journey-number{background:linear-gradient(135deg,#0d9f9b,#4774dc)}
+.journey-card:nth-child(6) .journey-number{background:linear-gradient(135deg,#079a79,#0b9db5)}
+.journey-loop-note{border-left:5px solid #dc5595}
+.journey-finish{position:relative}
+.journey-finish:before{content:"";display:block;width:42px;height:4px;margin:0 auto 12px;border-radius:5px;background:#b5fff0}
+@media(max-width:850px){.journey-flow{padding:0 10px}.journey-arrows{display:none}}
+@media(max-width:560px){.journey-flow{padding:0}}
 </style><script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script><style id="suraksha-active-nav">
 .site-links a.active,.site-links a[aria-current="page"]{position:relative;color:#fff!important;background:linear-gradient(110deg,#5146e5,#079baa);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 13px;box-shadow:0 0 8px rgba(81,70,229,.55),0 0 18px rgba(18,184,200,.48),inset 0 0 8px rgba(255,255,255,.2);text-shadow:0 0 7px rgba(255,255,255,.65);transition:box-shadow .2s ease,transform .2s ease}
 .site-links a.active,.site-links a[aria-current="page"]{box-shadow:0 0 10px rgba(81,70,229,.75),0 0 23px rgba(18,184,200,.68),0 0 34px rgba(81,70,229,.3),inset 0 0 9px rgba(255,255,255,.25)}
@@ -84,6 +106,21 @@ main>.section:nth-child(2) p strong{color:#fff}
 </style></head><body><header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header><section class="hero"><div class="wrap"><div class="kicker">About SURAKSHA</div><h1>Your Security, Our Responsibility.</h1><p>We bring together technology, creative media, education and practical business support to help people and organisations move forward with confidence.</p></div></section><main><section class="section"><div class="wrap grid"><article class="card"><h2>Our purpose</h2><p>Make useful digital solutions and learning opportunities accessible, understandable and dependable.</p></article><article class="card"><h2>Our approach</h2><p>Listen carefully, explain options honestly, agree the scope and deliver with accountability.</p></article><article class="card"><h2>Our promise</h2><p>We will not knowingly mislead customers or compromise their interests for short-term profit.</p></article></div></section><section class="section altbg"><div class="wrap"><div class="kicker">The SURAKSHA Promise</div><h2>Truth in Every Commitment.</h2><p>Trust is our greatest responsibility. We protect information entrusted to us, communicate limitations honestly, use fair pricing and value customer satisfaction above temporary gains. Where necessary, we are prepared to accept a lower margin rather than compromise fairness, service quality or customer trust.</p><p><strong>Truth in Every Commitment. Trust in Every Relationship. Reliability in Every Service.</strong></p></div></section><section class="section journey-section" id="how-we-work"><div class="wrap">
 <div class="journey-intro"><div class="kicker">The SURAKSHA way · A continuous improvement cycle</div><h2>How We Work — A Journey That Repeats Until Delivery Is Right</h2><p>We do not treat feedback as the end of the process. We listen, plan, build, review and refine in a continuous cycle. The loop repeats as needed until the agreed outcome is approved and ready for final delivery.</p></div>
 <div class="journey-flow" aria-label="Cyclic six-stage delivery workflow">
+<svg class="journey-arrows" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<marker id="arr-pink" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#e94f91" stroke-width="1.5"/></marker>
+<marker id="arr-violet" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#7457e8" stroke-width="1.5"/></marker>
+<marker id="arr-teal" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#079e9a" stroke-width="1.5"/></marker>
+<marker id="arr-gold" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#e7a12c" stroke-width="1.5"/></marker>
+</defs>
+<path class="pink" d="M302 168 C322 145 342 145 365 168" marker-end="url(#arr-pink)"/>
+<path class="violet" d="M635 168 C656 145 678 145 700 168" marker-end="url(#arr-violet)"/>
+<path class="gold" d="M965 305 C990 350 990 405 965 455" marker-end="url(#arr-gold)"/>
+<path class="teal" d="M700 535 C678 558 656 558 635 535" marker-end="url(#arr-teal)"/>
+<path class="pink" d="M365 535 C342 558 322 558 302 535" marker-end="url(#arr-pink)"/>
+<path class="feedback" d="M500 505 C455 440 455 330 500 270 C540 325 540 405 515 455" marker-end="url(#arr-pink)"/>
+<path class="violet" d="M35 455 C10 405 10 350 35 305" marker-end="url(#arr-violet)"/>
+</svg>
 <article class="journey-card"><img loading="lazy" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=80" alt="People discussing a project together"><div class="journey-card-content"><div class="journey-top"><span class="journey-number">01</span></div><h3>Listen & Discover</h3><p>Understand your goals, users, challenges and desired outcome. We ask questions and capture the requirements before proposing a solution.</p><span class="journey-tag">START WITH YOUR NEEDS</span></div></article>
 <article class="journey-card"><img loading="lazy" src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Team planning and reviewing a project"><div class="journey-card-content"><div class="journey-top"><span class="journey-number">02</span></div><h3>Assess & Plan</h3><p>Check feasibility, resources, risks and timelines. Prepare a practical plan and explain options, dependencies and limitations.</p><span class="journey-tag">PLAN THE RIGHT APPROACH</span></div></article>
 <article class="journey-card"><img loading="lazy" src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=900&q=80" alt="Business team reviewing a proposal"><div class="journey-card-content"><div class="journey-top"><span class="journey-number">03</span></div><h3>Agree & Authorise</h3><p>Confirm scope, deliverables, milestones, price and terms in writing. Work begins only after your approval.</p><span class="journey-tag">YOUR APPROVAL BEFORE ACTION</span></div></article>
