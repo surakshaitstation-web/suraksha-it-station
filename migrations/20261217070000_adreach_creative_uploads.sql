@@ -42,3 +42,12 @@ using (
   bucket_id = 'adreach-creatives'
   and owner_id = (select auth.uid()::text)
 );
+
+-- Preserve the existing column-level least-privilege model while allowing only the new customer-facing fields.
+grant insert (marketing_consent) on public.advertiser_profiles to authenticated;
+grant update (marketing_consent) on public.advertiser_profiles to authenticated;
+
+grant insert (contact_email, contact_phone, banner_format, creative_path)
+  on public.adreach_campaigns to authenticated;
+grant update (contact_email, contact_phone, banner_format, creative_path)
+  on public.adreach_campaigns to authenticated;
