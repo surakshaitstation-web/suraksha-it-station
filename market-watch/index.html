@@ -36,7 +36,7 @@ footer{background:#061329;color:#b6c8df;padding:24px 0;font-size:12px;margin-top
 <div class="signal"><span>Brent crude • Reuters snapshot</span><b>$88.10</b><span class="down">Nearly +6% in two days</span></div>
 </div>
 <div class="insight-grid" style="margin-top:18px">
-<article class="panel chart-card"><h3>NIFTY 50 — interactive price chart</h3><p>Live/available chart feed from TradingView. Choose timeframes and inspect price action; availability and delay depend on provider and exchange permissions.</p><div class="tradingview-widget-container" style="height:390px"><div class="tradingview-widget-container__widget"></div><div class="tv-load-status" role="status">Loading market chart… If it does not appear, <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">open TradingView markets</a>.</div><script data-cfasync="false" type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+<article class="panel chart-card"><h3>NIFTY 50 — interactive price chart</h3><p>Embedded chart availability depends on TradingView symbol and exchange permissions. If the chart keeps loading, open the NIFTY 50 chart directly.</p><p><a class="button" href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer">Open NIFTY 50 on TradingView</a></p><div class="tradingview-widget-container" style="height:390px"><div class="tradingview-widget-container__widget"></div><div class="tv-load-status" role="status">Loading market chart… If it does not appear, <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">open TradingView markets</a>.</div><script data-cfasync="false" type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
 {"autosize":true,"symbol":"NSE:NIFTY","interval":"D","timezone":"Asia/Kolkata","theme":"light","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com","studies":["STD;RSI","STD;MACD","STD;Bollinger_Bands"],"show_popup_button":true,"popup_width":"1000","popup_height":"650"}
 </script></div></article>
 <article class="panel chart-card"><h3>Sector breadth at the time of Reuters snapshot</h3><p>14 of 16 major sectors were lower at 9:47 a.m. IST on 17 December 2026. This is a dated snapshot, not a live breadth feed.</p><div class="chart-wrap"><canvas id="breadthChart" aria-label="Donut chart: 14 sectors lower, 2 sectors higher" role="img"></canvas></div><p class="date">Source: Reuters, 17 Dec 2026. Snapshot can change during the session.</p></article>
@@ -82,30 +82,15 @@ footer{background:#061329;color:#b6c8df;padding:24px 0;font-size:12px;margin-top
 <script>
 
 document.getElementById('year').textContent=new Date().getFullYear();
-// Detect embedded TradingView widgets that fail to initialise; never leave an endless blank panel.
+// Show a real timeout fallback. An iframe alone does not prove that its chart/data loaded.
 (function(){
- const containers=[...document.querySelectorAll('.tradingview-widget-container')];
- containers.forEach(function(container){
+ document.querySelectorAll('.tradingview-widget-container').forEach(function(container){
    const status=container.querySelector('.tv-load-status');
    if(!status) return;
-   const widget=container.querySelector('.tradingview-widget-container__widget')||container;
-   function markLoaded(){
-     if(container.querySelector('iframe')){
-       status.classList.add('is-loaded');
-       status.classList.remove('is-error');
-       return true;
-     }
-     return false;
-   }
-   const observer=new MutationObserver(function(){markLoaded();});
-   observer.observe(widget,{childList:true,subtree:true});
    setTimeout(function(){
-     if(!markLoaded()){
-       status.classList.add('is-error');
-       status.innerHTML='The market-data chart has not loaded. This can happen when a browser, network, content blocker or the data provider blocks the embedded feed. <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">Open TradingView markets directly</a>.';
-     }
+     status.classList.add('is-error');
+     status.innerHTML='If this chart is still spinning, TradingView may not be serving this symbol in the embedded widget. <a href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer">Open the NIFTY 50 chart directly on TradingView</a>.';
    },18000);
-   setTimeout(function(){observer.disconnect();},60000);
  });
 })();
 
