@@ -2,14 +2,21 @@ const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:
 const SUPABASE_URL="https://fdydvukyarrnrojpcyum.supabase.co";
 const SUPABASE_KEY="sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8";
 const ORG_ID="52b5e9bc-0243-468c-85cd-0a03f4952276";
-const ALLOWED_ORIGIN="https://surakshitstation.pages.dev";
+function isAllowedOrigin(value){
+ try{
+  const origin=new URL(value);
+  return origin.protocol==="https:" &&
+   (origin.hostname==="surakshitstation.pages.dev" || origin.hostname.endsWith(".surakshitstation.pages.dev")) &&
+   origin.origin===value;
+ }catch{return false;}
+}
 async function db(path,token,options={}){
  const response=await fetch(SUPABASE_URL+"/rest/v1/"+path,{...options,headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+token,"Content-Type":"application/json",...(options.headers||{})}});
  const raw=await response.text();let data=null;try{data=raw?JSON.parse(raw):null;}catch{data=raw;}
  if(!response.ok){const error=new Error("Workspace database request failed ("+response.status+").");error.status=response.status;throw error;}return data;
 }
 export async function onRequestPost({request}){
- if(request.headers.get("Origin")!==ALLOWED_ORIGIN)return json({error:"Request origin is not allowed."},403);
+ if(!isAllowedOrigin(request.headers.get("Origin")||""))return json({error:"Request origin is not allowed."},403);
  const match=(request.headers.get("Authorization")||"").match(/^Bearer\s+(.+)$/i);
  if(!match)return json({error:"Please sign in."},401);
  const token=match[1];
