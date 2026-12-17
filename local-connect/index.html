@@ -46,9 +46,14 @@ footer{background:#07162c;color:#b9c9df;padding:23px 0;font-size:13px}
 @media(max-width:1050px){.site-header-inner{width:94%;flex-wrap:wrap;justify-content:center;padding:10px 0;gap:10px}.site-brand{margin-right:auto}.site-links{flex:0 0 100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overflow-y:visible;padding:9px 2px 11px;scrollbar-width:thin;white-space:nowrap}.site-links>a,.site-dropdown>summary{font-size:12px}.site-dropdown-panel{left:0;right:auto}}
 @media(max-width:520px){.site-header-inner{width:94%;min-height:66px;justify-content:space-between}.site-brand{gap:7px}.site-brand img{width:42px;height:42px;flex-basis:42px}.site-brand-copy strong{font-size:13px}.site-brand-copy small{font-size:7px;letter-spacing:1.15px}.site-links{gap:17px}.site-footer-inner{align-items:flex-start;gap:10px}.site-footer-inner img{width:40px;height:40px;flex-basis:40px}.site-footer-copy strong{font-size:12px}.site-footer-copy span,.site-footer-copy small{font-size:10px}}
 </style>
-</head>
+<style id="suraksha-active-nav">
+.site-links a.active,.site-links a[aria-current="page"],.site-links a[href="/payments/"]{position:relative;color:#fff!important;background:linear-gradient(110deg,#5146e5,#079baa);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 13px;box-shadow:0 0 8px rgba(81,70,229,.55),0 0 18px rgba(18,184,200,.48),inset 0 0 8px rgba(255,255,255,.2);text-shadow:0 0 7px rgba(255,255,255,.65);transition:box-shadow .2s ease,transform .2s ease}
+.site-links a.active,.site-links a[aria-current="page"]{box-shadow:0 0 10px rgba(81,70,229,.75),0 0 23px rgba(18,184,200,.68),0 0 34px rgba(81,70,229,.3),inset 0 0 9px rgba(255,255,255,.25)}
+.site-links a[href="/payments/"]{margin-left:4px}
+@media(prefers-reduced-motion:reduce){.site-links a{transition:none}}
+</style></head>
 <body>
-<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details></nav></div></header>
+<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">Local Business Connect</div><h1>Find local opportunities.<br>Grow with SURAKSHA.</h1><p>Explore businesses by category and location using free Google Maps search links. Business owners can then choose to contact SURAKSHA for advertising, product launches, websites, branding, digital marketing and other business support.</p></div></section>
 <main class="wrap">
 <section class="panel">
@@ -103,5 +108,5 @@ document.getElementById('search-form').addEventListener('submit',function(event)
  const map=document.getElementById('map-frame');map.src='https://www.google.com/maps?q='+encodeURIComponent(query)+'&output=embed';window.open(url,'_blank','noopener,noreferrer');
 });
 </script>
-</body>
+<script id="suraksha-active-nav-script">(()=>{const norm=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';const path=norm(location.pathname);document.querySelectorAll('.site-links a').forEach(a=>{const target=norm(new URL(a.href,location.origin).pathname);if(target===path){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script></body>
 </html>
