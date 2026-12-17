@@ -98,6 +98,28 @@ main>.section:nth-child(2) p strong{color:#fff}
 .journey-finish:before{content:"";display:block;width:42px;height:4px;margin:0 auto 12px;border-radius:5px;background:#b5fff0}
 @media(max-width:850px){.journey-flow{padding:0 10px}.journey-arrows{display:none}}
 @media(max-width:560px){.journey-flow{padding:0}}
+
+/* Make the six stages compact and the route unmistakable */
+.journey-flow{gap:34px 42px;padding:12px 34px}
+.journey-card{max-width:100%;border-radius:17px;box-shadow:0 12px 25px #382c6820}
+.journey-card img{height:118px}
+.journey-card-content{padding:13px 15px 16px}
+.journey-top{margin-top:-30px}
+.journey-number{width:43px;height:43px;border-width:3px;border-radius:13px;font-size:14px}
+.journey-card h3{font-size:15px;margin:9px 0 5px}
+.journey-card p{font-size:12px;line-height:1.48}
+.journey-tag{font-size:9px;margin-top:9px;padding:4px 8px}
+.journey-arrows{z-index:1;overflow:visible}
+.journey-arrows path{stroke-width:9;filter:drop-shadow(0 2px 2px #30214b55)}
+.journey-arrows .feedback{stroke-width:7;stroke-dasharray:12 8}
+.journey-arrows marker path{stroke-width:2.5}
+.journey-flow:before{inset:3% 1%;border-width:3px;opacity:.85}
+@media(min-width:851px){
+ .journey-arrows{inset:0;width:100%;height:100%}
+ .journey-arrows path{vector-effect:non-scaling-stroke}
+}
+@media(max-width:850px){.journey-flow{gap:22px;padding:0 8px}.journey-arrows{display:none}.journey-card img{height:120px}}
+@media(max-width:560px){.journey-card img{height:145px}.journey-card-content{padding:14px}.journey-card p{font-size:13px}}
 </style><script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script><style id="suraksha-active-nav">
 .site-links a.active,.site-links a[aria-current="page"]{position:relative;color:#fff!important;background:linear-gradient(110deg,#5146e5,#079baa);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 13px;box-shadow:0 0 8px rgba(81,70,229,.55),0 0 18px rgba(18,184,200,.48),inset 0 0 8px rgba(255,255,255,.2);text-shadow:0 0 7px rgba(255,255,255,.65);transition:box-shadow .2s ease,transform .2s ease}
 .site-links a.active,.site-links a[aria-current="page"]{box-shadow:0 0 10px rgba(81,70,229,.75),0 0 23px rgba(18,184,200,.68),0 0 34px rgba(81,70,229,.3),inset 0 0 9px rgba(255,255,255,.25)}
@@ -108,10 +130,10 @@ main>.section:nth-child(2) p strong{color:#fff}
 <div class="journey-flow" aria-label="Cyclic six-stage delivery workflow">
 <svg class="journey-arrows" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
 <defs>
-<marker id="arr-pink" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#e94f91" stroke-width="1.5"/></marker>
-<marker id="arr-violet" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#7457e8" stroke-width="1.5"/></marker>
-<marker id="arr-teal" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#079e9a" stroke-width="1.5"/></marker>
-<marker id="arr-gold" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#e7a12c" stroke-width="1.5"/></marker>
+<marker id="arr-pink" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L16 9 L1 17 Z" fill="#e94f91" stroke="#fff" stroke-width="1.5"/></marker>
+<marker id="arr-violet" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L16 9 L1 17 Z" fill="#7457e8" stroke="#fff" stroke-width="1.5"/></marker>
+<marker id="arr-teal" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L16 9 L1 17 Z" fill="#079e9a" stroke="#fff" stroke-width="1.5"/></marker>
+<marker id="arr-gold" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L16 9 L1 17 Z" fill="#e7a12c" stroke="#fff" stroke-width="1.5"/></marker>
 </defs>
 <path class="pink" d="M302 168 C322 145 342 145 365 168" marker-end="url(#arr-pink)"/>
 <path class="violet" d="M635 168 C656 145 678 145 700 168" marker-end="url(#arr-violet)"/>
