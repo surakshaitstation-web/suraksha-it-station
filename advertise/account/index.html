@@ -137,7 +137,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  function credentials(){
    const email=$("authEmail").value.trim().toLowerCase();
    const password=$("authPassword").value;
-   if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) throw new Error("Enter a valid email address first.");
+   if(!email || !email.includes("@") || !email.includes(".") || email.startsWith("@") || email.endsWith("@")) throw new Error("Enter a valid email address first.");
    return {email,password};
  }
  $("signin").addEventListener("click",()=>run(async()=>{
