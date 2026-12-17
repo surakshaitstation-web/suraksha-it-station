@@ -8,7 +8,7 @@ alter table public.adreach_campaigns
 
 alter table public.adreach_campaigns
   add constraint adreach_campaign_contact_email_check
-    check (contact_email is null or contact_email ~* '^[^@[:space:]]+@[^@[:space:]]+\\.[^@[:space:]]+$'),
+    check (contact_email is null or position('@' in contact_email) > 1 and position('.' in split_part(contact_email, '@', 2)) > 1),
   add constraint adreach_campaign_contact_phone_check
     check (contact_phone is null or char_length(contact_phone) <= 40),
   add constraint adreach_campaign_banner_format_check
