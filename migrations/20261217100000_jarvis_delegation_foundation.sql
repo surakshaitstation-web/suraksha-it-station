@@ -78,6 +78,8 @@ CREATE INDEX IF NOT EXISTS agent_task_delegations_parent_idx
   ON public.agent_task_delegations (org_id, parent_task_id, created_at);
 
 ALTER TABLE public.agent_task_delegations ENABLE ROW LEVEL SECURITY;
+GRANT SELECT, INSERT ON public.agent_task_delegations TO authenticated;
+REVOKE ALL ON public.agent_task_delegations FROM anon;
 
 DROP POLICY IF EXISTS agent_task_delegations_operator_access
   ON public.agent_task_delegations;
