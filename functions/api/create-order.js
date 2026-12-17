@@ -5,6 +5,11 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 const clean = (value, max) => String(value || "").trim().slice(0, max);
 
 export async function onRequestPost({ request, env }) {
+  const requestOrigin = request.headers.get("Origin");
+  const expectedOrigin = new URL(request.url).origin;
+  if (requestOrigin && requestOrigin !== expectedOrigin) {
+    return json({ error: "Cross-origin payment requests are not accepted." }, 403);
+  }
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400); }
 
