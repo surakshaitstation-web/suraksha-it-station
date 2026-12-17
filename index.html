@@ -47,6 +47,7 @@
 <div class="full"><label for="pay-note">Invoice / project reference (optional)</label><input id="pay-note" name="note" maxlength="100" placeholder="e.g. Invoice 102 or project name"></div>
 </div>
 <button class="btn" id="pay-button" type="submit">Continue to Secure Payment</button>
+<p class="pay-note" id="payment-config-status" role="status" aria-live="polite">Checking Cashfree checkout availability…</p>
 <p class="pay-note">Payments are processed by Cashfree. Please enter only an amount agreed with Suraksha IT Station. Do not make duplicate payments while a transaction is processing.</p>
 <div class="pay-status" id="pay-status" role="status" aria-live="polite"></div>
 </form></div></section>
@@ -60,7 +61,12 @@ menuToggle.addEventListener('click',()=>setMenuOpen(menuToggle.getAttribute('ari
 siteMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenuOpen(false)));
 document.addEventListener('keydown',event=>{if(event.key==='Escape')setMenuOpen(false);});
 window.addEventListener('resize',()=>{if(window.innerWidth>800)setMenuOpen(false);});
-const form=document.getElementById('payment-form'),button=document.getElementById('pay-button'),statusBox=document.getElementById('pay-status');
+const form=document.getElementById('payment-form'),button=document.getElementById('pay-button'),statusBox=document.getElementById('pay-status'),configStatus=document.getElementById('payment-config-status');
+button.disabled=true;
+fetch('/api/payment-config',{cache:'no-store'}).then(async r=>{if(!r.ok)throw new Error('Payment status unavailable');return r.json();}).then(data=>{
+ if(data.checkoutAvailable){button.disabled=false;configStatus.textContent=data.mode==='sandbox'?'Cashfree sandbox is configured. Test payments only; no real funds are collected.':'Cashfree live checkout is configured. Pay only against a confirmed SURAKSHA quotation or invoice.';}
+ else{button.disabled=true;configStatus.textContent='Secure checkout is not configured yet. Please request an invoice or contact SURAKSHA while payment setup is completed.';}
+}).catch(()=>{button.disabled=true;configStatus.textContent='We cannot confirm checkout availability right now. Please contact SURAKSHA before attempting payment.';});
 function showStatus(message,type=''){statusBox.textContent=message;statusBox.className='pay-status'+(type?' '+type:'');statusBox.style.display='block';}
 button.addEventListener('click',()=>showStatus('Checking your details…'));
 form.addEventListener('invalid',()=>showStatus('Please complete all required fields and check your mobile number and payment amount.','error'),true);
