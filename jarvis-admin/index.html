@@ -86,13 +86,14 @@ label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
  const $ = id => document.getElementById(id);
  const notice = msg => $("notice").textContent = msg;
  const safe = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- let currentUser = null, agents = [];
+ let currentUser = null, currentRole = null, agents = [];
  function showAuth(){ $("auth").classList.remove("hidden"); $("dashboard").classList.add("hidden"); $("logout").classList.add("hidden"); $("who").textContent=""; }
  function showDashboard(){ $("auth").classList.add("hidden"); $("dashboard").classList.remove("hidden"); $("logout").classList.remove("hidden"); $("who").textContent=currentUser?.email || ""; }
  async function load(){
   const {data:membership,error:meErr}=await client.from("org_memberships").select("role").eq("org_id",ORG_ID).eq("user_id",currentUser.id).maybeSingle();
   if(meErr) throw meErr;
-  if(!membership){ showAuth(); notice("Your account is signed in, but it has not yet been granted access to the SURAKSHA IT STATION workspace. Ask the project owner to assign your founder/admin role. No business records are exposed to this account."); return; }
+  if(!membership){ currentRole=null; showAuth(); notice("Your account is signed in, but it has not yet been granted access to the SURAKSHA IT STATION workspace. Ask the project owner to assign your founder/admin role. No business records are exposed to this account."); return; }
+  currentRole = membership.role;
   if(!["founder","admin","manager"].includes(membership.role)){ showAuth(); notice("Your workspace role is "+membership.role+". This first release of the operations console is restricted to founder, admin and manager accounts."); return; }
   showDashboard(); notice("Authenticated · Workspace role: "+membership.role);
   const [d,a,t,ap]=await Promise.all([
@@ -103,11 +104,13 @@ label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}
   ]);
   for(const r of [d,a,t,ap]) if(r.error) throw r.error;
   $("deptCount").textContent=d.data.length; $("agentCount").textContent=a.data.length;
-  agents=a.data; $("taskAgent").innerHTML=agents.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.name)+'</option>').join("");
+  agents=a.data;
+  const activeAgents = agents.filter(x => x.status === "active");
+  $("taskAgent").innerHTML='<option value="">SURAKSHA JARVIS Central Manager</option>'+activeAgents.map(x=>'<option value="'+safe(x.id)+'">'+safe(x.name)+'</option>').join("");
   $("agents").innerHTML=agents.map(x=>'<div class="item"><strong>'+safe(x.name)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>'+safe(x.role_title)+' · '+safe(x.purpose)+'</p></div>').join("");
   $("taskCount").textContent=t.data.filter(x=>!["completed","cancelled"].includes(x.status)).length;
   $("tasks").innerHTML=t.data.length?t.data.map(x=>'<div class="item"><strong>'+safe(x.title)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>Priority: '+safe(x.priority)+' · '+safe(agents.find(a=>a.id===x.agent_id)?.name||"Unassigned")+' · Attempts: '+safe(x.execution_attempts||0)+'</p>'+(x.execution_model?'<p class="muted">Model: '+safe(x.execution_model)+'</p>':"")+(x.error_message?'<p style="color:#ffb3b3">Error: '+safe(x.error_message)+'</p>':"")+(x.result_summary?'<details style="margin-top:10px"><summary style="cursor:pointer;color:var(--accent);font-weight:700">View AI result</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#091625;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;font:13px/1.6 system-ui">'+safe(x.result_summary)+'</pre><p class="muted">AI-generated draft · Human review required · No external action was performed.</p></details>':"")+(["queued","failed"].includes(x.status)?'<div class="actions" style="margin-top:10px"><button type="button" data-run-task="'+safe(x.id)+'">Run / retry task</button></div>':"")+'</div>').join(""):"<p>No tasks yet. Create the first task above.</p>";
-  $("approvals").innerHTML=ap.data.length?ap.data.map(x=>'<div class="item"><strong>'+safe(x.action_summary)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>'+safe(x.action_type)+'</p>'+(x.status==="pending"?'<div class="actions"><button data-approve="'+safe(x.id)+'">Approve</button><button class="danger" data-reject="'+safe(x.id)+'">Reject</button></div>':"")+'</div>').join(""):"<p>No approval requests yet.</p>";
+  $("approvals").innerHTML=ap.data.length?ap.data.map(x=>'<div class="item"><strong>'+safe(x.action_summary)+'</strong> <span class="pill">'+safe(x.status)+'</span><p>'+safe(x.action_type)+'</p>'+(x.status==="pending" && currentRole === "founder"?'<div class="actions"><button data-approve="'+safe(x.id)+'">Approve</button><button class="danger" data-reject="'+safe(x.id)+'">Reject</button></div>':(x.status==="pending"?'<p class="muted">Founder decision required. This account can review but cannot approve or reject.</p>':""))+'</div>').join(""):"<p>No approval requests yet.</p>";
  }
  async function refresh(){try{const {data,error}=await client.auth.getUser();if(error)throw error;currentUser=data.user;if(!currentUser){showAuth();return;}await load();}catch(e){notice("Could not load workspace: "+e.message);}}
  $("signin").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)notice(error.message);else await refresh();};
