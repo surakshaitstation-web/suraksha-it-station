@@ -162,7 +162,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
    $("previewBanner").innerHTML=(selectedBannerUrl||localPreviewUrl)?'<img src="'+esc(selectedBannerUrl||localPreviewUrl)+'" alt="Advertisement banner preview">':'<span>Upload a banner to preview your advertisement</span>';
  }
  ["campaignTitle","adCopy","campaignContactEmail","campaignContactPhone","bannerFormat"].forEach(id=>$(id).addEventListener("input",updatePreview));
- $("creativeFile").addEventListener("change",()=>run(async()=>{const file=$("creativeFile").files[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Use JPG, PNG or WebP up to 5 MB.");if(localPreviewUrl)URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=URL.createObjectURL(file);updatePreview();}));
+ $("creativeFile").addEventListener("change",()=>run(async()=>{const file=$("creativeFile").files[0];if(!file)return;if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024)throw new Error("Use JPG, PNG or WebP up to 5 MB.");if(localPreviewUrl)window.URL.revokeObjectURL(localPreviewUrl);localPreviewUrl=window.URL.createObjectURL(file);updatePreview();}));
  async function shareAd(){
    if(!$("campaignForm").reportValidity()) return;
    if(!profile||profile.verification_status!=="verified")throw new Error("Your business profile must be verified first.");
