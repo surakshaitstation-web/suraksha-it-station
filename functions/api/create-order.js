@@ -66,8 +66,15 @@ export async function onRequestPost({ request, env }) {
     });
     const data = await cf.json();
     if (!cf.ok || !data.payment_session_id) {
-      console.error("Cashfree create-order failure", cf.status, data.type || data.code || "unknown");
-      return json({ error: "Cashfree could not create the payment session. Please try again or contact us." }, 502);
+      const providerCode = clean(data.code || data.error_code, 80);
+      const providerType = clean(data.type, 80);
+      console.error("Cashfree create-order failure", cf.status, providerType || "unknown", providerCode || "no-code", cf.headers.get("x-request-id") || "no-request-id");
+      return json({
+        error: "Cashfree could not create the payment session. Please contact SURAKSHA support.",
+        provider_code: providerCode || null,
+        provider_type: providerType || null,
+        http_status: cf.status
+      }, 502);
     }
     return json({ order_id: orderId, payment_session_id: data.payment_session_id, mode });
   } catch (error) {
