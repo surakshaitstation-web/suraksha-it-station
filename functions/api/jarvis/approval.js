@@ -9,7 +9,7 @@ const ORG_ID = "52b5e9bc-0243-468c-85cd-0a03f4952276";
 const ALLOWED_ORIGIN = "https://surakshitstation.pages.dev";
 
 export async function onRequestPost({ request }) {
-  if (request.headers.get("Origin") !== ALLOWED_ORIGIN) return json({ error: "Request origin is not allowed." }, 403);
+  if (!isAllowedOrigin(request.headers.get("Origin") || "")) return json({ error: "Request origin is not allowed." }, 403);
   const tokenMatch = (request.headers.get("Authorization") || "").match(/^Bearer\s+(.+)$/i);
   if (!tokenMatch) return json({ error: "Please sign in to the JARVIS workspace." }, 401);
   const token = tokenMatch[1];
