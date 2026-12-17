@@ -56,7 +56,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
 <section id="adminPanel" class="panel admin hidden"><h2>SURAKSHA moderation desk</h2><p class="muted">Visible only to authorised SURAKSHA operators. Verify advertiser businesses, review submitted ads and record manual publisher outcomes.</p><h3>Business verification queue</h3><div id="adminProfiles"></div><h3>Campaign review queue</h3><div id="adminCampaigns"></div></section>
 </section>
 </main>
-<footer><div class="wrap">© <span id="year"></span> SURAKSHA IT STATION · AdReach · <a href="mailto:suraksha.itstation@gmail.com">Support</a></div></footer>
+<footer><div class="wrap">© <span id="year"></span> SURAKSHA IT STATION · AdReach · <a href="/advertise/policies/">Terms & privacy</a> · <a href="mailto:suraksha.itstation@gmail.com">Support</a></div></footer>
 <script>
 (() => {
  const URL = "https://fdydvukyarrnrojpcyum.supabase.co";
@@ -88,9 +88,13 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  async function loadCampaigns(){
    const {data,error}=await db.from("adreach_campaigns").select("*").eq("user_id",session.user.id).order("created_at",{ascending:false});
    if(error) throw error;
+   const pubResult=data.length?await db.from("adreach_publications").select("*").in("campaign_id",data.map(x=>x.id)).order("created_at",{ascending:false}):{data:[],error:null};
+   if(pubResult.error) throw pubResult.error;
+   const publicationMap=new Map();
+   (pubResult.data||[]).forEach(p=>{const a=publicationMap.get(p.campaign_id)||[];a.push(p);publicationMap.set(p.campaign_id,a);});
    $("campaignCount").textContent=data.length;
    if(!data.length){$("campaigns").textContent="No campaigns yet. Once your business is verified, create your first ad.";return;}
-   $("campaigns").innerHTML=data.map(c=>'<article class="item"><h3>'+esc(c.title)+'</h3><p>'+statusPill(c.status)+' <span class="subtle">Created '+new Date(c.created_at).toLocaleDateString()+'</span></p><p>'+esc(c.ad_copy)+'</p><p><a target="_blank" rel="noopener noreferrer" href="'+esc(c.destination_url)+'">'+esc(c.destination_url)+'</a></p>'+(c.moderation_note?'<p class="subtle">Review note: '+esc(c.moderation_note)+'</p>':'')+(c.status==="draft"?'<button class="btn" data-submit="'+esc(c.id)+'" type="button">Submit for review (uses 1 credit)</button>':'')+'</article>').join("");
+   $("campaigns").innerHTML=data.map(c=>'<article class="item"><h3>'+esc(c.title)+'</h3><p>'+statusPill(c.status)+' <span class="subtle">Created '+new Date(c.created_at).toLocaleDateString()+'</span></p><p>'+esc(c.ad_copy)+'</p><p><a target="_blank" rel="noopener noreferrer" href="'+esc(c.destination_url)+'">'+esc(c.destination_url)+'</a></p>'+(c.moderation_note?'<p class="subtle">Review note: '+esc(c.moderation_note)+'</p>':'')+((publicationMap.get(c.id)||[]).map(p=>'<p class="subtle">'+esc(p.publisher_name)+' · '+esc(p.status)+(p.published_url?' · <a href="'+esc(p.published_url)+'" target="_blank" rel="noopener noreferrer">Published link</a>':'')+'</p>').join(''))+(c.status==="draft"?'<button class="btn" data-submit="'+esc(c.id)+'" type="button">Submit for review (uses 1 credit)</button>':'')+'</article>').join("");
    $("campaigns").querySelectorAll("[data-submit]").forEach(b=>b.addEventListener("click",()=>run(async()=>{
      b.disabled=true;const {error}=await db.rpc("submit_adreach_campaign",{target_campaign:b.dataset.submit});
      if(error) throw error;
@@ -122,6 +126,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  async function reviewCampaign(id,status){await run(async()=>{const {error}=await db.rpc("admin_review_adreach_campaign",{target_campaign:id,new_status:status,review_note:status==="approved"?"Advertisement approved for assisted publisher submission.":"Please revise the advertisement and contact SURAKSHA."});if(error)throw error;note("Campaign review saved.","success");await refresh();});}
  async function recordPublication(id){await run(async()=>{const publisher=$("adminCampaigns").querySelector('[data-publisher="'+id+'"]').value.trim();const destination=$("adminCampaigns").querySelector('[data-submission="'+id+'"]').value.trim();const live=$("adminCampaigns").querySelector('[data-live="'+id+'"]').value.trim();const status=$("adminCampaigns").querySelector('[data-outcome="'+id+'"]').value;if(!publisher)throw new Error("Enter the publisher or directory name.");const {error}=await db.rpc("admin_record_adreach_publication",{target_campaign:id,publisher,destination,live_url:live||null,publication_status:status,publication_note:"Recorded by SURAKSHA AdReach moderation desk."});if(error)throw error;note("Publisher outcome recorded.","success");await refresh();});}
  async function refresh(){
+   if(!session?.user?.email_confirmed_at){await db.auth.signOut();$("workspace").classList.add("hidden");$("auth").classList.remove("hidden");$("signout").classList.add("hidden");note("Please confirm your email address before using AdReach. Check your inbox for the verification link.","error");return;}
    $("auth").classList.add("hidden");$("workspace").classList.remove("hidden");
    await loadProfile();await loadCampaigns();await loadAdmin();
  }
