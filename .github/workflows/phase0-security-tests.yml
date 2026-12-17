@@ -1,0 +1,29 @@
+name: Phase 0 security tests
+
+on:
+  push:
+    branches:
+      - fix/phase0-security-baseline
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  phase0-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check JARVIS lifecycle modules
+        run: |
+          node --check functions/api/jarvis/task-lifecycle.mjs
+          node --experimental-default-type=module --check functions/api/jarvis/execute.js
+      - name: Run Phase 0 security tests
+        run: node --test tests/phase0-security.test.mjs
