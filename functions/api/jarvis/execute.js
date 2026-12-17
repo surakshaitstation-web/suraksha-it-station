@@ -1,3 +1,5 @@
+import { isClaimableTaskStatus, runningTaskFilter } from "./task-lifecycle.mjs";
+
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status,
   headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
@@ -57,11 +59,23 @@ function safeText(value, max) {
   return String(value ?? "").trim().slice(0, max);
 }
 
+async function updateRunningTask(taskId, token, patch) {
+  const rows = await rest("agent_tasks?" + runningTaskFilter(taskId, ORG_ID), token, {
+    method: "PATCH",
+    headers: { Prefer: "return=representation" },
+    body: JSON.stringify(patch)
+  });
+  if (!Array.isArray(rows) || rows.length !== 1) {
+    throw new Error("Task is no longer running; its result was not saved over the newer task state.");
+  }
+  return rows[0];
+}
+
 export async function onRequestPost({ request, env }) {
   if (request.headers.get("Origin") !== ALLOWED_ORIGIN) return json({ error: "Request origin is not allowed." }, 403);
-  if (!env.GEMINI_API_KEY) return json({ error: "Gemini is not configured. Add GEMINI_API_KEY as a Production secret in Cloudflare Pages." }, 503);
   const auth = await getAuthorisedUser(request);
   if (auth.error) return auth.error;
+  if (!env.GEMINI_API_KEY) return json({ error: "Gemini is not configured. Add GEMINI_API_KEY as a Cloudflare Pages secret." }, 503);
 
   let body;
   try { body = await request.json(); } catch { return json({ error: "Invalid JSON request." }, 400); }
@@ -74,18 +88,21 @@ export async function onRequestPost({ request, env }) {
       encodeURIComponent(taskId) + "&org_id=eq." + ORG_ID + "&limit=1", auth.token);
     const task = Array.isArray(taskRows) ? taskRows[0] : null;
     if (!task) return json({ error: "Task not found in this workspace." }, 404);
-    if (task.status !== "queued" && task.status !== "failed") {
+    if (!isClaimableTaskStatus(task.status)) {
       return json({ error: "Task is not eligible to run.", status: task.status }, 409);
     }
     const instructions = safeText(task.instructions, MAX_INSTRUCTIONS);
     if (!instructions) return json({ error: "Task instructions are empty." }, 400);
 
     const agentRows = task.agent_id
-      ? await rest("ai_agents?select=id,name,role_title,purpose,approval_required&id=eq." +
+      ? await rest("ai_agents?select=id,name,role_title,purpose,approval_required,status&id=eq." +
           encodeURIComponent(task.agent_id) + "&org_id=eq." + ORG_ID + "&limit=1", auth.token)
       : [];
     const agent = Array.isArray(agentRows) ? agentRows[0] : null;
     if (task.agent_id && !agent) return json({ error: "The assigned AI employee could not be found." }, 400);
+    if (agent && agent.status !== "active") {
+      return json({ error: "The assigned AI employee is not active. Activate the role before executing its tasks." }, 409);
+    }
 
     const now = new Date().toISOString();
     const claimRows = await rest("agent_tasks?id=eq." + encodeURIComponent(taskId) +
@@ -137,9 +154,11 @@ export async function onRequestPost({ request, env }) {
       const message = status === 429 ? "Gemini quota or rate limit reached." :
         (status === 401 || status === 403 ? "Gemini rejected the configured API key." : "Gemini could not complete this task.");
       const failedAt = new Date().toISOString();
-      await rest("agent_tasks?id=eq." + encodeURIComponent(taskId) + "&org_id=eq." + ORG_ID, auth.token, {
-        method: "PATCH",
-        body: JSON.stringify({ status: "failed", error_message: message, updated_at: failedAt, completed_at: failedAt })
+      await updateRunningTask(taskId, auth.token, {
+        status: "failed",
+        error_message: message,
+        updated_at: failedAt,
+        completed_at: failedAt
       });
       claimed = false;
       return json({ error: message, retryable: status === 429 || status >= 500 }, status === 429 ? 429 : 502);
@@ -149,24 +168,21 @@ export async function onRequestPost({ request, env }) {
     const output = (result.candidates?.[0]?.content?.parts || []).map(part => part.text || "").join("").trim();
     if (!output) throw new Error("Gemini returned no task output. Check whether the prompt was blocked or truncated.");
     const completedAt = new Date().toISOString();
-    await rest("agent_tasks?id=eq." + encodeURIComponent(taskId) + "&org_id=eq." + ORG_ID, auth.token, {
-      method: "PATCH",
-      body: JSON.stringify({
-        status: "completed",
-        result_summary: output.slice(0, 60000),
-        execution_model: model,
-        result_metadata: {
-          provider: "google",
-          model,
-          finish_reason: result.candidates?.[0]?.finishReason || null,
-          output_truncated: output.length > 60000,
-          human_review_required: true,
-          external_actions_performed: false
-        },
-        error_message: null,
-        completed_at: completedAt,
-        updated_at: completedAt
-      })
+    await updateRunningTask(taskId, auth.token, {
+      status: "completed",
+      result_summary: output.slice(0, 60000),
+      execution_model: model,
+      result_metadata: {
+        provider: "google",
+        model,
+        finish_reason: result.candidates?.[0]?.finishReason || null,
+        output_truncated: output.length > 60000,
+        human_review_required: true,
+        external_actions_performed: false
+      },
+      error_message: null,
+      completed_at: completedAt,
+      updated_at: completedAt
     });
     claimed = false;
     return json({ ok: true, task_id: taskId, status: "completed", model, result: output });
@@ -175,14 +191,11 @@ export async function onRequestPost({ request, env }) {
     if (claimed) {
       const failedAt = new Date().toISOString();
       try {
-        await rest("agent_tasks?id=eq." + encodeURIComponent(taskId) + "&org_id=eq." + ORG_ID, auth.token, {
-          method: "PATCH",
-          body: JSON.stringify({
-            status: "failed",
-            error_message: safeText(error.message || "Task execution failed.", 500),
-            completed_at: failedAt,
-            updated_at: failedAt
-          })
+        await updateRunningTask(taskId, auth.token, {
+          status: "failed",
+          error_message: safeText(error.message || "Task execution failed.", 500),
+          completed_at: failedAt,
+          updated_at: failedAt
         });
       } catch (updateError) { console.error("Could not record task failure", updateError); }
     }
