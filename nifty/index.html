@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a36">
+<meta name="description" content="SURAKSHA IT STATION NIFTY 50 dashboard with an embedded public TradingView chart and direct market links.">
+<title>NIFTY 50 Live Chart | SURAKSHA IT STATION</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#081a36;--blue:#5146e5;--cyan:#16b8c8;--ink:#1b2942;--muted:#65738b;--line:#e5ebf4}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fc;color:var(--ink);font:15px/1.6 'DM Sans',sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font:800 16px Manrope;color:var(--navy)}.brand small{display:block;color:var(--blue);font:700 10px 'DM Sans';letter-spacing:1.5px}.links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:700}
+.hero{background:linear-gradient(120deg,#07172f,#102b52 65%,#123f59);color:#fff;padding:48px 0}.eyebrow{color:#6ce1e7;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}.hero h1{font:800 clamp(32px,5vw,52px)/1.12 Manrope;margin:12px 0}.hero p{max-width:760px;color:#c8d8ed;margin:0}
+main{padding:30px 0 64px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 24px #10274a08}.panel h2{font:800 22px Manrope;color:var(--navy);margin:0 0 5px}.muted{color:var(--muted);font-size:13px;margin:0 0 14px}.chart-shell{height:620px;min-height:460px;border:1px solid var(--line);border-radius:12px;overflow:hidden}.tradingview-widget-container{height:100%;width:100%}.tradingview-widget-container__widget{height:calc(100% - 32px);width:100%}.tradingview-widget-copyright{height:32px;line-height:32px;text-align:center;font-size:11px;color:#8792a5}.tradingview-widget-copyright a{color:#5146e5}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.btn{display:inline-flex;padding:11px 16px;border-radius:9px;background:linear-gradient(110deg,var(--blue),#079baa);color:#fff;font-weight:700;font-size:13px}.btn.alt{background:#eef2ff;color:var(--navy);border:1px solid #d9e1f0}.note{margin-top:16px;padding:14px 16px;background:#fff8e9;border:1px solid #f0dfb7;border-radius:12px;color:#6b5424;font-size:12px}
+footer{background:#061329;color:#b6c8df;padding:22px 0;font-size:12px}
+@media(max-width:650px){.chart-shell{height:520px;min-height:420px}.nav{padding:12px 0}.links{gap:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">SURAKSHA IT STATION<small>LEARN. INNOVATE. GROW.</small></a><nav class="links" aria-label="Main navigation"><a href="/">Home</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insights</a></nav></div></header>
+<section class="hero"><div class="wrap"><div class="eyebrow">Indian equity benchmark</div><h1>NIFTY 50 — Live Chart</h1><p>View the public NSE:NIFTY chart, change chart intervals and explore market history through TradingView. Quote timing and exchange data permissions are controlled by the data provider.</p></div></section>
+<main class="wrap"><section class="panel"><h2>NIFTY 50 interactive chart</h2><p class="muted">Public chart embed · no personal TradingView login required</p><div class="chart-shell"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/symbols/NSE-NIFTY/" target="_blank" rel="noopener noreferrer">NIFTY 50 chart on TradingView</a></div><script data-cfasync="false" type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>{"autosize":true,"symbol":"NSE:NIFTY","interval":"D","timezone":"Asia/Kolkata","theme":"light","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"details":true,"hide_side_toolbar":false,"hide_top_toolbar":false,"hide_legend":false,"hide_volume":false,"save_image":false,"withdateranges":true,"studies":["STD;RSI"],"support_host":"https://www.tradingview.com"}</script></div></div><div class="actions"><a class="btn" href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer">Open full NIFTY chart on TradingView ↗</a><a class="btn alt" href="/market-watch/">Back to Market Watch</a></div><div class="note">This embedded chart is public and does not connect your personal TradingView login, private watchlists, saved layouts or broker account. To use your own TradingView account, sign in directly on TradingView. Do not share your password with SURAKSHA or place it on this website.</div></section></main>
+<footer><div class="wrap">© <span id="year"></span> SURAKSHA IT STATION · Market information for education and general awareness, not investment advice.</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>

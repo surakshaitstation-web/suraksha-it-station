@@ -27,7 +27,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
 <section id="auth" class="panel">
 <h2>Advertiser sign in</h2><p class="muted">Use a verified email address. New accounts must confirm their email before signing in.</p>
 <div class="grid"><div class="field"><label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required></div></div>
-<div class="actions"><button class="btn" id="signin" type="button">Sign in</button><button class="btn secondary" id="signup" type="button">Create advertiser account</button></div>
+<div class="actions"><button class="btn" id="signin" type="button">Sign in</button><button class="btn secondary" id="signup" type="button">Create advertiser account</button><button class="btn secondary" id="resendConfirmation" type="button">Resend confirmation email</button><button class="btn secondary" id="forgotPassword" type="button">Forgot password?</button></div><p class="subtle">Use a valid email and a password of at least 8 characters. Confirm your email before signing in. If you have already registered, sign in rather than registering again.</p>
 </section>
 <section id="workspace" class="hidden">
 <section class="panel"><div class="statrow"><div class="stat"><strong id="credits">—</strong><span class="muted">Free submissions remaining</span></div><div class="stat"><strong id="profileStatus">—</strong><span class="muted">Business verification</span></div><div class="stat"><strong id="campaignCount">—</strong><span class="muted">Your campaigns</span></div></div></section>
@@ -79,7 +79,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
    if(error) throw error;
    profile=data;
    $("profileStatus").textContent=profile?.verification_status || "Not set";
-   $("credits").textContent=profile ? Math.max(0,5-profile.trial_submissions_used) : "3";
+   $("credits").textContent=profile ? Math.max(0,5-profile.trial_submissions_used) : "5";
    $("verificationNote").textContent=profile?.verification_note || (profile ? "Your profile is awaiting SURAKSHA verification." : "Create your profile to request business verification.");
    if(profile){
      $("businessName").value=profile.business_name||"";$("contactName").value=profile.contact_name||"";
@@ -134,8 +134,42 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
    $("auth").classList.add("hidden");$("workspace").classList.remove("hidden");
    await loadProfile();await loadCampaigns();await loadAdmin();
  }
- $("signin").addEventListener("click",()=>run(async()=>{const {data,error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;session=data.session;await refresh();note("Signed in successfully.","success");}));
- $("signup").addEventListener("click",()=>run(async()=>{const {data,error}=await db.auth.signUp({email:$("authEmail").value.trim(),password:$("authPassword").value,options:{emailRedirectTo:location.origin+"/advertise/account/"}});if(error)throw error;if(data.session){session=data.session;await refresh();note("Account created. Complete your business profile.","success");}else note("Account created. Please check your email and confirm your address before signing in.","success");}));
+ function credentials(){
+   const email=$("authEmail").value.trim().toLowerCase();
+   const password=$("authPassword").value;
+   if(!email || !email.includes("@") || !email.includes(".") || email.startsWith("@") || email.endsWith("@")) throw new Error("Enter a valid email address first.");
+   return {email,password};
+ }
+ $("signin").addEventListener("click",()=>run(async()=>{
+   const {email,password}=credentials();
+   if(!password) throw new Error("Enter your password to sign in.");
+   const {data,error}=await db.auth.signInWithPassword({email,password});
+   if(error) throw error;
+   session=data.session;await refresh();note("Signed in successfully.","success");
+ }));
+ $("signup").addEventListener("click",()=>run(async()=>{
+   const {email,password}=credentials();
+   if(password.length<8) throw new Error("Choose a password with at least 8 characters.");
+   const {data,error}=await db.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/advertise/account/"}});
+   if(error) throw error;
+   if(data.user && Array.isArray(data.user.identities) && data.user.identities.length===0){
+     note("An account may already exist for this email. Try signing in or use Forgot password? rather than registering again.","error");return;
+   }
+   if(data.session){session=data.session;await refresh();note("Account created. Complete your business profile.","success");}
+   else note("Registration request accepted. Check your inbox for the confirmation email. If it does not arrive, wait before requesting another.","success");
+ }));
+ $("resendConfirmation").addEventListener("click",()=>run(async()=>{
+   const {email}=credentials();
+   const {error}=await db.auth.resend({type:"signup",email,options:{emailRedirectTo:location.origin+"/advertise/account/"}});
+   if(error) throw error;
+   note("If this address has a pending registration, a confirmation email has been requested. Please check your inbox and spam folder.","success");
+ }));
+ $("forgotPassword").addEventListener("click",()=>run(async()=>{
+   const {email}=credentials();
+   const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/advertise/account/"});
+   if(error) throw error;
+   note("If an account exists for this address, password-reset instructions will be sent. Check your inbox and spam folder.","success");
+ }));
  $("signout").addEventListener("click",()=>run(async()=>{await db.auth.signOut();session=null;profile=null;$("workspace").classList.add("hidden");$("auth").classList.remove("hidden");$("signout").classList.add("hidden");note("You have signed out.");}));
  $("profileForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!session)throw new Error("Please sign in again.");const values={business_name:$("businessName").value.trim(),contact_name:$("contactName").value.trim(),contact_email:$("contactEmail").value.trim(),phone:$("phone").value.trim(),website:$("website").value.trim()||null,business_category:$("category").value.trim(),country:$("country").value.trim(),marketing_consent:$("marketingConsent").checked};if(profile){const {error}=await db.from("advertiser_profiles").update(values).eq("id",profile.id);if(error)throw error;}else{const {error}=await db.from("advertiser_profiles").insert({...values,user_id:session.user.id});if(error)throw error;}note("Business profile saved. SURAKSHA will review it before enabling ad submissions.","success");await refresh();}));
 
