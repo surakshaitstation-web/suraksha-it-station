@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Market Intelligence | SURAKSHA JARVIS</title>
+<meta name="description" content="Research and business opportunity workspace">
+<style>
+:root{color-scheme:dark;--bg:#09111f;--panel:#111e31;--line:#263953;--ink:#edf4ff;--muted:#9db0c9;--accent:#65d5c4;--warn:#f4c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#142b43 0,#09111f 58%);color:var(--ink);font:15px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;margin:0}h2{font-size:17px;margin:0 0 10px}p{color:var(--muted);margin:6px 0}
+.panel{background:rgba(17,30,49,.94);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:#13253a;border:1px solid var(--line);border-radius:13px;padding:16px}
+label{display:block;color:var(--muted);font-size:13px;margin:10px 0 5px}input,button{font:inherit;border-radius:9px;border:1px solid var(--line);padding:11px;background:#0b1728;color:var(--ink);width:100%}
+button{background:#176b65;border:0;font-weight:700;cursor:pointer}.actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{width:auto}
+a{color:#9de8db}.muted{color:var(--muted)}.hidden{display:none!important}.pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#203d50;color:#a8e8dc;font-size:12px}
+#notice{padding:12px;border-radius:10px;background:#172d40;color:#cfe4f7;margin:12px 0;white-space:pre-wrap}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0"></script>
+</head><body><main>
+<header class="top"><div><p>SURAKSHA JARVIS · FOUNDER WORKSPACE</p><h1>Market Intelligence</h1><p>Research and business opportunity workspace</p></div><div class="actions"><a href="/jarvis-admin/">Operations Console</a><button id="logout" class="hidden" type="button">Sign out</button></div></header>
+<div id="notice" role="status">Checking your authenticated workspace session…</div>
+<section id="auth" class="panel hidden"><h2>Workspace sign in</h2><label for="email">Email</label><input id="email" type="email" autocomplete="username"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password"><div class="actions" style="margin-top:12px"><button id="signin" type="button">Sign in</button></div></section>
+<section id="content" class="hidden"><section class="panel"><span class="pill">Foundation release · Data integrations pending</span><h2>Market Intelligence Workspace</h2><p>Research briefs, competitor observations, market opportunities and business-development intelligence for SURAKSHA.</p><div class="grid">
+<div class="card"><h2>Research briefs</h2><p>Structure a question, target geography, industry and decision to support. Source capture and brief storage will be enabled in the next integration phase.</p></div>
+<div class="card"><h2>Competitor intelligence</h2><p>Prepare competitor profiles, product/service comparisons, positioning and evidence-backed observations. No live competitor feed is connected yet.</p></div>
+<div class="card"><h2>Opportunity pipeline</h2><p>Assess market demand, customer segments, partnership opportunities, entry barriers and next-step recommendations.</p></div>
+</div></section>
+<section class="panel"><h2>Data integrity and source status</h2><p><strong>Live data:</strong> Not connected.</p><p><strong>External research providers:</strong> Not yet configured for this workspace.</p><p><strong>AI analysis:</strong> Must be labelled as generated and checked against cited source records.</p><p><strong>External outreach:</strong> Draft only; founder approval is required before sending.</p></section>
+<section class="panel"><h2>Planned workflow</h2><ol><li>Create a research brief and define the decision question.</li><li>Collect dated source records and label their origin.</li><li>Delegate bounded analysis tasks to the existing AI employee roles.</li><li>Review findings, confidence and source quality.</li><li>Approve any resulting business outreach separately.</li></ol></section></section>
+<footer class="muted"><small>Private workspace · AI-generated analysis requires human review · No external action is performed by this page.</small></footer>
+</main><script>
+(() => {
+const supabaseUrl="https://fdydvukyarrnrojpcyum.supabase.co";
+const publishableKey="sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8";
+const orgId="52b5e9bc-0243-468c-85cd-0a03f4952276";
+const client=window.supabase.createClient(supabaseUrl,publishableKey);
+const $=id=>document.getElementById(id);
+function signedOut(){ $("auth").classList.remove("hidden");$("content").classList.add("hidden");$("logout").classList.add("hidden"); }
+async function check(){
+ const {data,error}=await client.auth.getUser();
+ if(error||!data.user){signedOut();$("notice").textContent="Sign in with your SURAKSHA workspace account to continue.";return;}
+ const {data:membership,error:memberError}=await client.from("org_memberships").select("role").eq("org_id",orgId).eq("user_id",data.user.id).maybeSingle();
+ if(memberError||!membership||!["founder","admin","manager"].includes(membership.role)){signedOut();$("notice").textContent="This workspace is restricted to authorised founder, admin and manager accounts. Ask the project owner to review your access.";return;}
+ $("auth").classList.add("hidden");$("content").classList.remove("hidden");$("logout").classList.remove("hidden");
+ $("notice").textContent="Authenticated · "+membership.role+" · Workspace data access remains governed by Supabase RLS.";
+}
+$("signin").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)$("notice").textContent=error.message;else await check();};
+$("logout").onclick=async()=>{await client.auth.signOut();check();};
+client.auth.onAuthStateChange(()=>check());check();
+})();
+</script></body></html>
