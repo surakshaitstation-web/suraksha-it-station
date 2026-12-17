@@ -98,7 +98,7 @@ alter table public.adreach_publications
 create index if not exists adreach_publications_publisher_idx on public.adreach_publications(publisher_id);
 
 create or replace function public.suraksha_enforce_crm_org_link()
-returns trigger language plpgsql set search_path to '' as $
+returns trigger language plpgsql set search_path to '' as $$
 declare lead_org uuid;
 begin
   select org_id into lead_org from public.business_leads where id = new.lead_id;
@@ -107,7 +107,7 @@ begin
   end if;
   return new;
 end;
-$;
+$$;
 drop trigger if exists business_opportunity_org_guard on public.business_opportunities;
 create trigger business_opportunity_org_guard before insert or update of lead_id,org_id
 on public.business_opportunities for each row execute function public.suraksha_enforce_crm_org_link();
