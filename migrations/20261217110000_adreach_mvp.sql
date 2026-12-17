@@ -130,8 +130,14 @@ using (
 );
 
 -- Explicit grants are required for new tables on current Supabase Data API projects.
-grant select, insert, update on public.advertiser_profiles to authenticated;
-grant select, insert, update on public.adreach_campaigns to authenticated;
+grant select on public.advertiser_profiles to authenticated;
+revoke insert on public.advertiser_profiles from authenticated;
+grant insert (user_id, business_name, contact_name, contact_email, phone, website, business_category, country)
+  on public.advertiser_profiles to authenticated;
+grant select on public.adreach_campaigns to authenticated;
+revoke insert on public.adreach_campaigns from authenticated;
+grant insert (advertiser_id, user_id, title, ad_copy, destination_url, creative_url, target_market)
+  on public.adreach_campaigns to authenticated;
 grant select on public.adreach_publications to authenticated;
 revoke all on public.advertiser_profiles, public.adreach_campaigns, public.adreach_publications from anon;
 
