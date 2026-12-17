@@ -47,7 +47,7 @@ export async function onRequestPost({ request, env }) {
     },
     order_meta: {
       return_url: origin + "/?order_id={order_id}",
-      notify_url: origin + "/api/webhook"
+      notify_url: origin + "/checkout/webhook"
     },
     order_note: (service + (note ? " - " + note : "")).slice(0, 200)
   };
