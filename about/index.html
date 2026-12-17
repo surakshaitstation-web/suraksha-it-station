@@ -120,6 +120,27 @@ main>.section:nth-child(2) p strong{color:#fff}
 }
 @media(max-width:850px){.journey-flow{gap:22px;padding:0 8px}.journey-arrows{display:none}.journey-card img{height:120px}}
 @media(max-width:560px){.journey-card img{height:145px}.journey-card-content{padding:14px}.journey-card p{font-size:13px}}
+
+/* Final visibility pass: smaller cards, bold high-contrast direction arrows */
+.journey-flow{gap:30px 38px;padding:10px 30px}
+.journey-card{max-width:96%;justify-self:center}
+.journey-card img{height:108px}
+.journey-card-content{padding:11px 13px 14px}
+.journey-number{width:40px;height:40px}
+.journey-arrows{z-index:4;overflow:visible}
+.journey-arrows path{stroke-width:13;filter:drop-shadow(0 2px 2px #24163f88)}
+.journey-arrows .feedback{stroke-width:9;stroke-dasharray:14 7}
+.journey-arrows marker path{stroke-width:2.5}
+.journey-card{z-index:2}
+@media(min-width:851px){
+ .journey-arrows{inset:0;width:100%;height:100%;overflow:visible}
+ .journey-arrows path{vector-effect:non-scaling-stroke}
+}
+@media(max-width:850px){
+ .journey-card{max-width:100%}
+ .journey-arrows{display:none}
+}
+@media(max-width:560px){.journey-card img{height:140px}}
 </style><script src="https://sdk.cashfree.com/js/v3/cashfree.js"></script><style id="suraksha-active-nav">
 .site-links a.active,.site-links a[aria-current="page"]{position:relative;color:#fff!important;background:linear-gradient(110deg,#5146e5,#079baa);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:8px 13px;box-shadow:0 0 8px rgba(81,70,229,.55),0 0 18px rgba(18,184,200,.48),inset 0 0 8px rgba(255,255,255,.2);text-shadow:0 0 7px rgba(255,255,255,.65);transition:box-shadow .2s ease,transform .2s ease}
 .site-links a.active,.site-links a[aria-current="page"]{box-shadow:0 0 10px rgba(81,70,229,.75),0 0 23px rgba(18,184,200,.68),0 0 34px rgba(81,70,229,.3),inset 0 0 9px rgba(255,255,255,.25)}
