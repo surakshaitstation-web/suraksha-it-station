@@ -92,6 +92,11 @@ create table if not exists public.adreach_publishers (
 create unique index if not exists adreach_publishers_org_name_idx on public.adreach_publishers(org_id,lower(name));
 create index if not exists adreach_publishers_org_status_idx on public.adreach_publishers(org_id,integration_status,enabled);
 
+alter table public.adreach_publications
+  add column if not exists publisher_id uuid references public.adreach_publishers(id) on delete set null;
+
+create index if not exists adreach_publications_publisher_idx on public.adreach_publications(publisher_id);
+
 create or replace function public.suraksha_set_updated_at()
 returns trigger language plpgsql set search_path to '' as $$
 begin new.updated_at := now(); return new; end;
