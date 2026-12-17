@@ -14,10 +14,56 @@
 .contact{background:radial-gradient(circle at 10% 20%,#245f9b,#071b35 48%,#092e52);color:white;padding:70px 0;position:relative;overflow:hidden}.contact:before{content:"✦  ◌  ✧  ◌";position:absolute;right:2%;top:2%;font-size:90px;letter-spacing:18px;color:#ffffff10;transform:rotate(-15deg)}.contact h2{color:white}.contact p{color:#cfdef0}.form{background:linear-gradient(145deg,#ffffff,#e8f5ff);color:var(--ink);padding:25px;border:1px solid #ffffff;border-radius:18px;max-width:720px;margin:25px auto 0;box-shadow:0 18px 45px #0003}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form label{display:block;font-weight:700;font-size:13px;margin-bottom:5px}.form input,.form select,.form textarea{width:100%;padding:12px;border:1px solid #c5d8ec;border-radius:8px;font:inherit;background:#f8fbff}.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid #4bbbd5;border-color:transparent}.full{grid-column:1/-1}.note{font-size:12px;color:var(--muted)}footer{background:#041326;color:#a9bdd4;padding:22px 0;font-size:13px}footer a{color:#d8edff;text-decoration:underline}
 @media(max-width:800px){.hero-grid{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.audiences{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:1fr}.navlinks{display:none}}@media(max-width:540px){.grid,.fields{grid-template-columns:1fr}.full{grid-column:auto}.hero{padding:55px 0}.nav{gap:10px}.brand{font-size:13px}.brand-logo{width:42px;height:42px}.brand small{font-size:9px}.home-btn{font-size:12px;padding:9px 10px}.section{padding:55px 0}.card{padding-top:145px}}
 </style>
+<style id="suraksha-global-shell">
+.site-header{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);border-bottom:1px solid #e5eaf2;box-shadow:0 5px 18px rgba(16,27,61,.06)}
+.site-header-inner{width:min(1320px,96%);min-height:82px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.site-brand{display:flex;align-items:center;gap:11px;min-width:0;flex:0 0 auto;color:#101b3d;text-decoration:none}
+.site-brand img{width:54px;height:54px;object-fit:contain;display:block;flex:0 0 54px}
+.site-brand-copy{display:flex;flex-direction:column;line-height:1.2;white-space:nowrap}
+.site-brand-copy strong{font:800 17px/1.2 Manrope,'DM Sans',sans-serif;letter-spacing:.1px}
+.site-brand-copy small{font:700 9px/1.5 'DM Sans',sans-serif;letter-spacing:1.7px;color:#5146e5;margin-top:4px}
+.site-menu{flex:1;min-width:0}
+.site-menu>summary{display:none;cursor:pointer;list-style:none;border:1px solid #dce4f0;border-radius:9px;padding:10px 14px;color:#101b3d;font-weight:700}
+.site-menu>summary::-webkit-details-marker,.site-dropdown>summary::-webkit-details-marker{display:none}
+.site-links{display:flex;align-items:center;justify-content:flex-end;gap:clamp(8px,1.2vw,18px)}
+.site-links>a,.site-dropdown>summary{font:700 12px/1.3 'DM Sans',sans-serif;color:#24304f;text-decoration:none;white-space:nowrap;cursor:pointer}
+.site-links>a:hover,.site-dropdown>summary:hover,.site-dropdown[open]>summary{color:#5146e5}
+.site-dropdown{position:relative}
+.site-dropdown>summary{list-style:none}
+.site-dropdown-panel{position:absolute;top:calc(100% + 14px);left:0;min-width:175px;padding:8px;background:#fff;border:1px solid #e2e8f2;border-radius:12px;box-shadow:0 15px 35px rgba(16,27,61,.15);display:grid;gap:2px}
+.site-dropdown-panel a{padding:10px 12px;border-radius:8px;text-decoration:none;color:#24304f;font-size:13px;font-weight:600;white-space:nowrap}
+.site-dropdown-panel a:hover{background:#f1f2ff;color:#5146e5}
+.site-footer-signature{background:#041326;color:#d5e1f0;border-top:1px solid #263b58;padding:18px 0}
+.site-footer-inner{width:min(1140px,92%);margin:auto;display:flex;align-items:center;justify-content:center;gap:14px;text-align:left}
+.site-footer-inner img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:10px;padding:3px;flex:0 0 48px}
+.site-footer-copy{display:flex;flex-direction:column;gap:3px}
+.site-footer-copy strong{font:800 14px Manrope,'DM Sans',sans-serif;color:#fff}
+.site-footer-copy span{font-size:11px;letter-spacing:.7px;color:#9fe8ef;font-weight:700}
+.site-footer-copy small{font-size:11px;color:#b9c9df;line-height:1.45}
+@media(max-width:1120px){
+.site-header-inner{min-height:74px;flex-wrap:wrap;padding:9px 0}
+.site-menu{flex:0 0 auto;position:relative}
+.site-menu>summary{display:block}
+.site-menu:not([open]) .site-links{display:none}
+.site-menu[open] .site-links{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,88vw);background:#fff;border:1px solid #e2e8f2;border-radius:14px;padding:12px;box-shadow:0 18px 38px rgba(16,27,61,.18);display:flex;align-items:stretch;flex-direction:column;gap:0}
+.site-links>a,.site-dropdown>summary{display:block;padding:12px 10px;border-bottom:1px solid #edf0f5;font-size:14px}
+.site-dropdown-panel{position:static;box-shadow:none;border:0;border-radius:0;padding:0 0 5px 12px}
+.site-dropdown-panel a{padding:9px 12px}
+}
+@media(max-width:520px){
+.site-header-inner{width:94%;min-height:66px;gap:8px}
+.site-brand{gap:7px}.site-brand img{width:42px;height:42px;flex-basis:42px}
+.site-brand-copy strong{font-size:13px}.site-brand-copy small{font-size:7px;letter-spacing:1.15px}
+.site-menu>summary{padding:9px 11px;font-size:13px}
+.site-footer-inner{align-items:flex-start;gap:10px}
+.site-footer-inner img{width:40px;height:40px;flex-basis:40px}
+.site-footer-copy strong{font-size:12px}.site-footer-copy span,.site-footer-copy small{font-size:10px}
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap">SURAKSHA SKILLS AND MANAGEMENT SERVICES · INDIA & INTERNATIONAL LEARNERS</div></div>
-<header class="wrap nav"><a class="brand" href="/" aria-label="Return to SURAKSHA IT STATION homepage"><img class="brand-logo" src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION official logo"><span>SURAKSHA ONLINE ACADEMY<small>LEARN · PRACTISE · GROW</small></span></a><nav class="navlinks"><a href="/">Home</a><a href="#courses">Courses</a><a href="#learners">Learners</a><a href="#career">Career support</a><a href="#enquire">Enquire</a></nav><a class="home-btn" href="/" aria-label="Back to main SURAKSHA IT STATION website">← Main Website</a></header>
+<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><details class="site-menu"><summary aria-label="Open main navigation">Menu</summary><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/#about">About Us</a><a href="/#services">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details></nav></details></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Education · Communication · Employability</div><h1>Build knowledge.<br><span>Build confidence.</span><br>Build your future.</h1><p>Economics coaching, English communication, soft skills, life skills and career-readiness programmes delivered online and through offline learning partners.</p><a class="btn" href="#courses">Explore programmes</a></div><aside class="hero-panel"><strong>Learning that moves with you</strong><ul><li>Live online and classroom learning</li><li>Recorded and self-paced lessons</li><li>Chapter-wise notes and assignments</li><li>Practice tests and feedback</li><li>Career guidance and placement assistance</li></ul></aside></div></section>
 <section class="section" id="learners"><div class="wrap"><div class="intro"><div class="kicker">Who we serve</div><h2>Learning pathways for every stage</h2><p>Choose a learning pathway suited to your current goals and experience.</p></div><div class="audiences"><div class="aud"><b>School students</b><span class="muted">Classes 9–12</span></div><div class="aud"><b>College learners</b><span class="muted">Undergraduate and postgraduate</span></div><div class="aud"><b>Job seekers</b><span class="muted">Fresh graduates and career starters</span></div><div class="aud"><b>Professionals</b><span class="muted">Workplace skills and upskilling</span></div></div></div></section>
