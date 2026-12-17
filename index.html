@@ -135,4 +135,82 @@
 </style>
 </main><footer><div class="wrap"><span>© <span id="year"></span> SURAKSHA IT STATION. All rights reserved.</span><span>Learn. Innovate. Grow.</span></div><div class="site-footer-signature"><div class="site-footer-inner"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><div class="site-footer-copy"><strong>SURAKSHA IT STATION — Your Security, Our Responsibility.</strong><span>LEARN. INNOVATE. GROW.</span><small>Truth in Every Commitment. Trust in Every Relationship. Reliability in Every Service.</small></div></div></div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<!-- SURAKSHA interactive homepage enhancement -->
+<style id="suraksha-interactive-home">
+#explore .card{min-height:265px;cursor:pointer;position:relative;overflow:hidden;transform-style:preserve-3d}
+#explore .card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 8%,#9beaff66,transparent 38%);opacity:.65;pointer-events:none}
+#explore .card .ico,#explore .card h3,#explore .card p,#explore .card .btn{position:relative;z-index:1}
+#explore .card p{max-height:0;opacity:0;overflow:hidden;transform:translateY(12px);transition:max-height .35s ease,opacity .3s ease,transform .3s ease}
+#explore .card .btn{opacity:.92;transition:transform .25s,filter .25s}
+#explore .card:hover p,#explore .card:focus-within p,#explore .card.is-open p{max-height:110px;opacity:1;transform:translateY(0);margin-bottom:18px}
+#explore .card:hover .btn,#explore .card:focus-within .btn,#explore .card.is-open .btn{filter:brightness(1.12);transform:translateY(-2px)}
+#explore .card:focus-within{outline:3px solid #12b8c8;outline-offset:4px}
+#explore .card .card-hint{display:block;margin:12px 23px 0;color:#5146e5;font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;position:relative;z-index:1}
+#suraksha-audio-control{position:fixed;right:20px;bottom:20px;z-index:1200;display:flex;align-items:center;gap:9px;padding:11px 15px;border:1px solid #ffffff99;border-radius:999px;color:#fff;background:linear-gradient(120deg,#25205eeb,#087d83ed);box-shadow:0 8px 25px #101b3d55;font:700 12px 'DM Sans',sans-serif;cursor:pointer;backdrop-filter:blur(12px)}
+#suraksha-audio-control .audio-dot{width:8px;height:8px;border-radius:50%;background:#7fffe0;box-shadow:0 0 10px #7fffe0}
+#suraksha-audio-control[aria-pressed="false"] .audio-dot{background:#ffd27a;box-shadow:none}
+@media(max-width:600px){#suraksha-audio-control{right:12px;bottom:12px;padding:10px 13px}#explore .card p{max-height:none;opacity:1;transform:none}#explore .card .card-hint{display:none}}
+@media(prefers-reduced-motion:reduce){#explore .card p{transition:none}}
+</style>
+<button id="suraksha-audio-control" type="button" aria-label="Pause background music" aria-pressed="true"><span class="audio-dot"></span><span id="suraksha-audio-label">Pause music</span></button>
+<script>
+(function(){
+  const cards=[...document.querySelectorAll('#explore .card')];
+  cards.forEach(card=>{
+    card.setAttribute('tabindex','0');
+    card.setAttribute('role','group');
+    if(!card.querySelector('.card-hint')){
+      const hint=document.createElement('span');hint.className='card-hint';hint.textContent='Hover or focus to discover';card.appendChild(hint);
+    }
+    card.addEventListener('click',e=>{
+      if(e.target.closest('a')) return;
+      const open=!card.classList.contains('is-open');
+      cards.forEach(c=>c.classList.remove('is-open'));
+      if(open) card.classList.add('is-open');
+    });
+    card.addEventListener('keydown',e=>{
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('is-open');}
+    });
+  });
+
+  // Original, locally synthesised soft ambient soundscape; no third-party audio dependency.
+  const button=document.getElementById('suraksha-audio-control');
+  const label=document.getElementById('suraksha-audio-label');
+  let ctx=null, master=null, playing=false, nodes=[];
+  const frequencies=[196,246.94,293.66,369.99];
+  function startMusic(){
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(!AudioCtx) return false;
+    if(!ctx){
+      ctx=new AudioCtx();
+      master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
+      const filter=ctx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=850;filter.connect(master);
+      frequencies.forEach((f,i)=>{
+        const osc=ctx.createOscillator(), gain=ctx.createGain();
+        osc.type=i===1?'triangle':'sine';osc.frequency.value=f;
+        gain.gain.value=[.12,.075,.065,.035][i];osc.connect(gain);gain.connect(filter);osc.start();nodes.push(osc,gain);
+      });
+      const lfo=ctx.createOscillator(), lfoGain=ctx.createGain();
+      lfo.frequency.value=.075;lfoGain.gain.value=110;lfo.connect(lfoGain);lfoGain.connect(filter.frequency);lfo.start();nodes.push(lfo,lfoGain,filter);
+    }
+    if(ctx.state==='suspended') ctx.resume();
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(.16,ctx.currentTime,.9);
+    playing=true;button.setAttribute('aria-pressed','true');button.setAttribute('aria-label','Pause background music');label.textContent='Pause music';return true;
+  }
+  function pauseMusic(){
+    if(ctx&&master){master.gain.cancelScheduledValues(ctx.currentTime);master.gain.setTargetAtTime(0,ctx.currentTime,.25);}
+    playing=false;button.setAttribute('aria-pressed','false');button.setAttribute('aria-label','Play background music');label.textContent='Play music';
+  }
+  button.addEventListener('click',()=>{if(playing)pauseMusic();else startMusic();});
+  // Attempt on first landing. Browsers may block audible autoplay until a visitor interacts.
+  window.addEventListener('load',()=>{
+    const ok=startMusic();
+    if(!ok){label.textContent='Enable music';button.setAttribute('aria-pressed','false');}
+  },{once:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)pauseMusic();});
+})();
+</script>
+
 </body></html>
