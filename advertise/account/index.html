@@ -40,7 +40,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
 <div class="field"><label for="website">Website</label><input id="website" type="url" placeholder="https://example.com"></div>
 <div class="field"><label for="category">Business category *</label><input id="category" maxlength="120" required placeholder="e.g. Education, Retail, Professional services"></div>
 <div class="field"><label for="country">Country *</label><input id="country" maxlength="80" value="India" required></div>
-<div class="field full"><button class="btn" type="submit">Save business profile</button></div>
+<div class="field full"><label><input id="marketingConsent" type="checkbox" style="width:auto;margin-right:8px">I agree that SURAKSHA IT STATION may retain my business details as a prospective business contact and send me relevant digital-service and marketing offers. This is optional and can be withdrawn by contacting SURAKSHA.</label><p class="subtle">Your account and campaign details are used to operate AdReach whether or not you opt in.</p><button class="btn" type="submit">Save business profile</button></div>
 </form><p id="verificationNote" class="subtle"></p></section>
 <section id="campaignPanel" class="panel hidden"><h2>Create and preview your advertisement</h2><p class="muted">Your business contacts are pre-filled from your profile. Upload a banner, select its frame, review the complete preview, then choose Share ad posting to use one free submission credit.</p>
 <form id="campaignForm" class="grid">
@@ -53,7 +53,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
 <div class="field"><label for="creativeFile">Upload ad banner / photo *</label><input id="creativeFile" type="file" accept="image/jpeg,image/png,image/webp" required><span class="upload-hint">JPG, PNG or WebP · maximum 5 MB. Avoid sensitive or confidential images.</span></div>
 <div class="field"><label for="targetMarket">Target market *</label><input id="targetMarket" maxlength="100" value="India" required></div>
 <div class="field full"><h3 style="margin:10px 0 4px;color:var(--navy)">Live advertisement preview</h3><p class="subtle">The preview updates as you type and upload your banner. The selected frame is a layout guide; publishers may crop images differently.</p><article class="ad-preview" id="adPreview"><div class="banner" id="previewBanner"><span>Upload a banner to preview your advertisement</span></div><div class="preview-copy"><h3 id="previewTitle">Your advertisement headline</h3><p id="previewCopy">Your advertisement description will appear here.</p><p class="subtle" id="previewContacts">Contact details will appear here.</p><p><span class="pill">Business promotion</span></p></div></article></div>
-<div class="field full"><label><input id="rightsConfirm" type="checkbox" required style="width:auto;margin-right:8px">I confirm I have rights to use the submitted brand assets and claims, and that the advertisement is lawful and accurate.</label><label><input id="policyConfirm" type="checkbox" required style="width:auto;margin-right:8px">I agree to SURAKSHA's advertising review and acceptable-use rules.</label></div>
+<div class="field full"><label><input id="contactPublishConfirm" type="checkbox" required style="width:auto;margin-right:8px">I authorise SURAKSHA to include the contact email and phone shown above in the advertisement when it is published.</label><label><input id="rightsConfirm" type="checkbox" required style="width:auto;margin-right:8px">I confirm I have rights to use the submitted brand assets and claims, and that the advertisement is lawful and accurate.</label><label><input id="policyConfirm" type="checkbox" required style="width:auto;margin-right:8px">I agree to SURAKSHA's advertising review and acceptable-use rules.</label></div>
 <div class="field full"><div class="actions"><button class="btn secondary" id="saveDraft" type="submit">Save draft</button><button class="btn" id="shareAd" type="button">Share ad posting · use 1 free submission</button></div></div>
 </form><p class="subtle">A free credit is a submission for review, not a guarantee of acceptance, placement, reach, clicks or leads. Publisher rules and availability apply. SURAKSHA will not bulk-post spam or bypass publisher controls.</p></section>
 <section class="panel"><h2>Your campaigns</h2><div id="campaigns" class="muted">No campaigns yet.</div></section>
@@ -72,7 +72,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  $("year").textContent = new Date().getFullYear();
  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
  const note = (message, type="") => { $("message").textContent = message; $("message").className = "notice" + (type ? " " + type : ""); };
- const run = async (fn) => { try { await fn(); } catch(e) { note(e?.message || "Something went wrong. Please try again.", "error"); } };
+ const run = async (fn) => { try { await fn(); } catch(e) { if($("shareAd")) $("shareAd").disabled=false; note(e?.message || "Something went wrong. Please try again.", "error"); } };
  const statusPill = s => '<span class="pill '+(s==="verified"||s==="published"?"verified":s==="rejected"?"rejected":"")+'">'+esc(s)+'</span>';
  async function loadProfile(){
    const {data,error}=await db.from("advertiser_profiles").select("*").eq("user_id",session.user.id).maybeSingle();
@@ -85,7 +85,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
      $("businessName").value=profile.business_name||"";$("contactName").value=profile.contact_name||"";
      $("contactEmail").value=profile.contact_email||"";$("phone").value=profile.phone||"";
      $("website").value=profile.website||"";$("category").value=profile.business_category||"";
-     $("country").value=profile.country||"India";$("campaignContactEmail").value=profile.contact_email||"";$("campaignContactPhone").value=profile.phone||"";
+     $("country").value=profile.country||"India";$("marketingConsent").checked=!!profile.marketing_consent;$("campaignContactEmail").value=profile.contact_email||"";$("campaignContactPhone").value=profile.phone||"";
    }
    $("campaignPanel").classList.toggle("hidden",!(profile && profile.verification_status==="verified" && profile.trial_submissions_used<3));
  }
@@ -137,7 +137,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  $("signin").addEventListener("click",()=>run(async()=>{const {data,error}=await db.auth.signInWithPassword({email:$("authEmail").value.trim(),password:$("authPassword").value});if(error)throw error;session=data.session;await refresh();note("Signed in successfully.","success");}));
  $("signup").addEventListener("click",()=>run(async()=>{const {data,error}=await db.auth.signUp({email:$("authEmail").value.trim(),password:$("authPassword").value,options:{emailRedirectTo:location.origin+"/advertise/account/"}});if(error)throw error;if(data.session){session=data.session;await refresh();note("Account created. Complete your business profile.","success");}else note("Account created. Please check your email and confirm your address before signing in.","success");}));
  $("signout").addEventListener("click",()=>run(async()=>{await db.auth.signOut();session=null;profile=null;$("workspace").classList.add("hidden");$("auth").classList.remove("hidden");$("signout").classList.add("hidden");note("You have signed out.");}));
- $("profileForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!session)throw new Error("Please sign in again.");const values={business_name:$("businessName").value.trim(),contact_name:$("contactName").value.trim(),contact_email:$("contactEmail").value.trim(),phone:$("phone").value.trim()||null,website:$("website").value.trim()||null,business_category:$("category").value.trim(),country:$("country").value.trim()};if(profile){const {error}=await db.from("advertiser_profiles").update(values).eq("id",profile.id);if(error)throw error;}else{const {error}=await db.from("advertiser_profiles").insert({...values,user_id:session.user.id});if(error)throw error;}note("Business profile saved. SURAKSHA will review it before enabling ad submissions.","success");await refresh();}));
+ $("profileForm").addEventListener("submit",e=>run(async()=>{e.preventDefault();if(!session)throw new Error("Please sign in again.");const values={business_name:$("businessName").value.trim(),contact_name:$("contactName").value.trim(),contact_email:$("contactEmail").value.trim(),phone:$("phone").value.trim()||null,website:$("website").value.trim()||null,business_category:$("category").value.trim(),country:$("country").value.trim(),marketing_consent:$("marketingConsent").checked};if(profile){const {error}=await db.from("advertiser_profiles").update(values).eq("id",profile.id);if(error)throw error;}else{const {error}=await db.from("advertiser_profiles").insert({...values,user_id:session.user.id});if(error)throw error;}note("Business profile saved. SURAKSHA will review it before enabling ad submissions.","success");await refresh();}));
 
  async function uploadBanner(){
    if(selectedBannerUrl && selectedBannerPath) return selectedBannerUrl;
@@ -166,6 +166,7 @@ main{padding:30px 0 70px}.intro{background:linear-gradient(120deg,#101b3d,#263c7
  async function shareAd(){
    if(!$("campaignForm").reportValidity()) return;
    if(!profile||profile.verification_status!=="verified")throw new Error("Your business profile must be verified first.");
+   if(!profile.contact_email && !$("campaignContactEmail").value.trim())throw new Error("Enter a campaign contact email.");
    if(profile.trial_submissions_used>=3)throw new Error("Your three free submissions have been used. Contact SURAKSHA for campaign support.");
    $("shareAd").disabled=true;
    const creative=await uploadBanner();
