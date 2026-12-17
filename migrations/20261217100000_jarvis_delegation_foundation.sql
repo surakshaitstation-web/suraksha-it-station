@@ -295,18 +295,18 @@ GRANT EXECUTE ON FUNCTION jarvis_private.jarvis_worker_complete_internal(text, u
 
 CREATE OR REPLACE FUNCTION public.jarvis_worker_claim(p_worker_token text)
 RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path TO ''
-AS $ SELECT jarvis_private.jarvis_worker_claim_internal(p_worker_token); $;
+AS $$ SELECT jarvis_private.jarvis_worker_claim_internal(p_worker_token); $$;
 
 CREATE OR REPLACE FUNCTION public.jarvis_worker_complete(
   p_worker_token text, p_task_id uuid, p_status text,
   p_result text DEFAULT NULL, p_error text DEFAULT NULL, p_execution_model text DEFAULT NULL
 )
 RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path TO ''
-AS $
+AS $$
   SELECT jarvis_private.jarvis_worker_complete_internal(
     p_worker_token, p_task_id, p_status, p_result, p_error, p_execution_model
   );
-$;
+$$;
 
 REVOKE ALL ON FUNCTION public.jarvis_worker_claim(text) FROM PUBLIC, authenticated;
 REVOKE ALL ON FUNCTION public.jarvis_worker_complete(text, uuid, text, text, text, text) FROM PUBLIC, authenticated;
