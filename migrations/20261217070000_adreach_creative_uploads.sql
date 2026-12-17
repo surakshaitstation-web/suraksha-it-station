@@ -6,6 +6,9 @@ alter table public.adreach_campaigns
   add column if not exists banner_format text not null default 'landscape',
   add column if not exists creative_path text;
 
+alter table public.advertiser_profiles
+  add column if not exists marketing_consent boolean not null default false;
+
 alter table public.adreach_campaigns
   add constraint adreach_campaign_contact_email_check
     check (contact_email is null or position('@' in contact_email) > 1 and position('.' in split_part(contact_email, '@', 2)) > 1),
