@@ -39,5 +39,5 @@ async function mount(container,rows,db,email,subject){
  if(!clean.length)list.innerHTML='<div class="lesson-empty">No published chapters are available for this pathway yet.</div>';
  if(pr.error){const w=document.createElement('p');w.className='lesson-empty';w.textContent='Saved progress could not be loaded. You can study, but progress may not persist until the connection is restored.';container.insertBefore(w,list)}
 }
-window.SurakshaLessons={mountSkills:(rows,db,email)=>mount(document.getElementById('syllabus'),rows,db,email,'Skills'),mountEconomics:(rows,db,email)=>mount(document.getElementById('materials'),rows,db,email,'Economics')};
+window.SurakshaLessons={mountSkills:(rows,db,email,subject)=>mount(document.getElementById('syllabus'),rows,db,email,subject||'Skills'),mountEconomics:(rows,db,email)=>mount(document.getElementById('materials'),rows,db,email,'Economics')};
 })();
