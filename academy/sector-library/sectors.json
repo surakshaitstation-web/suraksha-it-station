@@ -1,0 +1,254 @@
+[
+  {
+    "id": "01",
+    "name": "Aerospace & Aviation",
+    "council": "Aerospace and Aviation Sector Skill Council",
+    "icon": "✈️",
+    "folder": "01_aerospace-aviation"
+  },
+  {
+    "id": "02",
+    "name": "Agriculture",
+    "council": "Agriculture Skill Council of India",
+    "icon": "🌾",
+    "folder": "02_agriculture"
+  },
+  {
+    "id": "03",
+    "name": "Apparel, Made-Ups & Home Furnishing",
+    "council": "Apparel Made-Ups & Home Furnishing Sector Skill Council",
+    "icon": "🧵",
+    "folder": "03_apparel-made-ups-home-furnishing"
+  },
+  {
+    "id": "04",
+    "name": "Automotive",
+    "council": "Automotive Skills Development Council",
+    "icon": "🚗",
+    "folder": "04_automotive"
+  },
+  {
+    "id": "05",
+    "name": "Beauty & Wellness",
+    "council": "Beauty & Wellness Sector Skill Council",
+    "icon": "💇",
+    "folder": "05_beauty-wellness"
+  },
+  {
+    "id": "06",
+    "name": "BFSI",
+    "council": "BFSI Sector Skill Council of India",
+    "icon": "🏦",
+    "folder": "06_bfsi"
+  },
+  {
+    "id": "07",
+    "name": "Capital Goods",
+    "council": "Capital Goods Skill Council",
+    "icon": "⚙️",
+    "folder": "07_capital-goods"
+  },
+  {
+    "id": "08",
+    "name": "Construction",
+    "council": "Construction Skill Development Council of India",
+    "icon": "🏗️",
+    "folder": "08_construction"
+  },
+  {
+    "id": "09",
+    "name": "Domestic Workers",
+    "council": "Domestic Workers Sector Skill Council",
+    "icon": "🏠",
+    "folder": "09_domestic-workers"
+  },
+  {
+    "id": "10",
+    "name": "Electronics",
+    "council": "Electronics Sector Skills Council of India",
+    "icon": "🔌",
+    "folder": "10_electronics"
+  },
+  {
+    "id": "11",
+    "name": "Food Processing",
+    "council": "Food Industry Council for Skills and Innovation",
+    "icon": "🥗",
+    "folder": "11_food-processing"
+  },
+  {
+    "id": "12",
+    "name": "Furniture & Fittings",
+    "council": "Furniture & Fittings Skill Council",
+    "icon": "🪑",
+    "folder": "12_furniture-fittings"
+  },
+  {
+    "id": "13",
+    "name": "Gem & Jewellery",
+    "council": "Gem & Jewellery Skill Council of India",
+    "icon": "💎",
+    "folder": "13_gem-jewellery"
+  },
+  {
+    "id": "14",
+    "name": "Handicrafts & Carpet",
+    "council": "Handicrafts and Carpet Sector Skill Council",
+    "icon": "🧶",
+    "folder": "14_handicrafts-carpet"
+  },
+  {
+    "id": "15",
+    "name": "Healthcare",
+    "council": "Healthcare Sector Skill Council",
+    "icon": "🩺",
+    "folder": "15_healthcare"
+  },
+  {
+    "id": "16",
+    "name": "Hydrocarbon",
+    "council": "Hydrocarbon Sector Skill Council",
+    "icon": "🛢️",
+    "folder": "16_hydrocarbon"
+  },
+  {
+    "id": "17",
+    "name": "Iron & Steel",
+    "council": "Indian Iron and Steel Sector Skill Council",
+    "icon": "🏭",
+    "folder": "17_iron-steel"
+  },
+  {
+    "id": "18",
+    "name": "Infrastructure Equipment",
+    "council": "Infrastructure Equipment Skill Council",
+    "icon": "🚜",
+    "folder": "18_infrastructure-equipment"
+  },
+  {
+    "id": "19",
+    "name": "IT-ITeS",
+    "council": "IT-ITeS Sector Skill Council",
+    "icon": "💻",
+    "folder": "19_it-ites"
+  },
+  {
+    "id": "20",
+    "name": "Leather",
+    "council": "Leather Sector Skill Council",
+    "icon": "👞",
+    "folder": "20_leather"
+  },
+  {
+    "id": "21",
+    "name": "Life Sciences",
+    "council": "Life Sciences Sector Skill Development Council",
+    "icon": "🧬",
+    "folder": "21_life-sciences"
+  },
+  {
+    "id": "22",
+    "name": "Logistics",
+    "council": "Logistics Sector Skill Council",
+    "icon": "📦",
+    "folder": "22_logistics"
+  },
+  {
+    "id": "23",
+    "name": "Management & Entrepreneurship",
+    "council": "Management & Entrepreneurship and Professional Skills Council",
+    "icon": "📊",
+    "folder": "23_management-entrepreneurship"
+  },
+  {
+    "id": "24",
+    "name": "Media & Entertainment",
+    "council": "Media & Entertainment Skill Council",
+    "icon": "🎬",
+    "folder": "24_media-entertainment"
+  },
+  {
+    "id": "25",
+    "name": "Power",
+    "council": "Power Sector Skill Council",
+    "icon": "⚡",
+    "folder": "25_power"
+  },
+  {
+    "id": "26",
+    "name": "Retail",
+    "council": "Retailers Association's Skill Council of India",
+    "icon": "🛍️",
+    "folder": "26_retail"
+  },
+  {
+    "id": "27",
+    "name": "Rubber, Chemical & Petrochemical",
+    "council": "Rubber, Chemical & Petrochemical Skill Development Council",
+    "icon": "🧪",
+    "folder": "27_rubber-chemical-petrochemical"
+  },
+  {
+    "id": "28",
+    "name": "Green Jobs",
+    "council": "Skill Council for Green Jobs",
+    "icon": "🌱",
+    "folder": "28_green-jobs"
+  },
+  {
+    "id": "29",
+    "name": "Mining",
+    "council": "Skill Council for Mining Sector",
+    "icon": "⛏️",
+    "folder": "29_mining"
+  },
+  {
+    "id": "30",
+    "name": "Persons with Disability",
+    "council": "Skill Council for Persons with Disability",
+    "icon": "♿",
+    "folder": "30_persons-with-disability"
+  },
+  {
+    "id": "31",
+    "name": "Sports, Fitness & Leisure",
+    "council": "Sports, Physical Education, Fitness & Leisure Skills Council",
+    "icon": "🏅",
+    "folder": "31_sports-fitness-leisure"
+  },
+  {
+    "id": "32",
+    "name": "Strategic Manufacturing",
+    "council": "Strategic Manufacturing Skill Council",
+    "icon": "🏗️",
+    "folder": "32_strategic-manufacturing"
+  },
+  {
+    "id": "33",
+    "name": "Telecom",
+    "council": "Telecom Sector Skill Council",
+    "icon": "📡",
+    "folder": "33_telecom"
+  },
+  {
+    "id": "34",
+    "name": "Textile",
+    "council": "Textile Sector Skill Council",
+    "icon": "🧶",
+    "folder": "34_textile"
+  },
+  {
+    "id": "35",
+    "name": "Tourism & Hospitality",
+    "council": "Tourism and Hospitality Skill Council",
+    "icon": "🧳",
+    "folder": "35_tourism-hospitality"
+  },
+  {
+    "id": "36",
+    "name": "Water Management & Plumbing",
+    "council": "Water Management & Plumbing Skill Council",
+    "icon": "🚰",
+    "folder": "36_water-management-plumbing"
+  }
+]
