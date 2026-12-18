@@ -18,6 +18,26 @@ style.textContent=`
 document.head.appendChild(style);
 const track=document.createElement('div');track.id='suraksha-reading-track';track.setAttribute('aria-hidden','true');track.innerHTML='<div id="suraksha-reading-progress"></div>';document.body.appendChild(track);
 const top=document.createElement('button');top.id='suraksha-top-button';top.type='button';top.setAttribute('aria-label','Back to top');top.title='Back to top';top.textContent='↑';top.addEventListener('click',()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));document.body.appendChild(top);
+/* Prominent previous-page navigation across Academy pages */
+const back=document.createElement('button');
+back.id='suraksha-back-button';back.type='button';back.setAttribute('aria-label','Go back to the previous page');back.innerHTML='<span aria-hidden="true">←</span><span>BACK</span>';
+back.addEventListener('click',()=>{
+  let previous='';
+  try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin&&ref.pathname!==location.pathname)previous=ref.href}}catch(_){}
+  if(previous&&history.length>1){history.back();return}
+  location.href=location.pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')==='/academy'?'/' : '/academy/';
+});
+document.body.appendChild(back);
+const backStyle=document.createElement('style');
+backStyle.textContent=`
+#suraksha-back-button{position:fixed;left:20px;bottom:22px;z-index:10000;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:142px;min-height:54px;padding:12px 20px;border:2px solid rgba(255,255,255,.95);border-radius:16px;background:linear-gradient(115deg,#082f73 0%,#175bd6 48%,#7c2bd1 100%);color:#fff;font:900 15px/1 system-ui,-apple-system,Segoe UI,sans-serif;letter-spacing:1.3px;text-shadow:0 1px 2px #071b35;box-shadow:0 9px 26px rgba(10,35,95,.42),0 0 0 3px rgba(50,105,230,.16);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+#suraksha-back-button span:first-child{font-size:27px;line-height:.8}
+#suraksha-back-button:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(10,35,95,.5),0 0 0 4px rgba(50,105,230,.2)}
+#suraksha-back-button:focus-visible{outline:4px solid #fbbf24;outline-offset:4px}
+@media(max-width:600px){#suraksha-back-button{left:12px;bottom:14px;min-width:126px;min-height:48px;padding:10px 15px;border-radius:14px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){#suraksha-back-button{transition:none}}
+`;
+document.head.appendChild(backStyle);
 const progress=document.getElementById('suraksha-reading-progress');let ticking=false;
 function updateScroll(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';top.classList.toggle('is-visible',window.scrollY>420);ticking=false}
 window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});window.addEventListener('resize',updateScroll);updateScroll();
