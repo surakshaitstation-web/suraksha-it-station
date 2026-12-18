@@ -176,47 +176,5 @@
 </style>
 <script id="suraksha-home-touch-cards">(()=>{document.querySelectorAll('.service-3d').forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;document.querySelectorAll('.service-3d').forEach(c=>c.classList.remove('is-active'));card.classList.add('is-active');});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('is-active');}});});})();</script>
 
-<style id="suraksha-live-ecosystem">
-.ecosystem-live-banner{display:inline-flex;align-items:center;gap:10px;margin:0 0 15px;padding:9px 15px;border:1px solid #8beaff88;border-radius:999px;background:linear-gradient(110deg,#ffffff20,#12b8c833);color:#dffcff;font:900 11px 'DM Sans',sans-serif;letter-spacing:2px;box-shadow:0 0 22px #12b8c844,inset 0 1px 2px #ffffff55}
-.ecosystem-live-dot{width:9px;height:9px;border-radius:50%;background:#5df2c2;box-shadow:0 0 0 5px #5df2c222,0 0 14px #5df2c2;animation:surakshaPulse 1.8s ease-in-out infinite}
-@keyframes surakshaPulse{50%{opacity:.45;transform:scale(.78);box-shadow:0 0 0 9px #5df2c211,0 0 22px #5df2c2}}
-#suraksha-music-player{position:fixed;right:18px;bottom:18px;z-index:2000;width:min(340px,calc(100vw - 28px));padding:14px 15px;border:1px solid #a8dfff88;border-radius:19px;color:#fff;background:linear-gradient(135deg,#101a43f2,#34318bf2 58%,#087d8bf2);box-shadow:0 18px 48px #06132d66,inset 0 1px 1px #ffffff55;backdrop-filter:blur(16px);font-family:'DM Sans',sans-serif}
-#suraksha-music-player .sm-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
-#suraksha-music-player .sm-brand{font:800 12px Manrope,sans-serif;letter-spacing:.8px}
-#suraksha-music-player .sm-live{font-size:9px;font-weight:900;letter-spacing:1px;color:#8ff6dd}
-#suraksha-music-player .sm-track{font-size:12px;color:#e1edff;margin-bottom:10px}
-#suraksha-music-player .sm-controls{display:flex;align-items:center;gap:9px}
-#suraksha-music-player button{border:1px solid #ffffff66;border-radius:999px;padding:9px 14px;background:linear-gradient(120deg,#7968ff,#00aeb6);color:#fff;font-weight:800;cursor:pointer;box-shadow:0 4px 0 #101a43}
-#suraksha-music-player button:focus-visible,#suraksha-music-player input:focus-visible{outline:3px solid #ffe28a;outline-offset:3px}
-#suraksha-music-player label{font-size:10px;color:#e1edff;display:flex;align-items:center;gap:7px;flex:1}
-#suraksha-music-player input[type=range]{width:100%;accent-color:#72f0e2}
-#suraksha-music-player .sm-credit{font-size:9px;line-height:1.4;color:#c4d6f2;margin-top:9px}
-#suraksha-music-player .sm-credit a{color:#9ff4ef;text-decoration:underline}
-@media(max-width:540px){#suraksha-music-player{right:10px;bottom:10px;width:min(320px,calc(100vw - 20px));padding:12px}}
-@media(prefers-reduced-motion:reduce){.ecosystem-live-dot{animation:none}}
-</style>
-<script id="suraksha-live-music-init">
-(()=> {
- const hero=document.querySelector('.hero .eyebrow');
- if(hero && !document.querySelector('.ecosystem-live-banner')){
-   const live=document.createElement('div');live.className='ecosystem-live-banner';
-   live.innerHTML='<span class="ecosystem-live-dot"></span><span>SURAKSHA DIGITAL ECOSYSTEM · LIVE</span>';
-   hero.parentNode.insertBefore(live,hero);
- }
- if(document.getElementById('suraksha-music-player')) return;
- const player=document.createElement('aside');player.id='suraksha-music-player';player.setAttribute('aria-label','SURAKSHA background music player');
- player.innerHTML='<div class="sm-head"><span class="sm-brand">✦ SURAKSHA SOUNDSPACE</span><span class="sm-live">● AMBIENT MODE</span></div><div class="sm-track">Uplifting digital ambient · instrumental</div><div class="sm-controls"><button type="button" id="sm-toggle" aria-pressed="false">▶ Play music</button><label for="sm-volume">Volume <input id="sm-volume" type="range" min="0" max="1" step="0.05" value="0.22"></label></div><div class="sm-credit">Music: “Downtempo Ambient Electronic Music” by Alexander Blu · <a href="https://orangefreesounds.com/downtempo-ambient-electronic-music/" target="_blank" rel="noopener">source & CC BY 4.0 attribution</a>.</div>';
- document.body.appendChild(player);
- const audio=new Audio('https://orangefreesounds.com/wp-content/uploads/2026/11/Downtempo-ambient-electronic-music.mp3');
- audio.loop=true;audio.preload='none';audio.volume=.22;
- const toggle=player.querySelector('#sm-toggle'),volume=player.querySelector('#sm-volume');
- toggle.addEventListener('click',async()=>{
-   if(audio.paused){try{await audio.play();toggle.textContent='Ⅱ Pause music';toggle.setAttribute('aria-pressed','true');localStorage.setItem('surakshaMusicOn','1')}catch(e){toggle.textContent='Tap to retry';}}
-   else{audio.pause();toggle.textContent='▶ Play music';toggle.setAttribute('aria-pressed','false');localStorage.setItem('surakshaMusicOn','0');}
- });
- volume.addEventListener('input',()=>{audio.volume=Number(volume.value);localStorage.setItem('surakshaMusicVolume',volume.value)});
- const saved=localStorage.getItem('surakshaMusicVolume');if(saved!==null){volume.value=saved;audio.volume=Number(saved);}
- audio.addEventListener('ended',()=>{toggle.textContent='▶ Play music';toggle.setAttribute('aria-pressed','false')});
-})();
-</script>
-\n</body></html>
+
+\n<script src="/assets/js/suraksha-flute.js" defer></script>\n</body></html>
