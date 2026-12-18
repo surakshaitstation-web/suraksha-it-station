@@ -38,6 +38,21 @@ backStyle.textContent=`
 @media(prefers-reduced-motion:reduce){#suraksha-back-button{transition:none}}
 `;
 document.head.appendChild(backStyle);
+
+/* Academy-wide high-visibility controls: links, buttons and search fields */
+const controlsStyle=document.createElement('style');
+controlsStyle.textContent=`
+body a:not(.site-brand):not([aria-label*="logo" i]){font-weight:850!important;text-decoration-thickness:2px;text-underline-offset:3px}
+body a:not(.site-brand):not([aria-label*="logo" i]):hover{filter:brightness(1.08);text-decoration:underline!important;text-decoration-thickness:2px}
+body button,body input[type="button"],body input[type="submit"],body input[type="reset"],body [role="button"]{font-weight:900!important;letter-spacing:.15px}
+body button:not(#suraksha-back-button):not(#suraksha-top-button),body input[type="button"],body input[type="submit"],body input[type="reset"]{box-shadow:0 5px 14px rgba(21,75,145,.18)}
+body button:focus-visible,body a:focus-visible,body input:focus-visible,body select:focus-visible,body textarea:focus-visible{outline:3px solid #f59e0b!important;outline-offset:3px!important}
+body input[type="search"],body input[id*="search" i],body input[name*="search" i],body .search input,body .search-box input,body [class*="search"] input{min-height:48px!important;border:2px solid #2563eb!important;border-radius:12px!important;background:linear-gradient(135deg,#fff,#eff6ff)!important;color:#102a50!important;font-weight:750!important;box-shadow:0 5px 18px rgba(37,99,235,.12)!important}
+body input[type="search"]::placeholder,body input[id*="search" i]::placeholder,body input[name*="search" i]::placeholder,body .search input::placeholder,body .search-box input::placeholder,body [class*="search"] input::placeholder{color:#526783!important;font-weight:700!important;opacity:1}
+body input[type="search"]:focus,body input[id*="search" i]:focus,body input[name*="search" i]:focus,body .search input:focus,body .search-box input:focus,body [class*="search"] input:focus{border-color:#7c3aed!important;box-shadow:0 0 0 4px rgba(124,58,237,.16),0 8px 22px rgba(37,99,235,.16)!important}
+`;
+document.head.appendChild(controlsStyle);
+
 const progress=document.getElementById('suraksha-reading-progress');let ticking=false;
 function updateScroll(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';top.classList.toggle('is-visible',window.scrollY>420);ticking=false}
 window.addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateScroll);ticking=true}},{passive:true});window.addEventListener('resize',updateScroll);updateScroll();
