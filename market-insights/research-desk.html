@@ -67,4 +67,4 @@ const search=document.getElementById('search'),category=document.getElementById(
 function filter(){const q=search.value.trim().toLowerCase(),c=category.value;let count=0;cards.forEach(card=>{const ok=(c==='all'||card.dataset.category===c)&&card.textContent.toLowerCase().includes(q);card.hidden=!ok;if(ok)count++;});empty.hidden=count!==0;}
 search.addEventListener('input',filter);category.addEventListener('change',filter);
 </script>
-</body></html>
+<script src="/assets/js/suraksha-flute.js" defer></script>\n</body></html>
