@@ -174,4 +174,35 @@ window.addEventListener('load',function(){
  if(canvas && window.Chart){new Chart(canvas,{type:'doughnut',data:{labels:['Sectors lower','Sectors higher'],datasets:[{data:[14,2],backgroundColor:['#c84b5b','#159b75'],borderWidth:0,hoverOffset:7}]},options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{position:'bottom',labels:{usePointStyle:true,boxWidth:8,font:{family:'DM Sans',size:11}}},tooltip:{callbacks:{label:function(ctx){return ctx.label+': '+ctx.raw+' of 16 sectors';}}}}}});}
 });
 </script>
-<script id="suraksha-active-nav-script">(()=>{const norm=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';const path=norm(location.pathname);document.querySelectorAll('.site-links a').forEach(a=>{const target=norm(new URL(a.href,location.origin).pathname);if(target===path){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>\n<script id="suraksha-dropdown-selection">document.querySelectorAll('.site-dropdown').forEach(menu=>{menu.querySelectorAll('.site-dropdown-panel a').forEach(link=>link.addEventListener('click',()=>menu.removeAttribute('open')));});</script></body></html>
+<script id="suraksha-active-nav-script">(()=>{const norm=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';const path=norm(location.pathname);document.querySelectorAll('.site-links a').forEach(a=>{const target=norm(new URL(a.href,location.origin).pathname);if(target===path){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>\n<script id="suraksha-dropdown-selection">
+(function(){
+  document.querySelectorAll('.site-header .site-dropdown').forEach(function(menu){
+    var summary=menu.querySelector(':scope > summary');
+    if(!summary) return;
+    summary.setAttribute('aria-haspopup','true');
+    summary.setAttribute('aria-expanded',menu.hasAttribute('open')?'true':'false');
+    summary.addEventListener('click',function(event){
+      event.preventDefault();
+      var willOpen=!menu.hasAttribute('open');
+      document.querySelectorAll('.site-header .site-dropdown[open]').forEach(function(other){
+        if(other!==menu){other.removeAttribute('open');var s=other.querySelector(':scope > summary');if(s)s.setAttribute('aria-expanded','false');}
+      });
+      if(willOpen){menu.setAttribute('open','');}else{menu.removeAttribute('open');}
+      summary.setAttribute('aria-expanded',willOpen?'true':'false');
+    });
+    menu.querySelectorAll('.site-dropdown-panel a').forEach(function(link){
+      link.addEventListener('click',function(){
+        menu.removeAttribute('open');
+        summary.setAttribute('aria-expanded','false');
+      });
+    });
+  });
+  document.addEventListener('keydown',function(event){
+    if(event.key==='Escape'){
+      document.querySelectorAll('.site-header .site-dropdown[open]').forEach(function(menu){
+        menu.removeAttribute('open');var s=menu.querySelector(':scope > summary');if(s)s.setAttribute('aria-expanded','false');
+      });
+    }
+  });
+})();
+</script></body></html>
