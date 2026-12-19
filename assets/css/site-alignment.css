@@ -57,3 +57,48 @@ main{padding-top:0!important}
  .hero h1{margin-bottom:10px!important}
  .section h2,.section-title{margin-bottom:10px!important}
 }
+
+/* Unified SURAKSHA magnetic-blue glass header across the public website */
+.site-header{
+  position:sticky!important;top:0;z-index:1100!important;isolation:isolate;
+  color:#f5fbff!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(92,220,255,.38),transparent 34%),
+    radial-gradient(ellipse at 78% 110%,rgba(61,99,255,.42),transparent 42%),
+    linear-gradient(112deg,#071b48 0%,#103b78 38%,#075c91 70%,#10265d 100%)!important;
+  border-bottom:1px solid rgba(157,236,255,.52)!important;
+  box-shadow:0 8px 24px rgba(3,20,58,.28),inset 0 1px 0 rgba(255,255,255,.22)!important;
+  backdrop-filter:blur(18px) saturate(1.5)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.5)!important;
+}
+.site-header:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+  background:
+    repeating-linear-gradient(118deg,transparent 0 34px,rgba(151,231,255,.08) 35px,transparent 36px 72px),
+    radial-gradient(ellipse at 50% -80%,rgba(203,250,255,.42),transparent 68%);
+}
+.site-header-inner{position:relative;min-height:72px!important}
+.site-brand-copy strong{color:#fff!important;text-shadow:0 1px 8px rgba(112,222,255,.25)}
+.site-brand-copy small{color:#8feaff!important;letter-spacing:2px}
+.site-brand img{filter:drop-shadow(0 2px 8px rgba(110,230,255,.38))}
+.site-links>a,.site-links>details>summary{
+  color:#f2faff!important;text-shadow:0 1px 5px rgba(0,12,40,.32);
+  transition:color .2s ease,background .2s ease,box-shadow .2s ease;
+}
+.site-links>a:hover,.site-links>details>summary:hover,
+.site-links>a:focus-visible,.site-links>details>summary:focus-visible{
+  color:#9df5ff!important;background:rgba(132,226,255,.13)!important;
+  box-shadow:0 0 0 1px rgba(156,237,255,.28),0 0 18px rgba(58,206,255,.16);
+}
+.site-links .site-dropdown-panel{
+  background:linear-gradient(145deg,#0b2c60,#07527e)!important;
+  border:1px solid rgba(151,232,255,.42)!important;
+  box-shadow:0 16px 34px rgba(0,13,42,.38)!important;
+}
+.site-links .site-dropdown-panel a{color:#f4fbff!important}
+.site-links .site-dropdown-panel a:hover{background:rgba(116,225,255,.16)!important;color:#a8f7ff!important}
+.site-header .site-links>a:last-child,.site-header .site-links .pay-link{
+  border-color:rgba(165,237,255,.55)!important;
+}
+@media(max-width:900px){.site-header-inner{min-height:64px!important}}
+@media(max-width:600px){.site-header-inner{min-height:0!important}}
