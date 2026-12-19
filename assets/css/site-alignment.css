@@ -272,3 +272,17 @@ main{padding-top:0!important}
  .site-header .site-links{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;flex-wrap:wrap!important}
  .site-header .site-dropdown>.site-dropdown-panel{left:0!important;right:auto!important}
 }
+
+
+/* Stable button-based navigation menus: stay open until a destination is chosen. */
+.site-header .site-dropdown{position:relative!important}
+.site-header .site-dropdown-trigger{appearance:none!important;border:0!important;background:transparent!important;padding:0!important;margin:0!important;font:inherit!important;color:inherit!important;cursor:pointer!important;white-space:nowrap!important}
+.site-header .site-dropdown[open]>.site-dropdown-panel{display:grid!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.site-header .site-dropdown:not([open])>.site-dropdown-panel{display:none!important}
+.site-header .site-dropdown-panel{position:absolute!important;top:100%!important;left:auto!important;right:0!important;margin:0!important;z-index:12000!important;min-width:245px!important;max-width:min(360px,90vw)!important;white-space:normal!important}
+.site-header .site-dropdown-panel a{display:flex!important;align-items:center!important;min-height:42px!important;white-space:normal!important;line-height:1.4!important}
+@media(max-width:1050px){.site-header .site-dropdown-panel{left:0!important;right:auto!important}}
+/* Keep complete programme photographs visible rather than cropping their edges. */
+#courses .card{padding-top:180px!important}
+#courses .card .programme-image{height:160px!important;object-fit:contain!important;object-position:center!important;background:linear-gradient(135deg,#e9f5ff,#f5efff)!important;padding:5px!important;box-sizing:border-box!important}
+#courses .card:after{height:160px!important;opacity:.22!important}
