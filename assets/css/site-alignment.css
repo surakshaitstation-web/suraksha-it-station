@@ -156,3 +156,49 @@ main{padding-top:0!important}
 .site-header .site-links .site-dropdown-panel a:hover{
   color:#87004c!important;
 }
+
+/* Restore the magnetic-blue header band; use pale sky-blue header text.
+   The Pay control alone keeps deep magenta lettering. */
+.site-header{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(92,220,255,.38),transparent 34%),
+    radial-gradient(ellipse at 78% 110%,rgba(61,99,255,.42),transparent 42%),
+    linear-gradient(112deg,#071b48 0%,#103b78 38%,#075c91 70%,#10265d 100%)!important;
+  border-bottom:1px solid rgba(157,236,255,.52)!important;
+  box-shadow:0 8px 24px rgba(3,20,58,.28),inset 0 1px 0 rgba(255,255,255,.22)!important;
+}
+.site-header:before{
+  opacity:.34;
+  background:
+    repeating-linear-gradient(118deg,transparent 0 34px,rgba(151,231,255,.08) 35px,transparent 36px 72px),
+    radial-gradient(ellipse at 50% -80%,rgba(203,250,255,.42),transparent 68%);
+}
+.site-header .site-brand-copy strong,
+.site-header .site-brand-copy small,
+.site-header .site-links>a,
+.site-header .site-links>details>summary,
+.site-header .site-links .site-dropdown-panel a{
+  color:#c9f3ff!important;
+  font-weight:800!important;
+  text-shadow:0 0 9px rgba(126,224,255,.24)!important;
+}
+.site-header .site-brand-copy strong{font-weight:900!important}
+.site-header .site-links>a:hover,
+.site-header .site-links>details>summary:hover,
+.site-header .site-links>a:focus-visible,
+.site-header .site-links>details>summary:focus-visible,
+.site-header .site-links .site-dropdown-panel a:hover{
+  color:#effcff!important;
+}
+.site-header .site-links>a.pay-link,
+.site-header .site-links>a:last-child,
+.site-header .site-links .pay-link{
+  color:#d00078!important;
+  font-weight:900!important;
+  text-shadow:0 0 8px rgba(208,0,120,.24)!important;
+}
+.site-header .site-links>a.pay-link:hover,
+.site-header .site-links>a:last-child:hover,
+.site-header .site-links .pay-link:hover{
+  color:#ff72b8!important;
+}
