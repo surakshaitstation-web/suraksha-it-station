@@ -222,3 +222,28 @@ main{padding-top:0!important}
 @media(min-width:901px){
   .site-header .site-brand{min-width:max-content}
 }
+
+
+/* Dropdown usability: eliminate the hover gap so pointers can move into menu items. */
+.site-header .site-dropdown{position:relative}
+.site-header .site-dropdown>.site-dropdown-panel{
+  top:100%!important;
+  margin-top:0!important;
+  padding-top:10px!important;
+  z-index:10050!important;
+  pointer-events:auto!important;
+}
+.site-header .site-dropdown:hover>.site-dropdown-panel,
+.site-header .site-dropdown:focus-within>.site-dropdown-panel,
+.site-header .site-dropdown[open]>.site-dropdown-panel{
+  display:grid!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+.site-header .site-dropdown>.site-dropdown-panel a{
+  position:relative;
+  z-index:1;
+  min-height:38px;
+  display:flex;
+  align-items:center;
+}
