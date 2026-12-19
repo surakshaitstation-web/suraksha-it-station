@@ -102,3 +102,20 @@ main{padding-top:0!important}
 }
 @media(max-width:900px){.site-header-inner{min-height:64px!important}}
 @media(max-width:600px){.site-header-inner{min-height:0!important}}
+
+/* Violet hero typography: a clear visual counterpoint to the magnetic-blue header band. */
+.hero{color:#4930a8}
+.hero h1,.hero h2,.hero p,.hero .eyebrow,.hero .kicker,.hero .lead{
+  color:#4930a8!important;
+}
+.hero h1 span,.hero h1 strong{color:#7046d8!important}
+.hero .eyebrow,.hero .kicker{
+  color:#7650c9!important;
+  font-weight:800;
+}
+.hero p{line-height:1.7}
+.hero a:not(.btn){color:#5638bd}
+.hero .hero-note,.hero .hero-card{
+  color:inherit;
+}
+.hero .hero-note p,.hero .hero-card p{color:inherit}
