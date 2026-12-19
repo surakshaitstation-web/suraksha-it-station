@@ -109,13 +109,13 @@ main{padding-top:0!important}
 .site-header .site-links>a,
 .site-header .site-links>details>summary,
 .site-header .site-links .site-dropdown-panel a{
-  color:#f044a5!important;
-  text-shadow:0 0 10px rgba(240,68,165,.22);
+  color:#d00078!important;
+  text-shadow:0 0 9px rgba(208,0,120,.28);
 }
 .site-header .site-links>a:hover,
 .site-header .site-links>details>summary:hover,
 .site-header .site-links>a:focus-visible,
 .site-header .site-links>details>summary:focus-visible,
 .site-header .site-links .site-dropdown-panel a:hover{
-  color:#ff8ac8!important;
+  color:#ff72b8!important;
 }
