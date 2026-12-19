@@ -157,7 +157,24 @@ img{max-width:100%}
 .site-links a:not(.active):hover{color:#5146e5;transform:translateY(-2px)}
 @media(max-width:800px){.card,.panel,.hero-card,.form-card,.service-detail,.step,.admission-card,.job-platform,.aud{border-radius:17px}}
 @media(prefers-reduced-motion:reduce){.card,.panel,.hero-card,.service-detail,.step,.admission-card,.job-platform,.sector-folder,.library-tile,.aud,.verification-step,.signal,.btn,.button{transition:none!important;transform:none!important}}
-</style>\n</head>
+</style>\n<style id="academy-job-platform-colours">
+/* Keep each career-platform card visibly colourful above the shared card theme. */
+#jobPlatformGrid>a.job-platform{isolation:isolate!important;color:#fff!important;border:1px solid #ffffff75!important;box-shadow:0 7px 0 #14264b35,0 17px 30px #14264b30,inset 0 1px 0 #ffffff65!important;background-color:#344b91!important}
+#jobPlatformGrid>a.job-platform.indeed{background:linear-gradient(135deg,#2479d1 0%,#174c9d 55%,#102e67 100%)!important}
+#jobPlatformGrid>a.job-platform.naukri{background:linear-gradient(135deg,#ffad35 0%,#f36b35 52%,#d93d43 100%)!important}
+#jobPlatformGrid>a.job-platform.apna{background:linear-gradient(135deg,#8061f0 0%,#6741d5 52%,#a13dc5 100%)!important}
+#jobPlatformGrid>a.job-platform.google{background:linear-gradient(135deg,#20ad91 0%,#138b78 52%,#08645f 100%)!important}
+#jobPlatformGrid>a.job-platform.linkedin{background:linear-gradient(135deg,#269bd4 0%,#147bb5 52%,#07517e 100%)!important}
+#jobPlatformGrid>a.job-platform.genius{background:linear-gradient(135deg,#6177c5 0%,#374e91 52%,#202d5d 100%)!important}
+#jobPlatformGrid>a.job-platform.ncs{background:linear-gradient(135deg,#22b99a 0%,#168c72 52%,#075b51 100%)!important}
+#jobPlatformGrid>a.job-platform.foundit{background:linear-gradient(135deg,#ff7191 0%,#ed4c74 52%,#a52b69 100%)!important}
+#jobPlatformGrid>a.job-platform.freshers{background:linear-gradient(135deg,#39a9e2 0%,#167fbd 52%,#244c9b 100%)!important}
+#jobPlatformGrid>a.job-platform b,#jobPlatformGrid>a.job-platform span,#jobPlatformGrid>a.job-platform strong{color:#fff!important;position:relative;z-index:1}
+#jobPlatformGrid>a.job-platform:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 12%,#ffffff35,transparent 34%),linear-gradient(120deg,#ffffff16,transparent 48%);pointer-events:none}
+#jobPlatformGrid>a.job-platform:after{z-index:0;color:#fff;opacity:.2}
+@media(hover:hover){#jobPlatformGrid>a.job-platform:hover{transform:translateY(-5px)!important;box-shadow:0 10px 0 #14264b35,0 24px 38px #14264b40,inset 0 1px 0 #ffffff75!important}}
+</style>
+</head>
 <body>
 <div class="top"><div class="wrap">SURAKSHA SKILLS AND MANAGEMENT SERVICES · INDIA & INTERNATIONAL LEARNERS</div></div>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header>
