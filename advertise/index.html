@@ -43,43 +43,45 @@
 .site-links a[href="/payments/"]{margin-left:4px;padding:8px 13px;border-radius:999px;background:#eef0ff;color:#202846;font-weight:800;border:1px solid #c9d2ff}
 @media(prefers-reduced-motion:reduce){.site-links a{transition:none}}
 </style><style id="suraksha-vibrant-3d-refresh">
-/* SURAKSHA visual refresh: colourful depth, tactile cards and lively shapes */
-:root{--sx-violet:#6554e8;--sx-blue:#287be8;--sx-cyan:#12b9c7;--sx-coral:#ff806f;--sx-gold:#ffbd59;--sx-mint:#2bc6a3}
-body{background-image:radial-gradient(circle at 7% 8%,rgba(89,116,255,.08),transparent 25%),radial-gradient(circle at 94% 30%,rgba(16,190,190,.08),transparent 26%)}
-.hero{position:relative;isolation:isolate;overflow:hidden}
-.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-115px;top:-170px;background:radial-gradient(circle at 35% 35%,#ffffff66,#6e8aff22 48%,transparent 70%);z-index:-1;pointer-events:none}
-.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff26;border-radius:38px;right:9%;bottom:-125px;transform:rotate(34deg);box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06;z-index:-1;pointer-events:none}
-.card,.panel,.hero-card,.hero-note,.form-card,.trust-grid,.verification-step,.signal,.service-detail,.step,.notice,.admission-card,.job-platform,.finder-panel,.job-search-panel,.sector-folder,.library-tile,.aud,.qp-form-panel,.chart-card,.chart-wrap,.price-card,.feature-card,.result-card,.business-card,.category-card,.region-card,.how-card,.stat-card{
- position:relative;border:1px solid rgba(255,255,255,.86);border-radius:20px;
- box-shadow:0 7px 0 rgba(42,65,135,.12),0 18px 34px rgba(25,42,91,.13),inset 0 1px 0 rgba(255,255,255,.9);
- transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+/* Shared visual language inspired by SURAKSHA Home and About pages */
+:root{--sx-navy:#101b3d;--sx-blue:#5146e5;--sx-cyan:#12b8c8;--sx-coral:#ff7b68;--sx-gold:#f7bd52;--sx-pink:#e94f91;--sx-teal:#00a99d}
+html{scroll-behavior:smooth}
+body{background-color:#f7f9fd;background-image:radial-gradient(circle at 4% 12%,#5146e50b,transparent 27%),radial-gradient(circle at 96% 35%,#12b8c80c,transparent 25%)}
+.hero{background:radial-gradient(circle at 12% 18%,#5146e5 0,transparent 33%),radial-gradient(circle at 88% 78%,#0e9eae 0,transparent 35%),linear-gradient(125deg,#111a3b,#182e59 58%,#123c59)!important;color:#fff;position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"✦  ◌  ✧";position:absolute;z-index:-1;right:-1%;top:-20%;font-size:clamp(90px,13vw,160px);letter-spacing:18px;color:#ffffff12;transform:rotate(14deg);pointer-events:none}
+.hero:after{content:"";position:absolute;z-index:-1;width:330px;height:330px;right:-120px;bottom:-210px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 52px #ffffff06;pointer-events:none}
+.section:nth-of-type(even),.section.alt,.altbg{background:linear-gradient(135deg,#f7f4ff 0%,#edfaff 55%,#fff5ef 100%)}
+.section:nth-of-type(odd){background-color:#fff}
+.card,.panel,.hero-card,.hero-note,.form-card,.summary-card,.trust-grid,.verification-step,.signal,.service-detail,.step,.notice,.admission-card,.job-platform,.finder-panel,.job-search-panel,.sector-folder,.library-tile,.aud,.qp-form-panel,.chart-card,.chart-wrap,.price-card,.feature-card,.result-card,.business-card,.category-card,.region-card,.how-card,.stat-card,.trust-item{
+ position:relative;border:1px solid #e2e8f2;border-radius:20px;
+ background:linear-gradient(145deg,#fff 0%,#f8f8ff 56%,#eefbfc 100%);
+ box-shadow:0 5px 0 #dce2f1,0 16px 34px #18204a16;
+ transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease
 }
-.card:hover,.panel:hover,.hero-card:hover,.service-detail:hover,.step:hover,.admission-card:hover,.job-platform:hover,.sector-folder:hover,.library-tile:hover,.aud:hover,.verification-step:hover,.signal:hover{
- transform:translateY(-6px) rotateX(1deg);box-shadow:0 10px 0 rgba(42,65,135,.13),0 25px 42px rgba(25,42,91,.19),inset 0 1px 0 #fff;border-color:#b9c9ff
+.card:before,.service-detail:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;border-radius:20px 20px 0 0;background:linear-gradient(90deg,#5146e5,#12b8c8,#ff7b68)}
+.card:hover,.panel:hover,.hero-card:hover,.service-detail:hover,.step:hover,.admission-card:hover,.job-platform:hover,.sector-folder:hover,.library-tile:hover,.aud:hover,.verification-step:hover,.signal:hover,.business-card:hover,.category-card:hover,.region-card:hover{
+ transform:translateY(-7px) perspective(900px) rotateX(1.5deg) rotateY(-1deg);
+ box-shadow:0 8px 0 #cbd5ef,0 25px 46px #17254a2b;border-color:#aeb8f6
 }
-.card:nth-child(6n+1),.panel:nth-child(6n+1){background-image:linear-gradient(145deg,#fff 0%,#e9f4ff 54%,#eeeaff 100%)}
-.card:nth-child(6n+2),.panel:nth-child(6n+2){background-image:linear-gradient(145deg,#fff 0%,#e6fbf7 54%,#e7edff 100%)}
-.card:nth-child(6n+3),.panel:nth-child(6n+3){background-image:linear-gradient(145deg,#fff 0%,#fff0e6 54%,#f0eaff 100%)}
-.card:nth-child(6n+4){background-image:linear-gradient(145deg,#fff 0%,#f4eaff 54%,#e5faff 100%)}
-.card:nth-child(6n+5){background-image:linear-gradient(145deg,#fff 0%,#e9f8e9 54%,#fff0df 100%)}
-.card:nth-child(6n){background-image:linear-gradient(145deg,#fff 0%,#e7f0ff 54%,#ffe9f1 100%)}
-.icon,.service-icon,.trust-icon,.section-number,.form-folder-icon,.folder-icon,.chip-icon{
- box-shadow:inset -5px -6px 12px rgba(20,38,90,.14),inset 3px 3px 8px rgba(255,255,255,.8),0 9px 18px rgba(36,58,120,.18);
- transform:translateZ(18px)
+.card:nth-child(3n+2),.step:nth-child(3n+2),.verification-step:nth-child(3n+2){background:linear-gradient(145deg,#fff 0%,#f3efff 58%,#fceef6 100%)}
+.card:nth-child(3n),.step:nth-child(3n),.verification-step:nth-child(3n){background:linear-gradient(145deg,#fff 0%,#eafaff 58%,#e8f8f2 100%)}
+.icon,.ico,.service-icon,.trust-icon,.section-number,.form-folder-icon,.folder-icon,.chip-icon{
+ box-shadow:inset -7px -8px 14px #101b3d2c,inset 4px 4px 9px #ffffffa8,0 12px 22px #18204a2b;
+ transform:translateZ(22px)
 }
-.btn,.button,.finder-button,.form-actions .btn,.actions .btn{
- border:1px solid #ffffff9c!important;border-radius:13px!important;
- background:linear-gradient(120deg,#5146e5 0%,#277ee8 48%,#10b8b9 100%)!important;
- box-shadow:0 5px 0 #263d9a,0 12px 20px rgba(37,65,150,.28),inset 0 1px 0 #ffffffb8!important;
+.btn,.button,.finder-button,.submit-btn,.actions .btn{
+ border:1px solid #ffffffa8!important;border-radius:11px!important;
+ background:linear-gradient(110deg,#5146e5 0%,#277ee8 52%,#079baa 100%)!important;
+ box-shadow:0 5px 0 #283b91,0 12px 22px #172d6c38,inset 0 1px 0 #ffffffa8!important;
  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
 }
-.btn:hover,.button:hover,.finder-button:hover,.form-actions .btn:hover,.actions .btn:hover{transform:translateY(-3px);filter:saturate(1.2);box-shadow:0 8px 0 #263d9a,0 17px 26px rgba(37,65,150,.34),inset 0 1px 0 #ffffffb8!important}
-input,select,textarea{border-radius:11px!important;box-shadow:inset 0 2px 5px rgba(28,51,93,.05);transition:border-color .2s,box-shadow .2s}
-input:focus,select:focus,textarea:focus{border-color:#6b68ed!important;box-shadow:0 0 0 4px rgba(99,91,230,.14),inset 0 2px 5px rgba(28,51,93,.04)!important;outline:0}
-.kicker,.eyebrow,.service-tag{letter-spacing:2px}
-.site-links a:not(.active):hover{transform:translateY(-2px);color:#5146e5}
-.site-links a[href="/payments/"]{box-shadow:0 3px 0 #c2cafa,0 8px 15px #5146e528}
+.btn:hover,.button:hover,.finder-button:hover,.submit-btn:hover,.actions .btn:hover{transform:translateY(-3px);filter:saturate(1.12);box-shadow:0 8px 0 #283b91,0 17px 27px #172d6c45,inset 0 1px 0 #ffffffa8!important}
+.kicker{color:#5146e5}
+.eyebrow{color:#6ee7f2}
+input,select,textarea{border-radius:10px!important;box-shadow:inset 0 2px 5px #1c335d0d}
+input:focus,select:focus,textarea:focus{border-color:#6558e8!important;box-shadow:0 0 0 4px #6558e822!important;outline:0}
 img{max-width:100%}
+.site-links a:not(.active):hover{color:#5146e5;transform:translateY(-2px)}
 @media(max-width:800px){.card,.panel,.hero-card,.form-card,.service-detail,.step,.admission-card,.job-platform,.aud{border-radius:17px}}
 @media(prefers-reduced-motion:reduce){.card,.panel,.hero-card,.service-detail,.step,.admission-card,.job-platform,.sector-folder,.library-tile,.aud,.verification-step,.signal,.btn,.button{transition:none!important;transform:none!important}}
 </style>\n</head>
