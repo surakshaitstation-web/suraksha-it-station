@@ -30,6 +30,7 @@ select,button{font:inherit;border-radius:11px;padding:12px 14px;border:1px solid
 </div>
 <div id="syllabus"><p class="muted">Loading public Economics curriculum…</p></div>
 <div class="notice" style="margin-top:16px">Free access includes the published syllabus outlines, chapter-wise study guidance and the public sample material currently available. SURAKSHA will add verified university-specific course outlines in stages. Where a programme or syllabus has not yet been verified from the institution, it will be marked clearly rather than guessed.</div></section>
+<section class="panel" id="past-papers"><h2>Past Papers & Question Bank</h2><p class="muted">Find official or institution-hosted Economics past-paper archives. SURAKSHA links to the source; availability varies by institution and year. Original practice questions and worked guides are shown separately.</p><div id="paperArchives"><p class="muted">Loading paper archive links…</p></div><h3 style="margin-top:22px">SURAKSHA original question bank</h3><div id="originalQuestionBank"><p class="muted">Loading original practice questions…</p></div></section>
 <section class="panel"><h2>Free 10-question practice test</h2><p class="muted">Each attempt contains exactly 10 questions from the selected subject. Your score and explanations appear immediately. This public practice test does not save personal learner records.</p>
 <div class="toolbar"><select id="testSubject"><option>English & Communication</option><option>Soft Skills</option><option>Life Skills</option><option>Economics</option></select><button id="start" class="btn">Start 10-question test</button></div>
 <div id="testArea"><span class="pill">10 questions · Instant result</span><p class="muted">Select a subject and start when ready.</p></div></section>
@@ -92,12 +93,16 @@ function filteredRows(){
 }
 async function load(){
  setupFilters();
- const [a,b]=await Promise.all([
+ const [a,b,c,d]=await Promise.all([
   db.from('academy_skills_curriculum').select('subject,level,course,module,learning_outcomes,syllabus,source_url,syllabus_version,source_status').eq('is_published',true).order('subject').order('module'),
-  db.from('economics_learning_materials').select('level,board_or_university,course,chapter,title,summary,content_md,source_url,material_type').eq('is_published',true).order('level').order('course').order('chapter')
+  db.from('economics_learning_materials').select('level,board_or_university,course,chapter,title,summary,content_md,source_url,material_type').eq('is_published',true).order('level').order('course').order('chapter'),
+  db.from('academy_exam_paper_sources').select('institution,level,course,paper_year_start,paper_year_end,archive_title,archive_url,coverage_note,availability_status').eq('is_published',true).order('institution'),
+  db.from('academy_question_bank').select('institution,level,course,chapter,question_text,question_type,marks,option_a,option_b,option_c,option_d,correct_answer,explanation_md,solution_md').eq('is_published',true).eq('access_tier','public').eq('is_public_sample',true).order('chapter')
  ]);
  if(a.error||b.error){$('syllabus').textContent='The public syllabus is temporarily unavailable. Please try again later.';return}
  skills=a.data||[];econ=b.data||[];render();
+ if(!c.error) renderPaperArchives(c.data||[]);
+ if(!d.error) renderOriginalQuestions(d.data||[]);
 }
 function render(){
  const list=filteredRows();
@@ -141,6 +146,16 @@ function officialLink(org){
  };
  return links[org]?'<a class="source" href="'+links[org]+'" target="_blank" rel="noopener">Visit institution syllabus portal ↗</a>':'';
 }
+
+function renderPaperArchives(rows){
+ const el=$('paperArchives');if(!rows.length){el.innerHTML='<p class="muted">No archive links are currently published.</p>';return}
+ el.innerHTML=rows.map(x=>'<article class="unit"><div class="meta">'+esc(x.institution)+' · '+esc(x.level||'')+'</div><h3>'+esc(x.archive_title)+'</h3><p>'+esc(x.coverage_note||'Check the archive for subject- and year-specific availability.')+'</p><p class="muted">'+(x.paper_year_start&&x.paper_year_end?'Catalogue range: '+esc(x.paper_year_start)+'–'+esc(x.paper_year_end):'Year-wise range not confirmed')+' · '+esc(x.availability_status.replaceAll('_',' '))+'</p><a class="source" href="'+esc(x.archive_url)+'" target="_blank" rel="noopener">Open past-paper archive ↗</a></article>').join('');
+}
+function renderOriginalQuestions(rows){
+ const el=$('originalQuestionBank');if(!rows.length){el.innerHTML='<p class="muted">Original sample questions will appear here as they are published.</p>';return}
+ el.innerHTML=rows.map((q,i)=>'<article class="q"><div class="meta">'+esc(q.course)+' · '+esc(q.chapter)+' · '+esc(q.marks||1)+' mark(s)</div><b>Q'+(i+1)+'. '+esc(q.question_text)+'</b>'+[['A',q.option_a],['B',q.option_b],['C',q.option_c],['D',q.option_d]].filter(x=>x[1]).map(x=>'<label class="choice"><input type="radio" name="bankq'+i+'" value="'+x[0]+'"><span>'+x[0]+'. '+esc(x[1])+'</span></label>').join('')+'<details><summary><b>Reveal answer and explanation</b></summary><p><b>Correct answer:</b> '+esc(q.correct_answer||'See solution')+'</p><p>'+esc(q.explanation_md||q.solution_md||'')+'</p></details></article>').join('');
+}
+
 function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
 
 let selectedAnswers={},currentQuestion=0,quizSubmitted=false;
