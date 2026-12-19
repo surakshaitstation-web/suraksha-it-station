@@ -21,9 +21,15 @@ select,button{font:inherit;border-radius:11px;padding:12px 14px;border:1px solid
 <body>
 <header><a href="/academy/">← SURAKSHA Online Academy</a><h1>Open Syllabus & Practice Zone</h1><p>Browse the published chapter-wise syllabus without signing in. Then test your understanding with a short, free 10-question practice test.</p></header>
 <main>
-<section class="panel"><h2>Chapter-wise syllabus</h2><p class="muted">Choose a subject. Published syllabus outlines are public; private study notes, learner records and protected downloads remain restricted.</p>
-<div class="toolbar"><select id="subject"><option>English & Communication</option><option>Soft Skills</option><option>Life Skills</option><option>Economics</option></select><select id="chapter"><option value="">All chapters</option></select></div>
-<div id="syllabus"><p class="muted">Loading published syllabus…</p></div></section>
+<section class="panel"><h2>Economics — Open Syllabus Library</h2><p class="muted">Free public curriculum outlines and SURAKSHA’s original chapter guidance. Select a pathway, board or university, class/course and chapter. Always use the official syllabus link for the current academic year.</p>
+<div class="toolbar" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+<select id="pathway"><option value="school">School board</option><option value="university">University</option></select>
+<select id="institution" aria-label="Board or university"></select>
+<select id="level" aria-label="Class or course"></select>
+<select id="chapter"><option value="">All chapters</option></select>
+</div>
+<div id="syllabus"><p class="muted">Loading public Economics curriculum…</p></div>
+<div class="notice" style="margin-top:16px">Free access includes the published syllabus outlines, chapter-wise study guidance and the public sample material currently available. SURAKSHA will add verified university-specific course outlines in stages. Where a programme or syllabus has not yet been verified from the institution, it will be marked clearly rather than guessed.</div></section>
 <section class="panel"><h2>Free 10-question practice test</h2><p class="muted">Each attempt contains exactly 10 questions from the selected subject. Your score and explanations appear immediately. This public practice test does not save personal learner records.</p>
 <div class="toolbar"><select id="testSubject"><option>English & Communication</option><option>Soft Skills</option><option>Life Skills</option><option>Economics</option></select><button id="start" class="btn">Start 10-question test</button></div>
 <div id="testArea"><span class="pill">10 questions · Instant result</span><p class="muted">Select a subject and start when ready.</p></div></section>
@@ -34,17 +40,96 @@ select,button{font:inherit;border-radius:11px;padding:12px 14px;border:1px solid
 const db=window.supabase.createClient('https://fdydvukyarrnrojpcyum.supabase.co','sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8');
 const $=id=>document.getElementById(id);let skills=[],econ=[],active=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const schoolBoards=['ICSE','CBSE','WBCHSE'];
+const universities=['MAKAUT','IGNOU','Barasat State University','Jadavpur University','University of Calcutta','The University of Burdwan','University of Kalyani','Vidyasagar University','Brainware University','Adamas University','ICFAI University','Sikkim Manipal University'];
+const schoolLevels={ICSE:['Class IX','Class X'],CBSE:['Class XI','Class XII'],WBCHSE:['Class XI','Class XII']};
+const universityCourses={
+ 'MAKAUT':['BBA — Economics','B.Tech — Economics-related papers (where prescribed)'],
+ 'IGNOU':['BA Economics','BA Economics (Honours)'],
+ 'Barasat State University':['BA Economics','B.Com — Economics papers (where prescribed)'],
+ 'Jadavpur University':['BA Economics'],
+ 'University of Calcutta':['BA Economics','B.Com — Business Economics / allied papers'],
+ 'The University of Burdwan':['BA Economics','B.Sc. Economics'],
+ 'University of Kalyani':['BA Economics','B.Sc. Economics'],
+ 'Vidyasagar University':['BA Economics','B.Sc. Economics'],
+ 'Brainware University':['BBA — Business Economics'],
+ 'Adamas University':['B.Sc. Economics'],
+ 'ICFAI University':['BA Economics','BBA — Economics papers (where prescribed)'],
+ 'Sikkim Manipal University':['BA Economics (verify current programme)']
+};
+function fill(select,items,placeholder){select.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')}
+function setupFilters(){
+ fill($('institution'),schoolBoards,'Select board');
+ fill($('level'),schoolLevels.ICSE,'Select class');
+ $('pathway').addEventListener('change',()=>{
+  const isSchool=$('pathway').value==='school';
+  fill($('institution'),isSchool?schoolBoards:universities,isSchool?'Select board':'Select university');
+  fill($('level'),[],'Select '+(isSchool?'class':'course'));
+  fill($('chapter'),[],'All chapters');showRows();
+ });
+ $('institution').addEventListener('change',()=>{
+  const org=$('institution').value;
+  const levels=$('pathway').value==='school'?(schoolLevels[org]||[]):(universityCourses[org]||[]);
+  fill($('level'),levels,'Select '+($('pathway').value==='school'?'class':'course'));
+  fill($('chapter'),[],'All chapters');showRows();
+ });
+ $('level').addEventListener('change',render);
+ $('chapter').addEventListener('change',showRows);
+}
+function matchLevel(row,selected){
+ if(!selected)return true;
+ if($('pathway').value==='school')return row.level===selected;
+ return row.course===selected || row.course?.toLowerCase().includes(selected.split(' — ')[0].toLowerCase());
+}
+function filteredRows(){
+ const org=$('institution').value,level=$('level').value,chapter=$('chapter').value;
+ return econ.filter(x=>x.board_or_university===org && matchLevel(x,level) && (!chapter||x.chapter===chapter));
+}
 async function load(){
- const [a,b]=await Promise.all([db.from('public_skills_syllabus').select('subject,level,course,module,learning_outcomes,syllabus,source_url,syllabus_version,source_status').order('subject').order('module'),db.from('public_economics_syllabus').select('level,board_or_university,course,chapter,title,summary,source_url,material_type').order('level').order('course').order('chapter')]);
+ setupFilters();
+ const [a,b]=await Promise.all([
+  db.from('academy_skills_curriculum').select('subject,level,course,module,learning_outcomes,syllabus,source_url,syllabus_version,source_status').eq('is_published',true).order('subject').order('module'),
+  db.from('economics_learning_materials').select('level,board_or_university,course,chapter,title,summary,content_md,source_url,material_type').eq('is_published',true).order('level').order('course').order('chapter')
+ ]);
  if(a.error||b.error){$('syllabus').textContent='The public syllabus is temporarily unavailable. Please try again later.';return}
  skills=a.data||[];econ=b.data||[];render();
 }
-function rows(){const s=$('subject').value,c=$('chapter').value;let list=s==='Economics'?econ.map(x=>({module:x.chapter||x.title,course:x.course,level:[x.level,x.board_or_university].filter(Boolean).join(' · '),learning_outcomes:x.summary,syllabus:x.title,source_url:x.source_url,source_status:x.material_type})):skills.filter(x=>x.subject===s);return list.filter(x=>!c||x.module===c)}
-function render(){const s=$('subject').value,list=s==='Economics'?econ.map(x=>({module:x.chapter||x.title,course:x.course,level:[x.level,x.board_or_university].filter(Boolean).join(' · '),learning_outcomes:x.summary,syllabus:x.title,source_url:x.source_url,source_status:x.material_type})):skills.filter(x=>x.subject===s);
- const names=[...new Set(list.map(x=>x.module).filter(Boolean))];$('chapter').innerHTML='<option value="">All chapters</option>'+names.map(x=>'<option>'+esc(x)+'</option>').join('');
- showRows();}
-function showRows(){const list=rows();$('syllabus').innerHTML=list.map(x=>'<article class="unit"><div class="meta">'+esc(x.level||'Foundation pathway')+' · '+esc(x.course||'SURAKSHA Academy')+'</div><h3>'+esc(x.module||'Chapter')+'</h3><p><b>Learning outcome:</b> '+esc(x.learning_outcomes||'To be updated')+'</p><p><b>Chapter outline:</b> '+esc(x.syllabus||'Outline in development')+'</p>'+(x.source_status?'<p class="meta">'+esc(x.source_status)+'</p>':'')+(x.source_url?'<a class="source" href="'+esc(x.source_url)+'" target="_blank" rel="noopener">Open syllabus source ↗</a>':'')+'</article>').join('')||'<p class="muted">No published chapters are available for this selection yet.</p>'}
-$('subject').addEventListener('change',render);$('chapter').addEventListener('change',showRows);
+function render(){
+ const list=filteredRows();
+ const names=[...new Set(list.map(x=>x.chapter).filter(Boolean))];
+ fill($('chapter'),names,'All chapters');
+ showRows();
+}
+function showRows(){
+ const org=$('institution').value,level=$('level').value;
+ if(!org){$('syllabus').innerHTML='<p class="muted">Choose a board or university to view its published curriculum.</p>';return}
+ if(!level){$('syllabus').innerHTML='<p class="muted">Now select a class or course.</p>';return}
+ const list=filteredRows();
+ if(!list.length){
+  $('syllabus').innerHTML='<article class="unit"><div class="meta">'+esc(org)+' · '+esc(level)+'</div><h3>Official curriculum verification in progress</h3><p>The selector is available, but SURAKSHA has not yet published a verified chapter-wise outline for this exact class/course. We will add it after checking the current official institution syllabus. No course structure has been invented.</p><p class="muted">For now, use the institution’s official syllabus portal and check the academic session before studying.</p>'+officialLink(org)+'</article>';return;
+ }
+ $('syllabus').innerHTML=list.map(x=>'<article class="unit"><div class="meta">'+esc(x.level||'')+' · '+esc(x.board_or_university||'')+' · '+esc(x.course||'')+'</div><h3>'+esc(x.chapter||x.title)+'</h3><p><b>Chapter / course outline:</b> '+esc(x.summary||x.title||'Outline in development')+'</p>'+(x.content_md?'<details><summary><b>Chapter guidance — made easy</b></summary><div style="white-space:pre-wrap;padding:12px 0">'+esc(x.content_md)+'</div></details>':'<p class="muted">SURAKSHA chapter guidance is being prepared for this unit.</p>')+'<p class="muted">Material: '+esc(x.material_type||'Syllabus reference')+'</p>'+(x.source_url?'<a class="source" href="'+esc(x.source_url)+'" target="_blank" rel="noopener">Open official syllabus / source ↗</a>':'')+'</article>').join('');
+}
+function officialLink(org){
+ const links={
+ 'ICSE':'https://cisce.org/publications/',
+ 'CBSE':'https://cbseacademic.nic.in/curriculum_2026.html',
+ 'WBCHSE':'https://wbchse.wb.gov.in/',
+ 'MAKAUT':'https://www.makautwb.ac.in/page.php?id=195',
+ 'IGNOU':'https://www.ignou.ac.in/schools/programme/BAECH',
+ 'Barasat State University':'https://wbsu.ac.in/',
+ 'Jadavpur University':'https://jadavpuruniversity.in/',
+ 'University of Calcutta':'https://www.caluniv.ac.in/ccf-ug/syllabus.html',
+ 'The University of Burdwan':'https://www.buruniv.ac.in/mobileDemo/Template.php?crscode=BABSCECON&menu=CRS&submenu=UG',
+ 'University of Kalyani':'https://klyuniv.ac.in/affiliated-colleges/ug-cbcs/',
+ 'Vidyasagar University':'https://www.vidyasagar.ac.in/Downloads/?file=%2FUG_Syllabus%2Feconomics.pdf',
+ 'Brainware University':'https://www.brainwareuniversity.ac.in/degree-programmes/bachelor-of-business-administration.php',
+ 'Adamas University':'https://adamasuniversity.ac.in/courses/b-sc-hons-economics/',
+ 'ICFAI University':'https://www.ifheindia.org/icfai-school-of-social-sciences-hyderabad/isoss/ugprograms/ba-economics',
+ 'Sikkim Manipal University':'https://smu.edu.in/'
+ };
+ return links[org]?'<a class="source" href="'+links[org]+'" target="_blank" rel="noopener">Visit institution syllabus portal ↗</a>':'';
+}
 function shuffle(a){return a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])}
 
 let selectedAnswers={},currentQuestion=0,quizSubmitted=false;
@@ -79,4 +164,5 @@ function submit(e){
 
 load();
 </script>
-<script src="/academy/academy-dynamic.js" defer></script>\n</body></html>
+<script src="/academy/academy-dynamic.js" defer></script>
+</body></html>
