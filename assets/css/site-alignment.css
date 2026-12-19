@@ -203,16 +203,22 @@ main{padding-top:0!important}
   color:#ff72b8!important;
 }
 
-/* Shared violet glow for the brand name and tagline; keep the wordmark on one line. */
+/* Sky-blue wordmark and light-violet tagline with a shared soft violet glow. */
 .site-header .site-brand{flex:0 0 auto;white-space:nowrap}
 .site-header .site-brand-copy{flex:0 0 auto;white-space:nowrap}
-.site-header .site-brand-copy strong,
+.site-header .site-brand-copy strong{
+  color:#c9f3ff!important;
+  text-shadow:0 0 5px rgba(201,243,255,.62),0 0 12px rgba(181,140,255,.58),0 0 20px rgba(181,140,255,.30)!important;
+  white-space:nowrap;
+  display:block;
+  font-weight:900!important;
+}
 .site-header .site-brand-copy small{
   color:#d8c4ff!important;
-  text-shadow:0 0 5px rgba(216,196,255,.72),0 0 12px rgba(181,140,255,.48),0 0 20px rgba(181,140,255,.24)!important;
+  text-shadow:0 0 5px rgba(216,196,255,.68),0 0 12px rgba(181,140,255,.54),0 0 20px rgba(181,140,255,.28)!important;
+  white-space:nowrap;
+  font-weight:800!important;
 }
-.site-header .site-brand-copy strong{white-space:nowrap;display:block;font-weight:900!important}
-.site-header .site-brand-copy small{white-space:nowrap;font-weight:800!important}
 @media(min-width:901px){
   .site-header .site-brand{min-width:max-content}
 }
