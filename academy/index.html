@@ -101,7 +101,7 @@
 .visual-orbit{position:absolute;width:220px;height:220px;border:1px solid #9ceeff55;border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);animation:orbit-turn 15s linear infinite}
 .orbit-two{width:175px;height:175px;border-color:#ffcb8b75;transform:rotateX(68deg) rotateZ(35deg);animation-direction:reverse;animation-duration:19s}
 .visual-core{position:relative;width:min(100%,245px);filter:drop-shadow(0 20px 24px #001a3b55);animation:core-hover 5s ease-in-out infinite}
-.visual-core svg{display:block;width:100%;height:auto;overflow:visible}
+.visual-core svg{display:block;width:100%;height:auto;overflow:visible}.visual-core img{display:block;width:100%;aspect-ratio:1.18;object-fit:cover;border-radius:22px;border:5px solid #ffffffb8;box-shadow:0 22px 36px #001a3b70,0 0 0 1px #9ceeff80;transform:rotateY(-8deg) rotateX(4deg);}
 .float-chip{position:absolute;display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid #ffffff80;border-radius:13px;background:linear-gradient(145deg,#ffffffed,#eaf7ffdf);color:#17365e;box-shadow:0 9px 22px #001c3c35;backdrop-filter:blur(10px);animation:chip-drift 5s ease-in-out infinite}
 .float-chip b{display:block;font-size:11px;line-height:1.3}.float-chip small{display:block;color:#63748d;font-size:9px;white-space:nowrap}.chip-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:9px;background:linear-gradient(135deg,#d8f6ff,#e5e4ff);color:#1768d4;font-size:15px;font-weight:900}
 .chip-live{top:16px;left:-4px}.chip-notes{right:-5px;top:116px;animation-delay:-1.8s}.chip-growth{left:3px;bottom:15px;animation-delay:-3s}
@@ -115,7 +115,47 @@
 @media(max-width:560px){.academy-learning-stage{grid-template-columns:1fr;padding:18px;gap:0}.learning-visual{min-height:245px}.visual-core{width:210px}.visual-orbit{width:195px;height:195px}.orbit-two{width:155px;height:155px}.learning-content{padding:0 5px 8px}.learning-content h2{font-size:25px}.learning-content li{font-size:13px}.chip-live{left:0}.chip-notes{right:0}.chip-growth{left:0;bottom:5px}}
 @media(prefers-reduced-motion:reduce){.academy-learning-stage,.visual-orbit,.visual-core,.float-chip,.pulse-dot{animation:none!important}}
 </style>
-</head>
+<style id="suraksha-vibrant-3d-refresh">
+/* SURAKSHA visual refresh: colourful depth, tactile cards and lively shapes */
+:root{--sx-violet:#6554e8;--sx-blue:#287be8;--sx-cyan:#12b9c7;--sx-coral:#ff806f;--sx-gold:#ffbd59;--sx-mint:#2bc6a3}
+body{background-image:radial-gradient(circle at 7% 8%,rgba(89,116,255,.08),transparent 25%),radial-gradient(circle at 94% 30%,rgba(16,190,190,.08),transparent 26%)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-115px;top:-170px;background:radial-gradient(circle at 35% 35%,#ffffff66,#6e8aff22 48%,transparent 70%);z-index:-1;pointer-events:none}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff26;border-radius:38px;right:9%;bottom:-125px;transform:rotate(34deg);box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06;z-index:-1;pointer-events:none}
+.card,.panel,.hero-card,.hero-note,.form-card,.trust-grid,.verification-step,.signal,.service-detail,.step,.notice,.admission-card,.job-platform,.finder-panel,.job-search-panel,.sector-folder,.library-tile,.aud,.qp-form-panel,.chart-card,.chart-wrap,.price-card,.feature-card,.result-card,.business-card,.category-card,.region-card,.how-card,.stat-card{
+ position:relative;border:1px solid rgba(255,255,255,.86);border-radius:20px;
+ box-shadow:0 7px 0 rgba(42,65,135,.12),0 18px 34px rgba(25,42,91,.13),inset 0 1px 0 rgba(255,255,255,.9);
+ transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover,.panel:hover,.hero-card:hover,.service-detail:hover,.step:hover,.admission-card:hover,.job-platform:hover,.sector-folder:hover,.library-tile:hover,.aud:hover,.verification-step:hover,.signal:hover{
+ transform:translateY(-6px) rotateX(1deg);box-shadow:0 10px 0 rgba(42,65,135,.13),0 25px 42px rgba(25,42,91,.19),inset 0 1px 0 #fff;border-color:#b9c9ff
+}
+.card:nth-child(6n+1),.panel:nth-child(6n+1){background-image:linear-gradient(145deg,#fff 0%,#e9f4ff 54%,#eeeaff 100%)}
+.card:nth-child(6n+2),.panel:nth-child(6n+2){background-image:linear-gradient(145deg,#fff 0%,#e6fbf7 54%,#e7edff 100%)}
+.card:nth-child(6n+3),.panel:nth-child(6n+3){background-image:linear-gradient(145deg,#fff 0%,#fff0e6 54%,#f0eaff 100%)}
+.card:nth-child(6n+4){background-image:linear-gradient(145deg,#fff 0%,#f4eaff 54%,#e5faff 100%)}
+.card:nth-child(6n+5){background-image:linear-gradient(145deg,#fff 0%,#e9f8e9 54%,#fff0df 100%)}
+.card:nth-child(6n){background-image:linear-gradient(145deg,#fff 0%,#e7f0ff 54%,#ffe9f1 100%)}
+.icon,.service-icon,.trust-icon,.section-number,.form-folder-icon,.folder-icon,.chip-icon{
+ box-shadow:inset -5px -6px 12px rgba(20,38,90,.14),inset 3px 3px 8px rgba(255,255,255,.8),0 9px 18px rgba(36,58,120,.18);
+ transform:translateZ(18px)
+}
+.btn,.button,.finder-button,.form-actions .btn,.actions .btn{
+ border:1px solid #ffffff9c!important;border-radius:13px!important;
+ background:linear-gradient(120deg,#5146e5 0%,#277ee8 48%,#10b8b9 100%)!important;
+ box-shadow:0 5px 0 #263d9a,0 12px 20px rgba(37,65,150,.28),inset 0 1px 0 #ffffffb8!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
+}
+.btn:hover,.button:hover,.finder-button:hover,.form-actions .btn:hover,.actions .btn:hover{transform:translateY(-3px);filter:saturate(1.2);box-shadow:0 8px 0 #263d9a,0 17px 26px rgba(37,65,150,.34),inset 0 1px 0 #ffffffb8!important}
+input,select,textarea{border-radius:11px!important;box-shadow:inset 0 2px 5px rgba(28,51,93,.05);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#6b68ed!important;box-shadow:0 0 0 4px rgba(99,91,230,.14),inset 0 2px 5px rgba(28,51,93,.04)!important;outline:0}
+.kicker,.eyebrow,.service-tag{letter-spacing:2px}
+.site-links a:not(.active):hover{transform:translateY(-2px);color:#5146e5}
+.site-links a[href="/payments/"]{box-shadow:0 3px 0 #c2cafa,0 8px 15px #5146e528}
+img{max-width:100%}
+@media(max-width:800px){.card,.panel,.hero-card,.form-card,.service-detail,.step,.admission-card,.job-platform,.aud{border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.card,.panel,.hero-card,.service-detail,.step,.admission-card,.job-platform,.sector-folder,.library-tile,.aud,.verification-step,.signal,.btn,.button{transition:none!important;transform:none!important}}
+</style>\n</head>
 <body>
 <div class="top"><div class="wrap">SURAKSHA SKILLS AND MANAGEMENT SERVICES · INDIA & INTERNATIONAL LEARNERS</div></div>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header>
@@ -123,10 +163,7 @@
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Education · Communication · Employability</div><h1>Build knowledge.<br><span>Build confidence.</span><br>Build your future.</h1><p>Economics coaching, English communication, soft skills, life skills and career-readiness programmes delivered online and through offline learning partners.</p><a class="btn" href="#courses">Explore programmes</a></div><aside class="academy-learning-stage" aria-label="Learning that moves with you">
 <div class="learning-visual" aria-hidden="true">
 <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
-<div class="visual-core">
-<svg viewBox="0 0 240 190" role="img" aria-label=""><defs><linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68e6ef"/><stop offset="1" stop-color="#6676f5"/></linearGradient><linearGradient id="bookGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffcf70"/><stop offset="1" stop-color="#ff8c73"/></linearGradient></defs>
-<path d="M36 140h168l-13 14H49z" fill="#d9e9ff" opacity=".9"/><rect x="62" y="35" width="116" height="83" rx="10" fill="#d8e9ff"/><rect x="68" y="41" width="104" height="70" rx="6" fill="#102e58"/><rect x="76" y="49" width="88" height="54" rx="4" fill="url(#screenGrad)" opacity=".95"/><path d="M88 88l17-17 13 11 22-25" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="140" cy="57" r="4" fill="#fff"/><path d="M54 119h132l15 18H39z" fill="#eaf3ff"/><path d="M103 124h34l-4 7h-26z" fill="#7b91b5"/><g transform="translate(20 105) rotate(-12)"><path d="M0 8q22-13 42 0v38Q21 33 0 46z" fill="url(#bookGrad)"/><path d="M42 8q22-13 42 0v38Q63 33 42 46z" fill="#ffb85e"/><path d="M42 8v38" stroke="#fff4dc" stroke-width="2"/></g><path d="M181 29l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#ffd36d"/><circle cx="202" cy="102" r="7" fill="#4fe0d0"/><circle cx="37" cy="43" r="6" fill="#ff9c7b"/></svg>
-</div>
+<div class="visual-core"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1100&q=88" alt="Real-life laptop computer on a desk used for digital learning"></div>
 <div class="float-chip chip-live"><span class="chip-icon">●</span><span><b>Live learning</b><small>Connect in real time</small></span></div>
 <div class="float-chip chip-notes"><span class="chip-icon">▤</span><span><b>Study resources</b><small>Learn at your pace</small></span></div>
 <div class="float-chip chip-growth"><span class="chip-icon">↗</span><span><b>Career growth</b><small>Skills for tomorrow</small></span></div>
@@ -140,8 +177,8 @@
 </ul><div class="learning-foot"><span class="pulse-dot"></span> Learn · Practise · Progress</div></div>
 </aside></div></section>
 <section class="section" id="learners"><div class="wrap"><div class="intro"><div class="kicker">Who we serve</div><h2>Learning pathways for every stage</h2><p>Choose a learning pathway suited to your current goals and experience.</p></div><div class="audiences audience-showcase">
-<article class="aud aud-photo"><img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=85" alt="School students learning together"><div class="aud-copy"><b>School students</b><span>Classes 9–12 · Board preparation · Subject support</span><a href="#admissions-hub">Explore school admissions <span>↗</span></a></div></article>
-<article class="aud aud-photo"><img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85" alt="University graduates on campus"><div class="aud-copy"><b>College learners</b><span>Undergraduate · Postgraduate · Entrance pathways</span><a href="#admissions-hub">Explore colleges & universities <span>↗</span></a></div></article>
+<article class="aud aud-photo"><img src="https://www.cygnusworldschool.com/img/home/modeled_slider_2.jpg" alt="School students learning together"><div class="aud-copy"><b>School students</b><span>Classes 9–12 · Board preparation · Subject support</span><a href="#admissions-hub">Explore school admissions <span>↗</span></a></div></article>
+<article class="aud aud-photo"><img src="https://www.herambachandracollege.ac.in/allupload/Dept_230724045615IMG_20240722_234051.jpg" alt="University graduates on campus"><div class="aud-copy"><b>College learners</b><span>Undergraduate · Postgraduate · Entrance pathways</span><a href="#admissions-hub">Explore colleges & universities <span>↗</span></a></div></article>
 <article class="aud aud-photo"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=900&q=85" alt="Early career professionals collaborating"><div class="aud-copy"><b>Job seekers</b><span>Fresh graduates · Internships · First jobs</span><a href="#career-finder">Find job opportunities <span>↗</span></a></div></article>
 <article class="aud aud-photo"><img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=85" alt="Professionals taking part in a workplace meeting"><div class="aud-copy"><b>Professionals</b><span>Workplace skills · Leadership · Upskilling</span><a href="#career-finder">Explore career growth <span>↗</span></a></div></article>
 </div></div></section>
