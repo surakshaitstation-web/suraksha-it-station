@@ -237,7 +237,7 @@ img{max-width:100%}
 </style></head>
 <body>
 <div class="top"><div class="wrap">SURAKSHA SKILLS AND MANAGEMENT SERVICES · INDIA & INTERNATIONAL LEARNERS</div></div>
-<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><details class="site-dropdown academy-dropdown"><summary>Online Academy</summary><div class="site-dropdown-panel"><a href="/academy/">Academy Home</a><a href="/academy/admissions/">Admissions Discovery Centre</a><a href="/academy/sector-skill-councils/">National Skill Development · Sector Skill Councils</a></div></details><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header>
+<header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><div class="site-dropdown academy-dropdown"><button class="site-dropdown-trigger" type="button" aria-expanded="false">Online Academy</button><div class="site-dropdown-panel"><a href="/academy/">Academy Home</a><a href="/academy/admissions/">Admissions Discovery Centre</a><a href="/academy/sector-skill-councils/">National Skill Development · Sector Skill Councils</a></div></div><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><div class="site-dropdown"><button class="site-dropdown-trigger" type="button" aria-expanded="false">SENSEX Trends</button><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></div><a href="/payments/">Pay Suraksha</a></nav></div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid"><div><div class="eyebrow">Education · Communication · Employability</div><h1>Learn with purpose.<br><span>Build skills for life.</span><br>Shape your future.</h1><p>A connected learning ecosystem for education, practical skills and career growth. Explore relevant programmes, strengthen your capabilities and prepare for the opportunities shaping tomorrow’s world.</p><a class="btn" href="#courses">Explore programmes</a></div><aside class="academy-learning-stage" aria-label="Learning that moves with you">
 <div class="learning-visual" aria-hidden="true">
@@ -376,30 +376,31 @@ $('jobSearch')?.addEventListener('click',()=>{
 
 <script id="suraksha-dropdown-selection">
 (function(){
-  document.querySelectorAll('.site-header .site-dropdown').forEach(function(menu){
-    var trigger=menu.querySelector(':scope > summary');
-    if(!trigger) return;
-    trigger.setAttribute('role','button');
-    trigger.setAttribute('aria-haspopup','true');
-    trigger.setAttribute('aria-expanded',menu.hasAttribute('open')?'true':'false');
-    trigger.addEventListener('click',function(event){
+  var menus=[].slice.call(document.querySelectorAll('.site-header .site-dropdown'));
+  function closeAll(except){
+    menus.forEach(function(menu){
+      if(menu===except)return;
+      menu.removeAttribute('open');
+      var button=menu.querySelector(':scope > .site-dropdown-trigger');
+      if(button)button.setAttribute('aria-expanded','false');
+    });
+  }
+  menus.forEach(function(menu){
+    var button=menu.querySelector(':scope > .site-dropdown-trigger');
+    if(!button)return;
+    button.setAttribute('aria-haspopup','true');
+    button.setAttribute('aria-expanded','false');
+    button.addEventListener('click',function(event){
       event.preventDefault();
       event.stopPropagation();
-      // Opening is persistent: pointer movement and repeat clicks do not dismiss it.
+      closeAll(menu);
       menu.setAttribute('open','');
-      trigger.setAttribute('aria-expanded','true');
-      document.querySelectorAll('.site-header .site-dropdown').forEach(function(other){
-        if(other!==menu){
-          other.removeAttribute('open');
-          var otherTrigger=other.querySelector(':scope > summary');
-          if(otherTrigger) otherTrigger.setAttribute('aria-expanded','false');
-        }
-      });
+      button.setAttribute('aria-expanded','true');
     });
     menu.querySelectorAll('.site-dropdown-panel a').forEach(function(link){
       link.addEventListener('click',function(){
         menu.removeAttribute('open');
-        trigger.setAttribute('aria-expanded','false');
+        button.setAttribute('aria-expanded','false');
       });
     });
   });
