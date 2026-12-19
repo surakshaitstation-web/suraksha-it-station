@@ -493,3 +493,49 @@ main{padding-top:0!important}
   box-shadow:0 5px 16px rgba(10,42,105,.25),inset 0 1px 2px #fff!important;
   text-shadow:none!important;
 }
+
+
+/* GLOSSY GLOBAL HEADER TYPOGRAPHY + DEEP-VIOLET PAY SURAKSHA LABEL */
+.site-header .site-brand-copy strong,
+.site-header .site-brand-copy small,
+.site-header .site-links>a:not([href="/payments/"]),
+.site-header .site-links>.site-dropdown>summary,
+.site-header .site-links .site-dropdown-trigger,
+.site-header .site-dropdown-panel a{
+  color:#e8f8ff!important;
+  text-shadow:
+    0 -1px 0 rgba(255,255,255,.9),
+    0 1px 0 rgba(11,48,105,.52),
+    0 0 5px rgba(192,246,255,.72),
+    0 0 12px rgba(99,190,255,.34)!important;
+  -webkit-font-smoothing:antialiased;
+}
+.site-header .site-brand-copy strong{
+  text-shadow:
+    0 -1px 0 rgba(255,255,255,.95),
+    0 1px 0 rgba(8,43,95,.55),
+    0 0 6px rgba(203,248,255,.82),
+    0 0 15px rgba(105,198,255,.5)!important;
+}
+.site-header .site-links>a[href="/payments/"],
+.site-header .site-links>a[href="/payments/"]:hover,
+.site-header .site-links>a[href="/payments/"]:focus-visible,
+.site-header .site-links>a[href="/payments/"].active,
+.site-header .site-links>a[href="/payments/"][aria-current="page"]{
+  color:#180044!important;
+  -webkit-text-fill-color:#180044!important;
+  font-weight:900!important;
+  text-shadow:
+    0 -1px 0 rgba(255,255,255,.95),
+    0 1px 0 rgba(70,47,125,.28),
+    0 0 5px rgba(99,67,173,.22)!important;
+}
+.site-header .site-links>a.active,
+.site-header .site-links>a[aria-current="page"]{
+  color:#ffffff!important;
+  -webkit-text-fill-color:#ffffff!important;
+  text-shadow:
+    0 -1px 0 rgba(255,255,255,.95),
+    0 1px 0 rgba(13,47,115,.5),
+    0 0 7px rgba(220,250,255,.68)!important;
+}
