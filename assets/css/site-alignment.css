@@ -286,3 +286,30 @@ main{padding-top:0!important}
 #courses .card{padding-top:180px!important}
 #courses .card .programme-image{height:160px!important;object-fit:contain!important;object-position:center!important;background:linear-gradient(135deg,#e9f5ff,#f5efff)!important;padding:5px!important;box-sizing:border-box!important}
 #courses .card:after{height:160px!important;opacity:.22!important}
+
+
+/* Remove the pointer dead-zone between each navigation trigger and its menu. */
+.site-header .site-dropdown{position:relative!important;isolation:isolate!important}
+.site-header .site-dropdown-panel{
+  top:calc(100% - 2px)!important;
+  margin-top:0!important;
+  z-index:2147483000!important;
+  pointer-events:auto!important;
+}
+.site-header .site-dropdown-panel::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:-18px;
+  height:20px;
+  background:transparent;
+  pointer-events:auto;
+}
+.site-header .site-dropdown-panel a{
+  position:relative!important;
+  z-index:1!important;
+  pointer-events:auto!important;
+  cursor:pointer!important;
+}
+.site-header .site-dropdown-trigger{position:relative!important;z-index:2!important}
