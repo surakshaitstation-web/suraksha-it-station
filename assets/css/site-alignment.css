@@ -247,3 +247,16 @@ main{padding-top:0!important}
   display:flex;
   align-items:center;
 }
+
+
+/* Navigation dropdowns are click-to-open and stay open until an option is selected. */
+.site-header .site-dropdown>.site-dropdown-panel{display:none!important;top:100%!important;margin:0!important;padding:9px!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+.site-header .site-dropdown[open]>.site-dropdown-panel{display:grid!important}
+.site-header .site-dropdown:hover>.site-dropdown-panel{display:none!important}
+.site-header .site-dropdown[open]:hover>.site-dropdown-panel{display:grid!important}
+.site-header .site-dropdown>.site-dropdown-panel a{display:flex;align-items:center;min-height:40px;white-space:normal;line-height:1.35}
+.card{position:relative}
+.card .programme-image{position:absolute;top:0;left:0;width:100%;height:135px;max-width:none;object-fit:cover;object-position:center;display:block;border-radius:17px 17px 0 0;z-index:0}
+.card:before{display:none!important}
+.card:after{z-index:1}
+.card>.icon,.card>h3,.card>p,.card>.btn,.card>.card-dropdown{position:relative;z-index:2}
