@@ -48,6 +48,47 @@
 .academy-explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:900px;margin:0 auto}
 @media(max-width:760px){.academy-explorer-grid{grid-template-columns:1fr}}
 
+
+.academy-explorer-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:1240px!important;margin:0 auto!important;gap:22px!important}
+.academy-explorer-card{min-width:0!important}
+@media(max-width:900px){.academy-explorer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:620px){.academy-explorer-grid{grid-template-columns:1fr!important}}
+#courses .card{padding-top:178px!important}
+#courses .card>.programme-image{position:absolute!important;top:0!important;left:0!important;right:0!important;display:block!important;width:100%!important;height:160px!important;max-width:none!important;min-width:0!important;object-fit:cover!important;object-position:center!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;box-sizing:border-box!important}
+#courses .card:after{height:160px!important;pointer-events:none!important}
+#courses .card>.icon{margin-top:0!important}
+.contact{background:radial-gradient(ellipse at 8% 12%,#1d8ab0 0%,transparent 35%),radial-gradient(ellipse at 90% 85%,#6b4bd1 0%,transparent 38%),linear-gradient(125deg,#071b35 0%,#123d70 55%,#075a70 100%)!important;padding:78px 0!important}
+.contact .intro{text-align:center;max-width:850px;margin:0 auto 24px}
+.contact .intro .kicker{color:#83f0ee!important;letter-spacing:2.2px}
+.contact .intro h2{color:#fff!important;text-shadow:0 3px 18px #00152b80}
+.contact .intro p{color:#d8edff!important}
+.contact .form{max-width:900px!important;padding:30px!important;border:1px solid #ffffffa8!important;border-radius:24px!important;background:linear-gradient(145deg,#fffffffa,#e4f6fffa 55%,#eeeafffa)!important;box-shadow:0 8px 0 #35bfd0,0 24px 55px #00142c70,0 0 38px #42d5e455!important}
+.contact .fields{gap:18px!important}
+.contact .form label{color:#15365d!important;font-size:14px!important;font-weight:800!important}
+.contact .form input,.contact .form select,.contact .form textarea{border:1px solid #b9d5ee!important;border-radius:12px!important;background:linear-gradient(145deg,#fff,#f0f8ff)!important;color:#102c50!important;box-shadow:inset 0 2px 4px #173a650d,0 3px 8px #173a6510!important;min-height:48px}
+.contact .form textarea{min-height:130px;resize:vertical}
+.contact .form input:focus,.contact .form select:focus,.contact .form textarea:focus{outline:3px solid #39c5d5!important;border-color:#6655dc!important;box-shadow:0 0 0 5px #39c5d526!important}
+.contact .form .btn{background:linear-gradient(105deg,#5548e8,#2678e2 52%,#00aeb6)!important;color:#fff!important;border:1px solid #ffffff80!important;border-radius:13px!important;padding:14px 24px!important;box-shadow:0 5px 0 #2543ad,0 12px 22px #164b9b40!important;font-weight:850!important}
+.contact .form .note{color:#526783!important}
+.contact .form #status{color:#145e80!important;font-weight:700}
+#suraksha-workflow{position:relative!important;overflow:hidden!important;padding:76px 0!important;background:radial-gradient(ellipse at 0% 0%,#b9f0f6 0%,transparent 35%),radial-gradient(ellipse at 100% 100%,#d9caff 0%,transparent 38%),linear-gradient(120deg,#e0f6ff,#eeeaff 52%,#ddf8ef)!important}
+#suraksha-workflow:before{content:"";position:absolute;width:420px;height:420px;right:-180px;top:-240px;border:1px solid #ffffffb8;border-radius:50%;box-shadow:0 0 0 34px #ffffff40,0 0 0 70px #ffffff25;pointer-events:none}
+#suraksha-workflow>.wrap{position:relative;z-index:1}
+#suraksha-workflow .center .kicker{color:#5146d8!important;letter-spacing:2px;font-weight:900}
+#suraksha-workflow .center h2{color:#102c50!important;font-size:clamp(34px,4vw,48px)!important}
+#suraksha-workflow .center .lead{color:#465e7b!important}
+#suraksha-workflow .steps{gap:20px!important;perspective:1200px}
+#suraksha-workflow .step{position:relative!important;overflow:hidden!important;min-height:190px;padding:26px!important;border:1px solid #ffffffd9!important;border-left:0!important;border-radius:20px!important;background:linear-gradient(145deg,#ffffffed,#dff5ffed)!important;box-shadow:0 5px 0 #8cb8df,0 14px 28px #102b5528,0 26px 42px #102b5515!important;transition:transform .25s ease,box-shadow .25s ease!important}
+#suraksha-workflow .step:nth-child(2),#suraksha-workflow .step:nth-child(5){background:linear-gradient(145deg,#ffffffed,#eee5ffed)!important;box-shadow:0 5px 0 #a99be2,0 14px 28px #392b7028!important}
+#suraksha-workflow .step:nth-child(3),#suraksha-workflow .step:nth-child(6){background:linear-gradient(145deg,#ffffffed,#dcf8f0ed)!important;box-shadow:0 5px 0 #86cbbd,0 14px 28px #175a4a22!important}
+#suraksha-workflow .step:hover{transform:translateY(-8px)!important;box-shadow:0 8px 0 #7ca8d5,0 22px 38px #102b5538!important}
+#suraksha-workflow .step>b{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#5548e8,#08aebb)!important;color:#fff!important;font-size:16px!important;box-shadow:0 6px 14px #164b9b40!important}
+#suraksha-workflow .step h3{color:#102c50!important;margin:16px 0 8px!important}
+#suraksha-workflow .step p{color:#4a5e79!important;line-height:1.6}
+#suraksha-workflow .center .btn{background:linear-gradient(105deg,#5548e8,#2678e2 52%,#00aeb6)!important;color:#fff!important;border:1px solid #ffffff80!important;box-shadow:0 5px 0 #2543ad,0 12px 22px #164b9b35!important}
+@media(max-width:800px){#suraksha-workflow .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){#suraksha-workflow .steps{grid-template-columns:1fr!important}.contact .form{padding:20px!important}.contact .fields{grid-template-columns:1fr!important}}
+
 </style>
 <style id="academy-discovery-page-styles">
 .discovery-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 82% 15%,rgba(51,205,218,.26),transparent 28%),radial-gradient(circle at 10% 90%,rgba(131,111,255,.28),transparent 34%),linear-gradient(125deg,#071b35,#123d70 58%,#075a70);color:#fff;padding:76px 0 82px}
@@ -360,6 +401,9 @@ img{max-width:100%}
 <img class="explorer-image" src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85" alt="Professionals collaborating on career opportunities" loading="lazy">
 <div class="explorer-card-content"><span class="symbol">🧭</span><h3>Career & Opportunity Explorer</h3><p>Search jobs, internships and career opportunities by role, location and experience.</p><b>Explore opportunities ↗</b></div></a>
 
+<a class="academy-explorer-card explorer-learning" href="#courses">
+<img class="explorer-image" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85" alt="Learners using digital resources and online courses" loading="lazy">
+<div class="explorer-card-content"><span class="symbol">📚</span><h3>Courses & Learning Studio</h3><p>Explore practical programmes, learning materials, assignments and assessments.</p><b>Explore programmes ↗</b></div></a>
 </div></div></section>
 <section class="section" id="learners"><div class="wrap"><div class="intro"><div class="kicker">Who we serve</div><h2>Learning pathways for every stage</h2><p>Choose a learning pathway suited to your current goals and experience.</p></div><div class="audiences audience-showcase">
 <article class="aud aud-photo"><img src="https://www.cygnusworldschool.com/img/home/modeled_slider_2.jpg" alt="School students learning together"><div class="aud-copy"><b>School students</b><span>Classes 9–12 · Board preparation · Subject support</span><a href="/academy/admissions/">Explore school admissions <span>↗</span></a></div></article>
