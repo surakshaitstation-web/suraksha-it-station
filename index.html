@@ -197,6 +197,19 @@
 @media(max-width:600px){.ecosystem-visual{height:330px}.eco-globe{width:158px;height:158px}.globe-label strong{font-size:15px}.globe-label small{font-size:6px}.eco-node{width:90px;height:83px;border-radius:17px}.eco-node b{font-size:24px}.eco-node span{font-size:8px}.eco-node small{font-size:7px}.possibility-grid{grid-template-columns:1fr}.possibility-card:last-child{grid-column:auto}.possibility-card img{height:185px}.possibility-copy p{min-height:0}.home-commitment{padding:23px}.commitment-points{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.eco-globe,.eco-node{animation:none!important}.possibility-card{transition:none}}
 </style>
+<style id="suraksha-globe-static-label-fix">
+/* Keep the globe rotating, but lock its branding label to the viewer */
+.eco-globe{animation:globeSpinOnly 24s linear infinite!important;transform-style:preserve-3d}
+.eco-globe:before{animation:globeLongitudeSpin 18s linear infinite;transform-origin:50% 50%}
+.eco-globe:after{animation:globeLatitudeSpin 24s linear infinite;transform-origin:50% 50%}
+.globe-grid{animation-play-state:running}
+.globe-label{position:absolute!important;inset:0!important;transform:none!important;animation:none!important;z-index:8;pointer-events:none}
+.globe-label strong,.globe-label small,.globe-label .eco-star{transform:none!important;animation:none!important;display:block;backface-visibility:visible}
+@keyframes globeSpinOnly{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@keyframes globeLongitudeSpin{from{transform:rotate(0deg) scaleX(.48)}to{transform:rotate(360deg) scaleX(.48)}}
+@keyframes globeLatitudeSpin{from{transform:rotate(0deg)}to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.eco-globe,.eco-globe:before,.eco-globe:after{animation:none!important}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>AI • Technology • Creative Media • Skill Development</span><span>suraksha.itstation@gmail.com</span></div></div>
