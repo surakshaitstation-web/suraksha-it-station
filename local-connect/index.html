@@ -51,7 +51,47 @@ footer{background:#07162c;color:#b9c9df;padding:23px 0;font-size:13px}
 .site-links a.active,.site-links a[aria-current="page"]{box-shadow:0 0 10px rgba(81,70,229,.75),0 0 23px rgba(18,184,200,.68),0 0 34px rgba(81,70,229,.3),inset 0 0 9px rgba(255,255,255,.25)}
 .site-links a[href="/payments/"]{margin-left:4px;padding:8px 13px;border-radius:999px;background:#eef0ff;color:#202846;font-weight:800;border:1px solid #c9d2ff}
 @media(prefers-reduced-motion:reduce){.site-links a{transition:none}}
-</style></head>
+</style><style id="suraksha-vibrant-3d-refresh">
+/* SURAKSHA visual refresh: colourful depth, tactile cards and lively shapes */
+:root{--sx-violet:#6554e8;--sx-blue:#287be8;--sx-cyan:#12b9c7;--sx-coral:#ff806f;--sx-gold:#ffbd59;--sx-mint:#2bc6a3}
+body{background-image:radial-gradient(circle at 7% 8%,rgba(89,116,255,.08),transparent 25%),radial-gradient(circle at 94% 30%,rgba(16,190,190,.08),transparent 26%)}
+.hero{position:relative;isolation:isolate;overflow:hidden}
+.hero:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-115px;top:-170px;background:radial-gradient(circle at 35% 35%,#ffffff66,#6e8aff22 48%,transparent 70%);z-index:-1;pointer-events:none}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff26;border-radius:38px;right:9%;bottom:-125px;transform:rotate(34deg);box-shadow:0 0 0 18px #ffffff08,0 0 0 38px #ffffff06;z-index:-1;pointer-events:none}
+.card,.panel,.hero-card,.hero-note,.form-card,.trust-grid,.verification-step,.signal,.service-detail,.step,.notice,.admission-card,.job-platform,.finder-panel,.job-search-panel,.sector-folder,.library-tile,.aud,.qp-form-panel,.chart-card,.chart-wrap,.price-card,.feature-card,.result-card,.business-card,.category-card,.region-card,.how-card,.stat-card{
+ position:relative;border:1px solid rgba(255,255,255,.86);border-radius:20px;
+ box-shadow:0 7px 0 rgba(42,65,135,.12),0 18px 34px rgba(25,42,91,.13),inset 0 1px 0 rgba(255,255,255,.9);
+ transform-style:preserve-3d;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease;
+}
+.card:hover,.panel:hover,.hero-card:hover,.service-detail:hover,.step:hover,.admission-card:hover,.job-platform:hover,.sector-folder:hover,.library-tile:hover,.aud:hover,.verification-step:hover,.signal:hover{
+ transform:translateY(-6px) rotateX(1deg);box-shadow:0 10px 0 rgba(42,65,135,.13),0 25px 42px rgba(25,42,91,.19),inset 0 1px 0 #fff;border-color:#b9c9ff
+}
+.card:nth-child(6n+1),.panel:nth-child(6n+1){background-image:linear-gradient(145deg,#fff 0%,#e9f4ff 54%,#eeeaff 100%)}
+.card:nth-child(6n+2),.panel:nth-child(6n+2){background-image:linear-gradient(145deg,#fff 0%,#e6fbf7 54%,#e7edff 100%)}
+.card:nth-child(6n+3),.panel:nth-child(6n+3){background-image:linear-gradient(145deg,#fff 0%,#fff0e6 54%,#f0eaff 100%)}
+.card:nth-child(6n+4){background-image:linear-gradient(145deg,#fff 0%,#f4eaff 54%,#e5faff 100%)}
+.card:nth-child(6n+5){background-image:linear-gradient(145deg,#fff 0%,#e9f8e9 54%,#fff0df 100%)}
+.card:nth-child(6n){background-image:linear-gradient(145deg,#fff 0%,#e7f0ff 54%,#ffe9f1 100%)}
+.icon,.service-icon,.trust-icon,.section-number,.form-folder-icon,.folder-icon,.chip-icon{
+ box-shadow:inset -5px -6px 12px rgba(20,38,90,.14),inset 3px 3px 8px rgba(255,255,255,.8),0 9px 18px rgba(36,58,120,.18);
+ transform:translateZ(18px)
+}
+.btn,.button,.finder-button,.form-actions .btn,.actions .btn{
+ border:1px solid #ffffff9c!important;border-radius:13px!important;
+ background:linear-gradient(120deg,#5146e5 0%,#277ee8 48%,#10b8b9 100%)!important;
+ box-shadow:0 5px 0 #263d9a,0 12px 20px rgba(37,65,150,.28),inset 0 1px 0 #ffffffb8!important;
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease
+}
+.btn:hover,.button:hover,.finder-button:hover,.form-actions .btn:hover,.actions .btn:hover{transform:translateY(-3px);filter:saturate(1.2);box-shadow:0 8px 0 #263d9a,0 17px 26px rgba(37,65,150,.34),inset 0 1px 0 #ffffffb8!important}
+input,select,textarea{border-radius:11px!important;box-shadow:inset 0 2px 5px rgba(28,51,93,.05);transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{border-color:#6b68ed!important;box-shadow:0 0 0 4px rgba(99,91,230,.14),inset 0 2px 5px rgba(28,51,93,.04)!important;outline:0}
+.kicker,.eyebrow,.service-tag{letter-spacing:2px}
+.site-links a:not(.active):hover{transform:translateY(-2px);color:#5146e5}
+.site-links a[href="/payments/"]{box-shadow:0 3px 0 #c2cafa,0 8px 15px #5146e528}
+img{max-width:100%}
+@media(max-width:800px){.card,.panel,.hero-card,.form-card,.service-detail,.step,.admission-card,.job-platform,.aud{border-radius:17px}}
+@media(prefers-reduced-motion:reduce){.card,.panel,.hero-card,.service-detail,.step,.admission-card,.job-platform,.sector-folder,.library-tile,.aud,.verification-step,.signal,.btn,.button{transition:none!important;transform:none!important}}
+</style>\n</head>
 <body>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><a href="/academy/">Online Academy</a><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">Local Business Connect</div><h1>Find local opportunities.<br>Grow with SURAKSHA.</h1><p>Explore businesses by category and location using free Google Maps search links. Business owners can then choose to contact SURAKSHA for advertising, product launches, websites, branding, digital marketing and other business support.</p></div></section>
