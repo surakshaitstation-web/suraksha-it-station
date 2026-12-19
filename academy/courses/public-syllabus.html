@@ -41,7 +41,7 @@ const db=window.supabase.createClient('https://fdydvukyarrnrojpcyum.supabase.co'
 const $=id=>document.getElementById(id);let skills=[],econ=[],active=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const schoolBoards=['ICSE','ISC','CBSE','WBCHSE'];
-const universities=['MAKAUT','IGNOU','Barasat State University (WBSU)','Jadavpur University','University of Calcutta','The University of Burdwan','University of Kalyani','Vidyasagar University','Brainware University','Adamas University','ICFAI University (IFHE Hyderabad)','Sikkim Manipal University'];
+const universities=['MAKAUT','IGNOU','Barasat State University (WBSU)','Jadavpur University','University of Calcutta','The University of Burdwan','University of Kalyani','Vidyasagar University','Brainware University','Adamas University','ICFAI University (IFHE Hyderabad)','Sikkim Manipal University','Jamia Millia Islamia','Nagaland University','Mizoram University','NPTEL — IIT Kanpur','e-PG Pathshala — INFLIBNET'];
 const schoolLevels={ICSE:['Class IX','Class X'],ISC:['Class XI','Class XII'],CBSE:['Class IX','Class X','Class XI','Class XII'],WBCHSE:['Class XI','Class XII']};
 const universityCourses={
  'MAKAUT':['BBA — Economics'],
@@ -55,7 +55,12 @@ const universityCourses={
  'Brainware University':['BBA — Business Economics'],
  'Adamas University':['B.Sc. Economics'],
  'ICFAI University (IFHE Hyderabad)':['BA Economics'],
- 'Sikkim Manipal University':['B.Com Accounting and Finance — Economics electives']
+ 'Sikkim Manipal University':['B.Com Accounting and Finance — Economics electives'],
+ 'Jamia Millia Islamia':['BA Economics (FYUP)'],
+ 'Nagaland University':['BA Economics Major (NEP)'],
+ 'Mizoram University':['BA Economics (NEP)'],
+ 'NPTEL — IIT Kanpur':['Open course: Microeconomics: Theory and Applications','Open course: An Introduction to Microeconomics','Open course: Microfoundations of Macroeconomics'],
+ 'e-PG Pathshala — INFLIBNET':['MA Economics supplementary modules']
 };
 function fill(select,items,placeholder){select.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')}
 function setupFilters(){
@@ -127,7 +132,12 @@ function officialLink(org){
  'Brainware University':'https://www.brainwareuniversity.ac.in/degree-programmes/bachelor-of-business-administration.php',
  'Adamas University':'https://adamasuniversity.ac.in/courses/b-sc-hons-economics/',
  'ICFAI University (IFHE Hyderabad)':'https://www.ifheindia.org/icfai-school-of-social-sciences-hyderabad/isoss/ugprograms/ba-economics',
- 'Sikkim Manipal University':'https://smu.edu.in/'
+ 'Sikkim Manipal University':'https://smu.edu.in/',
+ 'Jamia Millia Islamia':'https://jmi.ac.in/upload/programme/cs_economics_fyup_BA_Hons_Research_2025december14.pdf',
+ 'Nagaland University':'https://nagalanduniversity.ac.in/file/documents/JAsGenbaJIHUwvd5oZ5Z09N94akPC3LdY455ExFs.pdf',
+ 'Mizoram University':'https://pucollege.edu.in/storage/Syllabus/NEP(UG)%20Economics.pdf',
+ 'NPTEL — IIT Kanpur':'https://nptel.ac.in/courses/110104093',
+ 'e-PG Pathshala — INFLIBNET':'https://epgp.inflibnet.ac.in/Home/ViewSubject?catid=NEp_xikgBgNtfA-sgFQAcA'
  };
  return links[org]?'<a class="source" href="'+links[org]+'" target="_blank" rel="noopener">Visit institution syllabus portal ↗</a>':'';
 }
