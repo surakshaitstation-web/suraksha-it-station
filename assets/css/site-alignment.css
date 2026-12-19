@@ -203,16 +203,16 @@ main{padding-top:0!important}
   color:#ff72b8!important;
 }
 
-/* Brand tagline in very light violet; keep the wordmark on one line. */
+/* Shared violet glow for the brand name and tagline; keep the wordmark on one line. */
 .site-header .site-brand{flex:0 0 auto;white-space:nowrap}
 .site-header .site-brand-copy{flex:0 0 auto;white-space:nowrap}
-.site-header .site-brand-copy strong{white-space:nowrap;display:block}
+.site-header .site-brand-copy strong,
 .site-header .site-brand-copy small{
-  color:#e6dcff!important;
-  white-space:nowrap;
-  font-weight:800!important;
-  text-shadow:0 0 8px rgba(210,190,255,.24)!important;
+  color:#d8c4ff!important;
+  text-shadow:0 0 5px rgba(216,196,255,.72),0 0 12px rgba(181,140,255,.48),0 0 20px rgba(181,140,255,.24)!important;
 }
+.site-header .site-brand-copy strong{white-space:nowrap;display:block;font-weight:900!important}
+.site-header .site-brand-copy small{white-space:nowrap;font-weight:800!important}
 @media(min-width:901px){
   .site-header .site-brand{min-width:max-content}
 }
