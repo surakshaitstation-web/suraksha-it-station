@@ -102,3 +102,20 @@ main{padding-top:0!important}
 }
 @media(max-width:900px){.site-header-inner{min-height:64px!important}}
 @media(max-width:600px){.site-header-inner{min-height:0!important}}
+
+/* Header typography only: SURAKSHA logo-inspired contrasting magenta. */
+.site-header .site-brand-copy strong,
+.site-header .site-brand-copy small,
+.site-header .site-links>a,
+.site-header .site-links>details>summary,
+.site-header .site-links .site-dropdown-panel a{
+  color:#f044a5!important;
+  text-shadow:0 0 10px rgba(240,68,165,.22);
+}
+.site-header .site-links>a:hover,
+.site-header .site-links>details>summary:hover,
+.site-header .site-links>a:focus-visible,
+.site-header .site-links>details>summary:focus-visible,
+.site-header .site-links .site-dropdown-panel a:hover{
+  color:#ff8ac8!important;
+}
