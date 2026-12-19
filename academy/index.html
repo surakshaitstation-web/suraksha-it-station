@@ -377,32 +377,31 @@ $('jobSearch')?.addEventListener('click',()=>{
 <script id="suraksha-dropdown-selection">
 (function(){
   document.querySelectorAll('.site-header .site-dropdown').forEach(function(menu){
-    var summary=menu.querySelector(':scope > summary');
-    if(!summary) return;
-    summary.setAttribute('aria-haspopup','true');
-    summary.setAttribute('aria-expanded',menu.hasAttribute('open')?'true':'false');
-    summary.addEventListener('click',function(event){
+    var trigger=menu.querySelector(':scope > summary');
+    if(!trigger) return;
+    trigger.setAttribute('role','button');
+    trigger.setAttribute('aria-haspopup','true');
+    trigger.setAttribute('aria-expanded',menu.hasAttribute('open')?'true':'false');
+    trigger.addEventListener('click',function(event){
       event.preventDefault();
-      var willOpen=!menu.hasAttribute('open');
-      document.querySelectorAll('.site-header .site-dropdown[open]').forEach(function(other){
-        if(other!==menu){other.removeAttribute('open');var s=other.querySelector(':scope > summary');if(s)s.setAttribute('aria-expanded','false');}
+      event.stopPropagation();
+      // Opening is persistent: pointer movement and repeat clicks do not dismiss it.
+      menu.setAttribute('open','');
+      trigger.setAttribute('aria-expanded','true');
+      document.querySelectorAll('.site-header .site-dropdown').forEach(function(other){
+        if(other!==menu){
+          other.removeAttribute('open');
+          var otherTrigger=other.querySelector(':scope > summary');
+          if(otherTrigger) otherTrigger.setAttribute('aria-expanded','false');
+        }
       });
-      if(willOpen){menu.setAttribute('open','');}else{menu.removeAttribute('open');}
-      summary.setAttribute('aria-expanded',willOpen?'true':'false');
     });
     menu.querySelectorAll('.site-dropdown-panel a').forEach(function(link){
       link.addEventListener('click',function(){
         menu.removeAttribute('open');
-        summary.setAttribute('aria-expanded','false');
+        trigger.setAttribute('aria-expanded','false');
       });
     });
-  });
-  document.addEventListener('keydown',function(event){
-    if(event.key==='Escape'){
-      document.querySelectorAll('.site-header .site-dropdown[open]').forEach(function(menu){
-        menu.removeAttribute('open');var s=menu.querySelector(':scope > summary');if(s)s.setAttribute('aria-expanded','false');
-      });
-    }
   });
 })();
 </script></body></html>
