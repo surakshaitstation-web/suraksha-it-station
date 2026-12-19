@@ -260,3 +260,15 @@ main{padding-top:0!important}
 .card:before{display:none!important}
 .card:after{z-index:1}
 .card>.icon,.card>h3,.card>p,.card>.btn,.card>.card-dropdown{position:relative;z-index:2}
+
+/* Definitive click-controlled dropdown behaviour: no hover-triggered closing/opening. */
+.site-header .site-dropdown{position:relative!important}
+.site-header .site-dropdown>.site-dropdown-panel{display:none!important;position:absolute!important;top:100%!important;left:auto!important;right:0!important;margin:0!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:12000!important}
+.site-header .site-dropdown[open]>.site-dropdown-panel{display:grid!important}
+.site-header .site-dropdown:hover>.site-dropdown-panel{display:none!important}
+.site-header .site-dropdown[open]:hover>.site-dropdown-panel{display:grid!important}
+.site-header .site-dropdown-panel a{white-space:normal!important;min-height:40px}
+@media(max-width:1050px){
+ .site-header .site-links{overflow:visible!important;overflow-x:visible!important;overflow-y:visible!important;flex-wrap:wrap!important}
+ .site-header .site-dropdown>.site-dropdown-panel{left:0!important;right:auto!important}
+}
