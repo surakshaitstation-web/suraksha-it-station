@@ -403,3 +403,17 @@ main{padding-top:0!important}
  .site-brand{margin-inline:auto!important}
  .site-links{flex:0 0 100%!important;justify-content:center!important;flex-wrap:wrap!important;overflow:visible!important}
 }
+
+/* A dropdown trigger is highlighted only while its own menu is expanded. */
+.site-header .site-dropdown-trigger[aria-expanded="true"]{
+ background:linear-gradient(110deg,#5146e5,#079baa)!important;
+ color:#fff!important;border-radius:999px!important;
+ box-shadow:0 0 15px #5146e555!important;
+}
+.site-header .site-dropdown-trigger[aria-expanded="false"]{
+ background:transparent!important;color:#e5f4ff!important;box-shadow:none!important;
+}
+.site-header .site-dropdown>summary:focus-visible,
+.site-header .site-dropdown-trigger:focus-visible{
+ outline:2px solid #6de8ee!important;outline-offset:4px!important;
+}
