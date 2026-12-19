@@ -450,3 +450,46 @@ main{padding-top:0!important}
 }
 .site-header .site-links>a:focus-visible,.site-header .site-links .site-dropdown-trigger:focus-visible{outline:2px solid #6de8ee!important;outline-offset:3px!important}
 @media(prefers-reduced-motion:reduce){.site-header .site-links>a,.site-header .site-links .site-dropdown-trigger{transition:none!important}}
+
+
+/* RESTORE THE PROMINENT ACTIVE-PAGE NAVIGATION HIGHLIGHT.
+   Keep the underline-free, consistent nav dimensions while giving the current page
+   a persistent luminous blue-violet/cyan pill (not just a hover effect). */
+.site-header .site-links>a.active,
+.site-header .site-links>a[aria-current="page"]{
+  color:#ffffff!important;
+  background:linear-gradient(112deg,#6254f4 0%,#3979e8 52%,#08aeb8 100%)!important;
+  border:1px solid rgba(190,248,255,.88)!important;
+  border-radius:999px!important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.48),
+    0 0 0 2px rgba(102,207,255,.18),
+    0 5px 16px rgba(37,94,220,.42),
+    0 0 24px rgba(42,213,235,.34)!important;
+  text-shadow:0 1px 5px rgba(8,27,75,.35)!important;
+  text-decoration:none!important;
+  text-underline-offset:0!important;
+}
+.site-header .site-links>a.active:hover,
+.site-header .site-links>a[aria-current="page"]:hover,
+.site-header .site-links>a.active:focus-visible,
+.site-header .site-links>a[aria-current="page"]:focus-visible{
+  color:#ffffff!important;
+  background:linear-gradient(112deg,#756aff 0%,#438df5 52%,#13c5ce 100%)!important;
+  border-color:#d8ffff!important;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,.58),
+    0 0 0 3px rgba(112,225,255,.22),
+    0 7px 20px rgba(37,94,220,.5),
+    0 0 30px rgba(42,213,235,.44)!important;
+  text-decoration:none!important;
+}
+/* Keep Pay Suraksha's dedicated button styling unchanged. */
+.site-header .site-links>a[href="/payments/"].active,
+.site-header .site-links>a[href="/payments/"][aria-current="page"]{
+  color:#202846!important;
+  background:linear-gradient(145deg,#ffffff,#e5edff)!important;
+  border:1px solid #d5e5ff!important;
+  box-shadow:0 5px 16px rgba(10,42,105,.25),inset 0 1px 2px #fff!important;
+  text-shadow:none!important;
+}
