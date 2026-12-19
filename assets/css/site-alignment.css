@@ -119,3 +119,40 @@ main{padding-top:0!important}
 .site-header .site-links .site-dropdown-panel a:hover{
   color:#ff72b8!important;
 }
+
+/* Lighter teal header band with stronger, bolder brand and navigation typography. */
+.site-header{
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(210,255,250,.55),transparent 36%),
+    radial-gradient(ellipse at 82% 110%,rgba(35,210,195,.28),transparent 44%),
+    linear-gradient(112deg,#8be3dc 0%,#62d1ca 38%,#43bdbb 72%,#70d9d0 100%)!important;
+  border-bottom:1px solid rgba(0,105,112,.35)!important;
+  box-shadow:0 8px 24px rgba(0,91,98,.18),inset 0 1px 0 rgba(255,255,255,.55)!important;
+}
+.site-header:before{
+  opacity:.28;
+  background:
+    repeating-linear-gradient(118deg,transparent 0 34px,rgba(255,255,255,.2) 35px,transparent 36px 72px),
+    radial-gradient(ellipse at 50% -80%,rgba(255,255,255,.55),transparent 68%);
+}
+.site-header .site-brand-copy strong,
+.site-header .site-brand-copy small,
+.site-header .site-links>a,
+.site-header .site-links>details>summary,
+.site-header .site-links .site-dropdown-panel a{
+  color:#b80068!important;
+  font-weight:800!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.22),0 0 8px rgba(184,0,104,.12)!important;
+}
+.site-header .site-brand-copy strong{font-weight:900!important;letter-spacing:.2px}
+.site-header .site-brand-copy small{font-weight:800!important;letter-spacing:2px}
+.site-header .site-links>a,.site-header .site-links>details>summary{
+  font-size:clamp(.9rem,1vw,1rem);
+}
+.site-header .site-links>a:hover,
+.site-header .site-links>details>summary:hover,
+.site-header .site-links>a:focus-visible,
+.site-header .site-links>details>summary:focus-visible,
+.site-header .site-links .site-dropdown-panel a:hover{
+  color:#87004c!important;
+}
