@@ -45,17 +45,17 @@ const universities=['MAKAUT','IGNOU','Barasat State University (WBSU)','Jadavpur
 const schoolLevels={ICSE:['Class IX','Class X'],ISC:['Class XI','Class XII'],CBSE:['Class IX','Class X','Class XI','Class XII'],WBCHSE:['Class XI','Class XII']};
 const universityCourses={
  'MAKAUT':['BBA — Economics'],
- 'IGNOU':['BA Economics (Honours)'],
+ 'IGNOU':['BA Economics (Honours)','B.Com General — Economics'],
  'Barasat State University (WBSU)':['BA Economics Major'],
  'Jadavpur University':['BA Economics'],
  'University of Calcutta':['BA Economics'],
- 'The University of Burdwan':['BA Economics'],
+ 'The University of Burdwan':['BA Economics','B.Com Accounting and Management — Economics Minor'],
  'University of Kalyani':['B.Sc. Economics Major'],
- 'Vidyasagar University':['BA Economics'],
+ 'Vidyasagar University':['BA Economics','B.Com Honours — Economics Generic Electives'],
  'Brainware University':['BBA — Business Economics'],
  'Adamas University':['B.Sc. Economics'],
  'ICFAI University (IFHE Hyderabad)':['BA Economics'],
- 'Sikkim Manipal University':['No standalone Economics syllabus verified']
+ 'Sikkim Manipal University':['B.Com Accounting and Finance — Economics electives']
 };
 function fill(select,items,placeholder){select.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')}
 function setupFilters(){
