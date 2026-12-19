@@ -40,22 +40,22 @@ select,button{font:inherit;border-radius:11px;padding:12px 14px;border:1px solid
 const db=window.supabase.createClient('https://fdydvukyarrnrojpcyum.supabase.co','sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8');
 const $=id=>document.getElementById(id);let skills=[],econ=[],active=[];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const schoolBoards=['ICSE','CBSE','WBCHSE'];
-const universities=['MAKAUT','IGNOU','Barasat State University','Jadavpur University','University of Calcutta','The University of Burdwan','University of Kalyani','Vidyasagar University','Brainware University','Adamas University','ICFAI University','Sikkim Manipal University'];
-const schoolLevels={ICSE:['Class IX','Class X'],CBSE:['Class XI','Class XII'],WBCHSE:['Class XI','Class XII']};
+const schoolBoards=['ICSE','ISC','CBSE','WBCHSE'];
+const universities=['MAKAUT','IGNOU','Barasat State University (WBSU)','Jadavpur University','University of Calcutta','The University of Burdwan','University of Kalyani','Vidyasagar University','Brainware University','Adamas University','ICFAI University (IFHE Hyderabad)','Sikkim Manipal University'];
+const schoolLevels={ICSE:['Class IX','Class X'],ISC:['Class XI','Class XII'],CBSE:['Class IX','Class X','Class XI','Class XII'],WBCHSE:['Class XI','Class XII']};
 const universityCourses={
- 'MAKAUT':['BBA — Economics','B.Tech — Economics-related papers (where prescribed)'],
- 'IGNOU':['BA Economics','BA Economics (Honours)'],
- 'Barasat State University':['BA Economics','B.Com — Economics papers (where prescribed)'],
+ 'MAKAUT':['BBA — Economics'],
+ 'IGNOU':['BA Economics (Honours)'],
+ 'Barasat State University (WBSU)':['BA Economics Major'],
  'Jadavpur University':['BA Economics'],
- 'University of Calcutta':['BA Economics','B.Com — Business Economics / allied papers'],
- 'The University of Burdwan':['BA Economics','B.Sc. Economics'],
- 'University of Kalyani':['BA Economics','B.Sc. Economics'],
- 'Vidyasagar University':['BA Economics','B.Sc. Economics'],
+ 'University of Calcutta':['BA Economics'],
+ 'The University of Burdwan':['BA Economics'],
+ 'University of Kalyani':['B.Sc. Economics Major'],
+ 'Vidyasagar University':['BA Economics'],
  'Brainware University':['BBA — Business Economics'],
  'Adamas University':['B.Sc. Economics'],
- 'ICFAI University':['BA Economics','BBA — Economics papers (where prescribed)'],
- 'Sikkim Manipal University':['BA Economics (verify current programme)']
+ 'ICFAI University (IFHE Hyderabad)':['BA Economics'],
+ 'Sikkim Manipal University':['No standalone Economics syllabus verified']
 };
 function fill(select,items,placeholder){select.innerHTML='<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('')}
 function setupFilters(){
@@ -78,7 +78,7 @@ function setupFilters(){
 }
 function matchLevel(row,selected){
  if(!selected)return true;
- if($('pathway').value==='school')return row.level===selected;
+ if($('pathway').value==='school')return row.level===selected && (row.course||'').toLowerCase().includes('economics');
  return row.course===selected || row.course?.toLowerCase().includes(selected.split(' — ')[0].toLowerCase());
 }
 function filteredRows(){
@@ -115,17 +115,18 @@ function officialLink(org){
  'ICSE':'https://cisce.org/publications/',
  'CBSE':'https://cbseacademic.nic.in/curriculum_2026.html',
  'WBCHSE':'https://wbchse.wb.gov.in/',
+ 'ISC':'https://cisce.org/publications/',
  'MAKAUT':'https://www.makautwb.ac.in/page.php?id=195',
  'IGNOU':'https://www.ignou.ac.in/schools/programme/BAECH',
- 'Barasat State University':'https://wbsu.ac.in/',
+ 'Barasat State University (WBSU)':'https://wbsu.ac.in/web/department/economics/',
  'Jadavpur University':'https://jadavpuruniversity.in/',
  'University of Calcutta':'https://www.caluniv.ac.in/ccf-ug/syllabus.html',
- 'The University of Burdwan':'https://www.buruniv.ac.in/mobileDemo/Template.php?crscode=BABSCECON&menu=CRS&submenu=UG',
- 'University of Kalyani':'https://klyuniv.ac.in/affiliated-colleges/ug-cbcs/',
- 'Vidyasagar University':'https://www.vidyasagar.ac.in/Downloads/?file=%2FUG_Syllabus%2Feconomics.pdf',
+ 'The University of Burdwan':'https://sxcb.edu.in/uploads/files/Syllabus_economics_NEP2023-2024.pdf',
+ 'University of Kalyani':'https://klyuniv.ac.in/wp-content/uploads/2025/08/Proposed-UG-Syllabus_Economics-edited-9-June-2025-2-3.pdf',
+ 'Vidyasagar University':'https://download.vidyasagar.ac.in/OpenLink.aspx?LINKID=537',
  'Brainware University':'https://www.brainwareuniversity.ac.in/degree-programmes/bachelor-of-business-administration.php',
  'Adamas University':'https://adamasuniversity.ac.in/courses/b-sc-hons-economics/',
- 'ICFAI University':'https://www.ifheindia.org/icfai-school-of-social-sciences-hyderabad/isoss/ugprograms/ba-economics',
+ 'ICFAI University (IFHE Hyderabad)':'https://www.ifheindia.org/icfai-school-of-social-sciences-hyderabad/isoss/ugprograms/ba-economics',
  'Sikkim Manipal University':'https://smu.edu.in/'
  };
  return links[org]?'<a class="source" href="'+links[org]+'" target="_blank" rel="noopener">Visit institution syllabus portal ↗</a>':'';
