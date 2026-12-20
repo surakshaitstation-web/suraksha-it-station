@@ -59,6 +59,30 @@ navStyle.textContent=`
 `;
 document.head.appendChild(navStyle);
 const navPath=location.pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';
+/* Ensure the shared mobile menu control exists on every Academy subpage. */
+(()=>{
+ const header=document.querySelector('.site-header');
+ const inner=header?.querySelector('.site-header-inner');
+ const nav=header?.querySelector('nav.site-links');
+ if(!header||!inner||!nav||header.querySelector('.site-mobile-toggle'))return;
+ const toggle=document.createElement('button');
+ toggle.type='button';toggle.className='site-mobile-toggle';
+ toggle.setAttribute('aria-label','Open navigation menu');toggle.setAttribute('aria-expanded','false');
+ toggle.innerHTML='<span></span><span></span><span></span>';
+ inner.appendChild(toggle);
+ const close=()=>{nav.classList.remove('is-mobile-open');document.body.classList.remove('site-mobile-menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Open navigation menu');};
+ toggle.addEventListener('click',()=>{
+   const open=!nav.classList.contains('is-mobile-open');
+   nav.classList.toggle('is-mobile-open',open);
+   document.body.classList.toggle('site-mobile-menu-open',open);
+   toggle.setAttribute('aria-expanded',String(open));
+   toggle.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+   toggle.title=open?'Close menu':'Open menu';
+ });
+ nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('click',e=>{if(!header.contains(e.target))close()});
+})();
 document.querySelectorAll('.site-header .site-links>a').forEach(a=>{try{const target=new URL(a.href,location.origin).pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';if(target===navPath){a.classList.add('active');a.setAttribute('aria-current','page')}}catch(_){}});
 document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{
   const summary=menu.querySelector(':scope > summary');
