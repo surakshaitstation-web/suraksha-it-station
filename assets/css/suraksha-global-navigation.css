@@ -230,3 +230,12 @@
  .purpose-orbit-section .purpose-orb:nth-child(3){grid-column:1/-1!important;justify-self:center!important}
 }
 @media(max-width:380px){.journey-section .journey-card{width:min(100%,142px)!important;max-width:142px!important}.journey-section .journey-card p{font-size:6.5px!important}.journey-section .journey-service-launch{font-size:4.8px!important}}
+
+/* Keep the desktop workflow hub in the breathing space between the two globe rows. */
+@media(min-width:761px){
+ .journey-section .journey-flow{row-gap:62px!important;column-gap:28px!important}
+ .journey-section .journey-card{width:min(100%,230px)!important;max-width:230px!important}
+ .journey-section .journey-orb{width:66px!important;height:66px!important;z-index:3!important}
+ .journey-section .journey-orb:after{inset:-5px!important;border-width:2px!important}
+ .journey-section .orb-label{font-size:8px!important;letter-spacing:.5px!important}
+}
