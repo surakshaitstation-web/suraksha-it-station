@@ -477,7 +477,9 @@
 <script id="suraksha-home-touch-cards">(()=>{document.querySelectorAll('.service-3d').forEach(card=>{card.addEventListener('click',e=>{if(e.target.closest('a'))return;document.querySelectorAll('.service-3d').forEach(c=>c.classList.remove('is-active'));card.classList.add('is-active');});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.classList.toggle('is-active');}});});})();</script>
 
 
-\n\n<script id="suraksha-home-active-nav">
+
+
+<script id="suraksha-home-active-nav">
 (()=>{const path=location.pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';document.querySelectorAll('.site-links>a').forEach(a=>{try{const target=new URL(a.href,location.origin).pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';if(target===path){a.classList.add('active');a.setAttribute('aria-current','page')}}catch(_){}})})();
 </script>
 <script id="suraksha-global-menu-keyboard">
