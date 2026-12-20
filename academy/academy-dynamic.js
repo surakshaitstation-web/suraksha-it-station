@@ -52,7 +52,7 @@ navStyle.textContent=`
 @media(max-height:650px){.site-header .site-dropdown-panel{max-height:calc(100vh - 125px)!important;overflow-y:auto!important}}
 @media(max-width:980px){.site-header .site-dropdown-panel{min-width:min(310px,88vw)!important;max-width:92vw!important}}
 .site-header .site-dropdown summary,.site-header .site-dropdown-trigger{cursor:pointer!important;min-height:38px!important}
-.site-header .site-dropdown[open]>.site-dropdown-panel{display:grid!important}
+.site-header .site-dropdown[open]>.site-dropdown-panel,.site-header .site-dropdown.is-open>.site-dropdown-panel{display:grid!important}
 .site-header .site-dropdown-panel::-webkit-scrollbar{width:7px}
 .site-header .site-dropdown-panel::-webkit-scrollbar-thumb{background:linear-gradient(#5146e5,#12b8c8);border-radius:10px}
 @media(max-width:980px){.site-header .site-dropdown-panel{left:0!important;right:auto!important;max-width:min(92vw,360px)!important}}
