@@ -50,4 +50,4 @@ function answer(q){
 document.getElementById('ask').addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;add(q,'user');add(answer(q),'bot');input.value='';input.focus();});
 document.querySelectorAll('.prompt').forEach(b=>b.addEventListener('click',()=>{input.value=b.textContent;document.getElementById('ask').requestSubmit();}));
 </script>
-\n</body></html>
+</body></html>
