@@ -103,7 +103,8 @@ async function load(){
  if(a.error||b.error){$('syllabus').textContent='The public syllabus is temporarily unavailable. Please try again later.';return}
  skills=a.data||[];econ=b.data||[];render();
  if(!c.error) renderPaperArchives(c.data||[]);
- if(!d.error) renderOriginalQuestions(d.data||[]);\n if(!e.error) renderOpenLearningResources(e.data||[]);
+ if(!d.error) renderOriginalQuestions(d.data||[]);
+ if(!e.error) renderOpenLearningResources(e.data||[]);
 }
 function render(){
  const list=filteredRows();
