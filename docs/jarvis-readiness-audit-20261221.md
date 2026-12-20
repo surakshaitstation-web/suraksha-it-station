@@ -107,6 +107,21 @@ The previous statement that the task status constraint did not permit `running` 
 5. Verify Market Watch and NIFTY data sources, timestamps, disclosures and fallbacks.
 6. Run accessibility, SEO, performance, mobile and security regression checks across every public and private route.
 
+## Payment and AdReach readiness notes
+
+A code-only review of the Cashfree flow found:
+
+- Cashfree client secrets are read from Cloudflare environment bindings, not browser code.
+- The webhook verifies the HMAC signature and acknowledges the event. The customer return page separately queries Cashfree's order API before displaying a successful status.
+- The public order-creation endpoint accepts the amount supplied by the browser (bounded to ₹1–₹1,00,000) and does not verify it against a server-side quotation, invoice or subscription record.
+- The payment page tells customers to match the amount against an agreed quotation/invoice, but that is a user declaration rather than an enforceable server-side check.
+- The API currently uses a fresh idempotency key and a fresh order ID per request. Duplicate submissions can therefore create multiple payment orders if the client retries or a user double-submits.
+- Cloudflare Cashfree secret presence and the selected environment were not inspected, and no payment was initiated.
+
+**Production gate:** Keep live payments disabled until order creation is tied to a server-side invoice/quote record with an authoritative amount, currency, customer and status; add idempotency/replay protection; confirm refund/cancellation handling; and complete sandbox end-to-end tests. Do not change `CASHFREE_ENV` to production without a separate explicit approval and merchant readiness confirmation.
+
+The AdReach SQL includes role-gated moderation and trial-submission guards. The advisor's multiple-permissive-policy warnings include AdReach tables; these policies should be tested for the intended owner/admin OR semantics before consolidation. No AdReach policy or campaign data was changed.
+
 ## Change boundary
 
 This audit and its code corrections are prepared on a feature branch for review. No production database, Cloudflare secret, billing, payment, external communication, employee activation or public campaign was changed. Production merge/deployment remains a separate review gate.
