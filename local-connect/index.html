@@ -115,6 +115,33 @@ img{max-width:100%}
 }
 </style>
 <link rel="stylesheet" href="/assets/css/suraksha-global-navigation.css?v=7">
+
+<style id="suraksha-mobile-how-we-work-readability">
+@media(max-width:760px){
+ #suraksha-workflow .steps .step,
+ #suraksha-workflow .step{
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  opacity:1!important;
+  transform:none!important;
+  perspective:none!important;
+  text-shadow:none!important;
+  color:#17233f!important;
+  background:#ffffff!important;
+  border:1px solid #cbd5e5!important;
+  box-shadow:0 3px 10px rgba(18,32,66,.10)!important;
+  -webkit-font-smoothing:antialiased!important;
+  text-rendering:optimizeLegibility!important;
+ }
+ #suraksha-workflow .step h3{color:#111d3b!important;font-size:16px!important;line-height:1.35!important}
+ #suraksha-workflow .step p{color:#263653!important;font-size:14.5px!important;line-height:1.6!important;opacity:1!important}
+ #suraksha-workflow .step b{color:#4035c5!important;font-size:15px!important}
+}
+@media(max-width:650px){
+ #suraksha-workflow .steps{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+}
+</style>
 </head>
 <body>
 <div class="top site-global-topbar"><div class="wrap"><span>AI • Technology • Creative Media • Skill Development</span><a href="mailto:suraksha.itstation@gmail.com">suraksha.itstation@gmail.com</a></div></div>
@@ -174,7 +201,8 @@ document.getElementById('search-form').addEventListener('submit',function(event)
  const map=document.getElementById('map-frame');map.src='https://www.google.com/maps?q='+encodeURIComponent(query)+'&output=embed';window.open(url,'_blank','noopener,noreferrer');
 });
 </script>
-<script id="suraksha-active-nav-script">(()=>{const norm=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';const path=norm(location.pathname);document.querySelectorAll('.site-links a').forEach(a=>{const target=norm(new URL(a.href,location.origin).pathname);if(target===path){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>\n<script id="suraksha-global-menu-keyboard">
+<script id="suraksha-active-nav-script">(()=>{const norm=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';const path=norm(location.pathname);document.querySelectorAll('.site-links a').forEach(a=>{const target=norm(new URL(a.href,location.origin).pathname);if(target===path){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>
+<script id="suraksha-global-menu-keyboard">
 (()=>{if(window.__surakshaMenuEscapeBound)return;window.__surakshaMenuEscapeBound=true;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{menu.removeAttribute('open');menu.classList.remove('is-open');const trigger=menu.querySelector(':scope > summary,:scope > .site-dropdown-trigger');if(trigger)trigger.setAttribute('aria-expanded','false');const panel=menu.querySelector(':scope > .site-dropdown-panel');if(panel)panel.style.display='none'});});})();
 </script>
 <script src="/assets/js/suraksha-global-navigation.js?v=1" defer></script>
