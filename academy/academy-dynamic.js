@@ -21,11 +21,15 @@ const top=document.createElement('button');top.id='suraksha-top-button';top.type
 /* Prominent previous-page navigation across Academy pages */
 const back=document.createElement('button');
 back.id='suraksha-back-button';back.type='button';back.setAttribute('aria-label','Go back to the previous page');back.innerHTML='<span aria-hidden="true">←</span><span>BACK</span>';
+back.setAttribute('aria-label','Back to Online Academy');
+back.title='Back to Online Academy';
+back.innerHTML='<span aria-hidden="true">←</span><span>BACK TO ACADEMY</span>';
 back.addEventListener('click',()=>{
-  let previous='';
-  try{if(document.referrer){const ref=new URL(document.referrer);if(ref.origin===location.origin&&ref.pathname!==location.pathname)previous=ref.href}}catch(_){}
-  if(previous&&history.length>1){history.back();return}
-  location.href=location.pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')==='/academy'?'/' : '/academy/';
+  const path=location.pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';
+  if(path==='/academy'){location.href='/';return;}
+  if(path.startsWith('/academy/')){location.href='/academy/';return;}
+  if(history.length>1){history.back();return;}
+  location.href='/academy/';
 });
 document.body.appendChild(back);
 const backStyle=document.createElement('style');
@@ -38,6 +42,29 @@ backStyle.textContent=`
 @media(prefers-reduced-motion:reduce){#suraksha-back-button{transition:none}}
 `;
 document.head.appendChild(backStyle);
+const navStyle=document.createElement('style');
+navStyle.textContent=`
+.site-header .site-dropdown{position:relative!important;z-index:1200!important}
+.site-header .site-dropdown-panel{top:calc(100% + 3px)!important;max-height:min(70vh,560px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;z-index:2147483000!important;min-width:250px!important}
+.site-header .site-dropdown-panel a{white-space:normal!important;line-height:1.4!important;padding:11px 13px!important}
+.site-header .site-dropdown summary,.site-header .site-dropdown-trigger{cursor:pointer!important;min-height:38px!important}
+.site-header .site-dropdown[open]>.site-dropdown-panel{display:grid!important}
+.site-header .site-dropdown-panel::-webkit-scrollbar{width:7px}
+.site-header .site-dropdown-panel::-webkit-scrollbar-thumb{background:linear-gradient(#5146e5,#12b8c8);border-radius:10px}
+@media(max-width:980px){.site-header .site-dropdown-panel{left:0!important;right:auto!important;max-width:min(92vw,360px)!important}}
+`;
+document.head.appendChild(navStyle);
+const navPath=location.pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';
+document.querySelectorAll('.site-header .site-links>a').forEach(a=>{try{const target=new URL(a.href,location.origin).pathname.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';if(target===navPath){a.classList.add('active');a.setAttribute('aria-current','page')}}catch(_){}});
+document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{
+  const summary=menu.querySelector(':scope > summary');
+  const trigger=menu.querySelector(':scope > .site-dropdown-trigger');
+  const panel=menu.querySelector(':scope > .site-dropdown-panel');
+  if(trigger&&!trigger.dataset.surakshaBound){trigger.dataset.surakshaBound='1';trigger.addEventListener('click',e=>{e.preventDefault();const open=menu.classList.toggle('is-open');trigger.setAttribute('aria-expanded',String(open));if(panel)panel.style.display=open?'grid':'none'})}
+  if(summary){summary.setAttribute('aria-haspopup','true');summary.addEventListener('click',()=>{document.querySelectorAll('.site-header .site-dropdown').forEach(other=>{if(other!==menu){other.removeAttribute('open');other.classList.remove('is-open');const b=other.querySelector(':scope > .site-dropdown-trigger');if(b){b.setAttribute('aria-expanded','false');const p=other.querySelector(':scope > .site-dropdown-panel');if(p)p.style.display=''}}})})}
+});
+document.addEventListener('click',e=>{if(e.target.closest('.site-header .site-dropdown'))return;document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{menu.removeAttribute('open');menu.classList.remove('is-open');const b=menu.querySelector(':scope > .site-dropdown-trigger');if(b){b.setAttribute('aria-expanded','false');const p=menu.querySelector(':scope > .site-dropdown-panel');if(p)p.style.display=''}})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{menu.removeAttribute('open');menu.classList.remove('is-open');const b=menu.querySelector(':scope > .site-dropdown-trigger');if(b){b.setAttribute('aria-expanded','false');const p=menu.querySelector(':scope > .site-dropdown-panel');if(p)p.style.display=''}})});
 
 /* Academy-wide high-visibility controls: links, buttons and search fields */
 const controlsStyle=document.createElement('style');
@@ -52,6 +79,28 @@ body input[type="search"]::placeholder,body input[id*="search" i]::placeholder,b
 body input[type="search"]:focus,body input[id*="search" i]:focus,body input[name*="search" i]:focus,body .search input:focus,body .search-box input:focus,body [class*="search"] input:focus{border-color:#7c3aed!important;box-shadow:0 0 0 4px rgba(124,58,237,.16),0 8px 22px rgba(37,99,235,.16)!important}
 `;
 document.head.appendChild(controlsStyle);
+
+
+const visualStyle=document.createElement('style');
+visualStyle.textContent=`
+/* SURAKSHA Academy unified vibrant box language */
+body .card,body .course,body .learn-card,body .sector-folder,body .library-tile,body .step,body .panel,body .resource-card,body .feature-card,body .info-card,body .unit-card,body .media-card{
+ position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(255,255,255,.96)!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#fff 0%,#f0efff 100%)!important;
+ box-shadow:inset 0 1px 2px #fff,0 5px 0 #c9c5ed,0 14px 30px rgba(31,35,95,.13)!important;
+ transition:transform .25s ease,box-shadow .25s ease,filter .25s ease!important
+}
+body .card:nth-child(3n+2),body .course:nth-child(3n+2),body .learn-card:nth-child(3n+2),body .sector-folder:nth-child(3n+2),body .library-tile:nth-child(3n+2),body .step:nth-child(3n+2),body .panel:nth-child(3n+2),body .resource-card:nth-child(3n+2),body .feature-card:nth-child(3n+2),body .info-card:nth-child(3n+2),body .unit-card:nth-child(3n+2),body .media-card:nth-child(3n+2){background:linear-gradient(145deg,#fff 0%,#e8fbff 100%)!important;box-shadow:inset 0 1px 2px #fff,0 5px 0 #b9e6ed,0 14px 30px rgba(15,74,101,.12)!important}
+body .card:nth-child(3n),body .course:nth-child(3n),body .learn-card:nth-child(3n),body .sector-folder:nth-child(3n),body .library-tile:nth-child(3n),body .step:nth-child(3n),body .panel:nth-child(3n),body .resource-card:nth-child(3n),body .feature-card:nth-child(3n),body .info-card:nth-child(3n),body .unit-card:nth-child(3n),body .media-card:nth-child(3n){background:linear-gradient(145deg,#fff 0%,#fff0eb 100%)!important;box-shadow:inset 0 1px 2px #fff,0 5px 0 #f0c9c0,0 14px 30px rgba(101,48,67,.12)!important}
+body .card:before,body .course:before,body .learn-card:before,body .sector-folder:before,body .library-tile:before,body .step:before,body .panel:before,body .resource-card:before,body .feature-card:before,body .info-card:before,body .unit-card:before,body .media-card:before{content:"";position:absolute;z-index:2;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#5146e5,#12b8c8,#ff7b68,#f7bd52);pointer-events:none}
+body .card:nth-child(3n+2):before,body .course:nth-child(3n+2):before,body .learn-card:nth-child(3n+2):before,body .sector-folder:nth-child(3n+2):before,body .library-tile:nth-child(3n+2):before,body .step:nth-child(3n+2):before{background:linear-gradient(90deg,#12b8c8,#3979e8,#8b6df0)}
+body .card:nth-child(3n):before,body .course:nth-child(3n):before,body .learn-card:nth-child(3n):before,body .sector-folder:nth-child(3n):before,body .library-tile:nth-child(3n):before,body .step:nth-child(3n):before{background:linear-gradient(90deg,#ff7b68,#f7bd52,#b45bc2)}
+body .card:hover,body .course:hover,body .learn-card:hover,body .sector-folder:hover,body .library-tile:hover,body .step:hover,body .panel:hover,body .resource-card:hover,body .feature-card:hover,body .info-card:hover,body .unit-card:hover,body .media-card:hover{transform:translateY(-6px);filter:saturate(1.07);box-shadow:inset 0 1px 2px #fff,0 8px 0 #bcb8e7,0 22px 38px rgba(31,35,95,.19)!important}
+body .card h2,body .card h3,body .course h2,body .course h3,body .learn-card h2,body .learn-card h3,body .sector-folder strong{color:#102b50}
+body .card p,body .course p,body .learn-card p,body .step p{color:#4b607c}
+@media(prefers-reduced-motion:reduce){body .card,body .course,body .learn-card,body .sector-folder,body .library-tile,body .step,body .panel,body .resource-card,body .feature-card,body .info-card,body .unit-card,body .media-card{transition:none!important}}
+`;
+document.head.appendChild(visualStyle);
 
 const progress=document.getElementById('suraksha-reading-progress');let ticking=false;
 function updateScroll(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?Math.min(100,window.scrollY/max*100):0)+'%';top.classList.toggle('is-visible',window.scrollY>420);ticking=false}
