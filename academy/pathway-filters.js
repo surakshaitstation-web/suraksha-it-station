@@ -2,11 +2,11 @@
 (()=>{'use strict';
 const cfg={
  economics:{course:'Economics',subject:'Economics'},
- english:{course:'English & Communication',subject:'English & Communication'},
+ english:{course:'English & Communication',subject:'English Communication'},
  'soft-skills':{course:'Soft Skills',subject:'Soft Skills'},
  'life-skills':{course:'Life Skills',subject:'Life Skills'},
- notes:{course:'Notes & Assignments',subject:'Notes & Assignments'},
- assessment:{course:'Tests & Assessment',subject:'Tests & Assessment'}
+ notes:{course:'Notes & Assignments',subject:'Study Skills'},
+ assessment:{course:'Tests & Assessment',subject:'Assessment'}
 };
 const key='sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8',url='https://fdydvukyarrnrojpcyum.supabase.co';
 const pathway=document.body.dataset.pathway,meta=cfg[pathway];if(!meta)return;
