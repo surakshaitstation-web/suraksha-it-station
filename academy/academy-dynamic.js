@@ -45,8 +45,11 @@ document.head.appendChild(backStyle);
 const navStyle=document.createElement('style');
 navStyle.textContent=`
 .site-header .site-dropdown{position:relative!important;z-index:1200!important}
-.site-header .site-dropdown-panel{top:calc(100% + 3px)!important;max-height:min(70vh,560px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin!important;z-index:2147483000!important;min-width:250px!important}
-.site-header .site-dropdown-panel a{white-space:normal!important;line-height:1.4!important;padding:11px 13px!important}
+.site-header .site-dropdown-panel{top:calc(100% + 3px)!important;max-height:none!important;height:auto!important;overflow:visible!important;overflow-y:visible!important;overscroll-behavior:auto!important;z-index:2147483000!important;min-width:310px!important;max-width:min(390px,92vw)!important;padding:10px!important;gap:2px!important;box-sizing:border-box!important}
+.site-header .site-dropdown-panel a{display:block!important;white-space:normal!important;line-height:1.32!important;padding:9px 12px!important;font-size:14px!important;border-radius:8px!important}
+.site-header .site-dropdown-panel a:hover{background:rgba(35,116,210,.12)!important}
+@media(max-height:650px){.site-header .site-dropdown-panel{max-height:calc(100vh - 125px)!important;overflow-y:auto!important}}
+@media(max-width:980px){.site-header .site-dropdown-panel{min-width:min(310px,88vw)!important;max-width:92vw!important}}
 .site-header .site-dropdown summary,.site-header .site-dropdown-trigger{cursor:pointer!important;min-height:38px!important}
 .site-header .site-dropdown[open]>.site-dropdown-panel{display:grid!important}
 .site-header .site-dropdown-panel::-webkit-scrollbar{width:7px}
