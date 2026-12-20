@@ -35,8 +35,12 @@ async function init(){
  ]);
  if(tasks.error||agents.error){$("notice").textContent="Could not load task or employee records.";return;}
  $("parent").innerHTML=tasks.data.map(t=>'<option value="'+t.id+'">'+escapeHtml(t.title)+' · '+escapeHtml(t.status)+'</option>').join("");
- $("agent").innerHTML=agents.data.map(a=>'<option value="'+a.id+'">'+escapeHtml(a.name)+' · '+escapeHtml(a.status)+'</option>').join("");
- $("form").classList.remove("hidden");$("notice").textContent="Authenticated · "+membership.role+" · "+tasks.data.length+" parent tasks loaded.";
+ const activeAgents=agents.data.filter(a=>a.status==="active");
+ $("agent").innerHTML=activeAgents.length?activeAgents.map(a=>'<option value="'+a.id+'">'+escapeHtml(a.name)+'</option>').join(""):'<option value="">No active AI employees available</option>';
+ $("agent").disabled=activeAgents.length===0;
+ $("submit").disabled=activeAgents.length===0;
+ $("form").classList.remove("hidden");
+ $("notice").textContent=activeAgents.length?"Authenticated · "+membership.role+" · "+tasks.data.length+" parent tasks · "+activeAgents.length+" active AI employees available.":"Authenticated · "+membership.role+" · No AI employees are active yet. Delegation stays disabled until a founder activates an employee after verifying its provider and worker configuration.";
 }
 function escapeHtml(v){return String(v||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 $("login").onclick=async()=>{const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error)$("notice").textContent=error.message;else init();};
