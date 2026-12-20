@@ -405,6 +405,15 @@
  .site-header nav.site-links>.site-dropdown.academy-dropdown>.site-dropdown-panel{width:min(340px,calc(100vw - 28px))!important;min-width:0!important}
 }
 </style>
+<style id="suraksha-mobile-nav-overflow-fix">
+@media(max-width:800px){
+  .nav{min-width:0!important;width:100%!important}
+  .nav>nav,.nav>.site-links{
+    left:0!important;right:0!important;width:100%!important;max-width:100vw!important;
+    min-width:0!important;box-sizing:border-box!important;overflow-x:hidden!important
+  }
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>AI • Technology • Creative Media • Skill Development</span><span>suraksha.itstation@gmail.com</span></div></div>
