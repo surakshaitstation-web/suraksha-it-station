@@ -354,6 +354,62 @@ main>.section:nth-child(2) p strong{color:#fff}
 }
 </style>
 <link rel="stylesheet" href="/assets/css/suraksha-global-navigation.css?v=7">
+
+<style id="suraksha-about-visual-polish-v3">
+/* Desktop: use the full canvas for three balanced, legible principle globes. */
+@media (min-width: 851px){
+ .purpose-orbit-section{padding:64px 0 42px!important}
+ .purpose-orbit-intro{max-width:900px!important;margin-bottom:38px!important}
+ .purpose-orbit-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto!important;max-width:1120px!important;width:100%!important;margin:0 auto!important;gap:28px!important;align-items:center!important;justify-items:center!important;padding:14px 8px 22px!important}
+ .purpose-orbit-grid:before{left:12%!important;right:12%!important;top:50%!important;bottom:auto!important;height:5px!important;width:auto!important;border:0!important;border-radius:20px!important;background:linear-gradient(90deg,#ee559b,#8060e9,#08aaa5)!important;box-shadow:0 0 18px #8060e966!important}
+ .purpose-orbit-section .purpose-orb,.purpose-orbit-section .purpose-orb:nth-child(3){grid-column:auto!important;justify-self:center!important;width:min(100%,292px)!important;max-width:292px!important;min-width:0!important;aspect-ratio:1!important;height:auto!important;padding:30px 26px!important;overflow:visible!important}
+ .purpose-orbit-section .purpose-orb p{font-size:12px!important;line-height:1.45!important;max-width:230px!important}
+ .purpose-orb-kicker{font-size:9px!important}
+ .purpose-orb h2{font-size:23px!important}
+ .purpose-stage-links{gap:6px!important;justify-content:center!important;max-width:240px!important}
+ .purpose-stage-links button{font-size:9px!important;line-height:1.15!important;padding:7px 9px!important;white-space:nowrap!important}
+ .purpose-orbit-bridge{max-width:940px!important;margin:12px auto 0!important}
+}
+/* The workflow is a polished six-step route, not circular cards that crop their actions. */
+@media (min-width: 851px){
+ .journey-section{overflow:visible!important;padding:70px 0 76px!important}
+ .journey-flow{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:auto auto!important;gap:74px 34px!important;padding:22px 18px 26px!important;align-items:stretch!important}
+ .journey-flow:before{inset:4% 1%!important;border:2px dashed #b69ae9!important;border-radius:34px!important;opacity:.72!important}
+ .journey-card,.journey-section .journey-card{width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;aspect-ratio:auto!important;display:flex!important;flex-direction:column!important;justify-self:stretch!important;overflow:visible!important;border-radius:22px!important;transform:none;transition:transform .24s ease,box-shadow .24s ease!important;box-shadow:0 12px 0 #d9d5f3,0 22px 38px #28214a20!important}
+ .journey-card:hover{transform:translateY(-7px)!important;box-shadow:0 15px 0 #c8c2ed,0 30px 48px #28214a2d!important}
+ .journey-card img{display:block!important;width:100%!important;height:158px!important;min-height:158px!important;object-fit:cover!important;border-radius:21px 21px 0 0!important}
+ .journey-card-content{display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;height:auto!important;min-height:220px!important;padding:15px 18px 20px!important;border-radius:0 0 21px 21px!important;overflow:visible!important}
+ .journey-top{margin:-38px 0 4px!important}
+ .journey-number{width:48px!important;height:48px!important;min-width:48px!important;border-radius:16px!important;font-size:15px!important}
+ .journey-card h3{font-size:17px!important;line-height:1.25!important;margin:9px 0 7px!important}
+ .journey-card p{font-size:13px!important;line-height:1.55!important;flex:1 1 auto!important}
+ .journey-tag{align-self:flex-start!important;font-size:9px!important;line-height:1.3!important;white-space:normal!important;margin-top:12px!important;padding:6px 9px!important}
+ .journey-service-launch{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:46px!important;height:auto!important;margin:14px 0 0!important;padding:11px 13px!important;border-radius:12px!important;white-space:normal!important;overflow:visible!important;text-align:center!important;line-height:1.25!important;font-size:11px!important;font-weight:900!important;letter-spacing:.25px!important;overflow-wrap:anywhere!important;box-sizing:border-box!important;transform:none!important;box-shadow:0 4px 0 #29358b,0 8px 16px #172d6c30!important}
+ .journey-service-launch:hover,.journey-service-launch:focus-visible{transform:translateY(-2px)!important;box-shadow:0 6px 0 #29358b,0 12px 20px #172d6c44!important;outline:3px solid #a8f3f1!important;outline-offset:3px!important}
+ .journey-arrows{z-index:1!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;opacity:1!important}
+ .journey-arrows path{fill:none!important;stroke-width:8!important;stroke-dasharray:13 8!important;stroke-linecap:round!important;stroke-linejoin:round!important;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 5px #29204c55)!important}
+ .journey-arrows .pink{stroke:#e93f91!important}
+ .journey-arrows .violet{stroke:#6746df!important}
+ .journey-arrows .teal{stroke:#008f89!important}
+ .journey-arrows .gold{stroke:#d88a12!important}
+ .journey-arrows marker path{stroke:none!important;filter:drop-shadow(0 2px 2px #24134488)!important}
+ .journey-orb{width:68px!important;height:68px!important;z-index:3!important;box-shadow:0 0 0 5px #fff,0 0 0 9px #7b72e777,0 8px 20px #18204a66!important}
+ .orb-label{font-size:8px!important}
+}
+/* Mid-size screens keep a roomy two-column workflow; mobile layout stays stacked and readable. */
+@media (min-width:561px) and (max-width:850px){
+ .purpose-orbit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:650px!important;margin:auto!important;gap:22px!important}
+ .purpose-orbit-section .purpose-orb{width:min(100%,230px)!important;max-width:230px!important}
+ .purpose-orbit-section .purpose-orb:nth-child(3){grid-column:1/-1!important}
+ .journey-flow{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;padding:12px 4px!important}
+ .journey-card,.journey-section .journey-card{width:100%!important;max-width:none!important;aspect-ratio:auto!important;border-radius:18px!important;overflow:visible!important}
+ .journey-card img{height:130px!important;border-radius:18px 18px 0 0!important}
+ .journey-card-content{width:100%!important;height:auto!important;padding:14px!important}
+ .journey-service-launch{width:100%!important;min-height:42px!important;white-space:normal!important;line-height:1.2!important;padding:9px!important;font-size:10px!important}
+ .journey-arrows,.journey-orb{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){.purpose-orb,.journey-card,.journey-service-launch{transition:none!important;animation:none!important}}
+</style>
 </head><body>
 <div class="top site-global-topbar"><div class="wrap"><span>AI • Technology • Creative Media • Skill Development</span><a href="mailto:suraksha.itstation@gmail.com">suraksha.itstation@gmail.com</a></div></div>
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><details class="site-dropdown academy-dropdown"><summary>Online Academy</summary><div class="site-dropdown-panel"><a href="/academy/">Academy Home</a><a href="/academy/economics/">Economics</a><a href="/academy/english-communication/">English &amp; Communication</a><a href="/academy/soft-skills/">Soft Skills</a><a href="/academy/life-skills/">Life Skills</a><a href="/academy/notes-assignments/">Notes &amp; Assignments</a><a href="/academy/tests-assessment/">Tests &amp; Assessment</a><a href="/academy/admissions/">Admissions Discovery Centre</a><a href="/academy/career/">Career & Opportunity Explorer</a><a href="/academy/sector-skill-councils/">National Skill Development · Sector Skill Councils</a></div></details><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header><section class="hero"><div class="wrap"><div class="kicker">About SURAKSHA</div><h1>Your Security, Our Responsibility.</h1><p>We bring together technology, creative media, education and practical business support to help people and organisations move forward with confidence.</p></div></section><main><section class="section purpose-orbit-section" aria-label="SURAKSHA purpose, approach and promise connected to workflow"><div class="wrap">
