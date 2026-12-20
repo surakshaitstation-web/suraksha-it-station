@@ -52,12 +52,22 @@ The repository is connected to Cloudflare Pages. This commit should trigger the 
 
 If the project uses a different production domain, use that domain with `/jarvis-admin/`. No Cloudflare secret is needed for this first browser-only console; the publishable Supabase key is designed for browser use and is restricted by RLS.
 
-## Remaining Phase 2 work
-- Assign and verify the founder membership.
-- Connect a server-side AI provider (OpenAI, Anthropic/Claude, Gemini or another chosen provider) through Cloudflare Pages Functions secrets.
-- Add server-side task execution, result logging, and approval gates. Financial, publishing, contract, payment and external communication actions must remain founder-approved.
-- Export the live schema into version-controlled Supabase migrations using the Supabase CLI before future schema changes.
-- Add MFA, backup/recovery and production auth redirect settings before inviting other users.
+## Current status and remaining Phase 2 work
+
+The repository now contains a server-side Gemini task executor at `POST /api/jarvis/execute`, a founder approval endpoint at `POST /api/jarvis/approval`, and the Hermes delegation/bridge implementation. The Gemini executor is synchronous from the browser console; it is not a durable cloud queue consumer.
+
+The live database currently reports 16 AI employee roles, all `planned`, and no active worker credential rows. Do not activate employees until the corresponding provider, worker, permission scope and test coverage have been verified.
+
+Remaining work:
+- Verify the designated founder membership and authentication redirect settings.
+- Verify that `GEMINI_API_KEY` is configured as a Production Secret without exposing its value.
+- Verify the approval flow is routed through the founder-only server endpoint and test it with founder and non-founder accounts.
+- Reconcile the live migration history with version-controlled SQL before applying any further schema changes. The live history currently reports `jarvis_delegation_foundation` under version `20261217074159`, while the repository contains same-named SQL under a different timestamp.
+- Add durable background execution/recovery for top-level tasks; the existing Hermes worker is local and stops when its host computer is shut down.
+- Review MFA, backup/recovery, leaked-password protection and RLS advisor findings before inviting additional users.
+- Add automated tests for role checks, cross-organisation isolation, retries, idempotency, worker leases and approval gating.
+
+See `docs/jarvis-readiness-audit-20261221.md` for the latest read-only evidence and remediation priorities.
 
 ## Gemini connection test
 The JARVIS console includes a Gemini test panel backed by the Cloudflare Pages Function at `/api/jarvis/gemini`.
