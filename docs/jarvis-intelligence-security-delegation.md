@@ -1,127 +1,71 @@
-# SURAKSHA JARVIS — Intelligence, Security and Delegation Implementation
+# SURAKSHA JARVIS — Intelligence, Security and Delegation
 
-## Delivery boundary
+## Current implementation
 
-This work is being developed on `feat/jarvis-intelligence-security-delegation`.
-It does not alter `main`, production Cloudflare Pages, the live Supabase database,
-Cashfree routes, Academy pages, or the existing DURGA task board.
-
-The SQL in `migrations/202612170001_jarvis_delegation_foundation.sql` is a
-reviewable proposal only. It has not been applied to Supabase.
-
-## Architecture
+The existing production repository contains the JARVIS task executor, founder approval endpoint, Hermes bridge, delegation endpoint, worker implementation and founder console. This document describes the current architecture; it is not a claim that all services are configured or running.
 
 - DURGA is the founder-facing executive interface.
-- Hermes is the single top-level execution/delegation orchestrator.
-- OpenAI, Gemini and Claude are specialist model providers behind a provider-neutral
-  adapter boundary. A provider is unavailable until its server-side credential and
-  configuration are present.
-- A local Windows worker may poll a narrowly scoped Cloudflare/Supabase queue and
-  call Hermes only on `127.0.0.1:8642`. The Hermes API key must never be sent to
-  the browser or stored in Cloudflare.
-- Cloudflare Pages Functions authenticate users and enforce organisation roles.
-  Supabase remains the source of truth for organisation membership, tasks,
-  delegation records, approvals and audit data.
-- The existing D1-backed DURGA task board remains separate from Supabase
-  `agent_tasks`; neither is silently migrated or replaced.
+- Hermes is the intended top-level execution/delegation orchestrator.
+- Gemini currently powers the synchronous top-level task executor.
+- A local Windows worker can call the Hermes OpenAI-compatible API on loopback at `127.0.0.1:8642`.
+- Cloudflare Pages Functions authenticate workspace users and enforce organisation roles.
+- Supabase is the source of truth for organisation membership, tasks, delegation records, approvals and related business data.
+- The existing D1-backed DURGA task board remains separate from Supabase `agent_tasks`; neither is silently migrated or replaced.
 
 ## Delegation contract
 
 1. A founder/admin/manager creates a top-level task.
-2. Hermes selects one of the existing 16 AI employee roles and creates bounded
-   child tasks with organisation-scoped idempotency keys.
-3. Each child has one owner, one provider selection, a maximum delegation depth,
-   bounded retries and a lease expiry.
-4. Child outputs are saved as drafts and consolidated into the parent task.
-5. The parent remains in review until an authorised human accepts the result.
-6. Provider failure, timeout or unavailable credentials produce a safe failure
-   state; no provider may silently switch to an unapproved paid service.
+2. An authorised operator creates a child task for an existing AI employee.
+3. Only employees whose database status is explicitly `active` can receive work.
+4. The worker polls the Cloudflare bridge using a high-entropy worker token.
+5. Claim and completion are performed by narrowly scoped Postgres RPCs. The worker token is stored hashed in a private schema; the raw token belongs only in Cloudflare/local secret storage.
+6. Each child has a bounded retry count and lease expiry. Expired leases are recovered by the claim routine.
+7. Child outputs are drafts and require human review. The worker cannot publish, send communications, spend money, make payments, sign contracts or deploy software.
 
-The current employee records remain `planned`. This implementation does not
-activate them or change their approval flags.
+The current database snapshot shows 16 employee records, all `planned`, and no active worker credential rows. The delegation UI therefore remains disabled until an employee is explicitly activated and the worker credential/local worker setup is completed.
 
 ## Approval boundary
 
-Founder approval remains mandatory before external email/messages, publishing,
-payments or spending, contracts, financial commitments, production deployments,
-security/permission changes, destructive data operations, or sensitive data export.
-Internal research, planning, draft generation and bounded task delegation may run
-within assigned permissions.
+Founder approval is mandatory before external email/messages, publishing, payments or spending, contracts, financial commitments, production deployments, security/permission changes, destructive data operations or sensitive data export.
 
-## Market Intelligence page
+The server endpoint `POST /api/jarvis/approval` validates the designated founder role and updates only a pending approval. The operations console now calls this endpoint instead of writing approval decisions directly from browser JavaScript. The approval record stores decision actor, time and optional note. Verify whether a separate append-only audit event is required before enabling any external-action adapter.
 
-The first release is a secure workspace shell for research briefs, source records,
-competitor observations, opportunity assessments and dated analysis. It must label
-data as live, imported, manually entered or AI-generated. No live market feed is
-claimed until a provider is connected and verified.
+## Provider availability
 
-## Cybersecurity Centre page
+Gemini is the only provider currently wired to the top-level task execution endpoint. Claude and OpenAI-compatible providers are not automatically available merely because desktop apps or local accounts exist. Each provider requires an explicit server-side adapter, credential, model configuration, access controls, cost limits and tests. A provider must not silently switch to a paid service.
 
-The first release is a secure workspace shell for security posture checks,
-incident records, findings, remediation ownership and review history. It does not
-claim to scan infrastructure or monitor continuously until a scanner or telemetry
-source is explicitly integrated and tested.
+## Market Intelligence and Cybersecurity Centre
 
-## Verification gates before production
+- Market Intelligence is a workspace shell for research briefs, source records, competitor observations, opportunity assessments and dated analysis. It must label data as live, imported, manually entered or AI-generated. No live feed is claimed until a provider is connected and verified.
+- Cybersecurity Centre is a workspace shell for security posture checks, incident records, findings, remediation ownership and review history. It does not claim to scan infrastructure or monitor continuously until a scanner or telemetry source is explicitly integrated and tested.
 
-- Validate RLS for founder, admin, manager, staff and cross-organisation users.
-- Verify approval writes are restricted to authorised roles and recorded with
-  actor, timestamp and decision note.
+## Operational limits
+
+- The top-level Gemini executor is currently synchronous from the JARVIS browser console. It is not a durable background queue consumer.
+- The Hermes worker is a local process and stops when its Windows computer or Hermes gateway stops.
+- Cloudflare Pages Git integration can automatically deploy commits to configured branches and create preview deployments. Production deployment settings must be verified in the Cloudflare dashboard.
+- ChatGPT cannot control Claude Desktop or OpenCode on a powered-off computer unless a separately configured cloud runner or agent endpoint exists.
+
+## Production verification gates
+
+- Test RLS for founder, admin, manager, staff and cross-organisation users.
+- Test approval decisions for founder, manager, unauthenticated and cross-organisation requests.
 - Test task claim races, idempotency, lease expiry, retry caps and child failure.
 - Test provider timeouts and missing credentials without leaking secrets.
-- Verify local worker authentication and loopback-only Hermes access.
-- Run security review and regression tests for Academy, Cashfree, website and
-  existing JARVIS console.
-- Apply the migration only after reviewing the SQL and confirming the production
-  backup/recovery procedure.
-- Merge and deploy only after a separate explicit approval.
+- Verify worker authentication and loopback-only Hermes access.
+- Verify Cloudflare secrets by name/presence without exposing values.
+- Reconcile the live Supabase migration history with version-controlled SQL before applying further migrations.
+- Run regression tests for Academy, Cashfree, website and existing JARVIS routes.
+- Merge and deploy only after review and explicit approval.
 
-## Known audit findings
+## Known Supabase advisor findings
 
-- The current executor writes `running` and `failed`, while the live
-  `agent_tasks_status_check` constraint does not yet allow those values.
-- The approvals table has operator-scoped RLS, but the current browser UI performs
-  direct table updates. This must be reviewed and replaced with a server-side
-  decision endpoint plus audit evidence before external-action approvals are used.
-- Supabase reports leaked-password protection disabled. Enablement is a separate
-  authentication setting and is not changed by this branch.
-- Supabase reports overlapping permissive SELECT policies on several tables.
-  Review them for performance and least privilege; do not remove policies blindly.
+The 21 Dec 2026 advisor snapshot reported leaked-password protection disabled, eight auth RLS init-plan findings, sixteen multiple-permissive-policy findings, twenty-two unindexed foreign keys and fifty unused indexes. These require careful review; do not drop policies or indexes based only on lint output. See `docs/jarvis-readiness-audit-20261221.md` for the evidence and remediation order.
 
+## Migration history note
 
-## Hermes bridge implementation slice
+Supabase's live migration history reports `jarvis_delegation_foundation` at version `20261217074159`. The current `main` branch has a same-named SQL file with a different timestamp. The remote database contains the delegation tables and worker RPCs. Do not reapply or rename this migration until the remote schema and canonical SQL are compared.
 
-The branch now includes:
+## Change history
 
-- `POST /api/jarvis/delegate`: authenticated founder/admin/manager endpoint that
-  creates an organisation-scoped child task and a Hermes delegation record.
-- `GET /api/jarvis/bridge`: worker-token-only poll endpoint. It rejects browser
-  Origin requests and returns only queued Hermes child tasks in the configured
-  organisation.
-- `POST /api/jarvis/bridge`: worker-token-only completion endpoint that stores
-  draft output or a bounded failure result.
-- `worker/jarvis_worker.py`: outbound-only Python worker using the local Hermes
-  OpenAI-compatible chat-completions endpoint on loopback.
-- `jarvis-admin/delegation.html`: authenticated UI to select a parent task and
-  existing AI employee and create a child task.
-- Five-minute child-task leases and bounded stale-lease recovery up to three
-  attempts.
-
-The bridge no longer uses the Supabase service-role key. It calls only two
-narrowly scoped Postgres RPCs using the project's publishable key:
-`jarvis_worker_claim` and `jarvis_worker_complete`. Both functions validate a
-high-entropy worker token against a SHA-256 digest in a private schema, are
-hard-scoped to the configured organisation, and perform claim/completion
-atomically. The raw worker token is stored only as a Cloudflare secret and in
-the local worker's ignored `.env`; Supabase stores only its digest. RPC execution
-is granted to `anon` solely because the worker has no Supabase user session;
-the RPCs expose no general table access or arbitrary SQL. Only AI employees
-whose status is explicitly `active` can receive tasks. The migration and
-credential registration are still pending review and explicit approval.
-
-### Current status
-
-The code is committed to the development branch only. It has not been deployed.
-The migration has not been applied. Cloudflare secrets have not been created.
-The local worker has not been started or installed as a service. No AI employee
-has been activated and no provider key has been added.
+The initial design was developed on `feat/jarvis-intelligence-security-delegation`. That branch is now substantially behind and diverged from `main`; do not merge it wholesale. Relevant implementation files have since been incorporated into the main repository. The latest readiness snapshot is recorded in `docs/jarvis-readiness-audit-20261221.md`.

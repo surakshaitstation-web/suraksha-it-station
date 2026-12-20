@@ -1,0 +1,35 @@
+name: JARVIS guardrail tests
+
+on:
+  pull_request:
+    paths:
+      - "jarvis-admin/**"
+      - "functions/api/jarvis/**"
+      - "migrations/**"
+      - "tests/**"
+      - ".github/workflows/jarvis-guardrails.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "jarvis-admin/**"
+      - "functions/api/jarvis/**"
+      - "migrations/**"
+      - "tests/**"
+      - ".github/workflows/jarvis-guardrails.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run JARVIS guardrail tests
+        run: node --test tests/jarvis-guardrails.test.mjs
