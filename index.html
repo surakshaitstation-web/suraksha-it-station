@@ -363,6 +363,29 @@
 @media(max-width:600px){.hero .hero-grid>div:first-child>.hero-description{text-align:justify!important;line-height:1.68}}
 </style>
 
+<style id="suraksha-academy-dropdown-fit">
+/* Keep every Academy destination visible without an internal scrollbar. */
+.site-header .site-dropdown{position:relative;z-index:1200}
+.site-header .site-dropdown-panel{
+  min-width:310px!important;width:max-content;max-width:min(390px,92vw)!important;
+  max-height:none!important;height:auto!important;overflow:visible!important;
+  overflow-y:visible!important;overscroll-behavior:auto!important;
+  padding:10px!important;gap:2px!important;z-index:2147483000!important;
+  box-sizing:border-box
+}
+.site-header .site-dropdown-panel a{
+  display:block;min-height:0!important;padding:9px 12px!important;
+  line-height:1.32!important;font-size:14px!important;white-space:normal!important;
+  border-radius:8px;box-sizing:border-box
+}
+.site-header .site-dropdown-panel a:hover{background:rgba(35,116,210,.12)}
+@media(max-height:650px){
+ .site-header .site-dropdown-panel{max-height:calc(100vh - 125px)!important;overflow-y:auto!important}
+}
+@media(max-width:980px){
+ .site-header .site-dropdown-panel{min-width:min(310px,88vw)!important;max-width:92vw!important}
+}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>AI • Technology • Creative Media • Skill Development</span><span>suraksha.itstation@gmail.com</span></div></div>
