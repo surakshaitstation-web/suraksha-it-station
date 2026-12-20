@@ -46,7 +46,6 @@ function refreshOptions(changed){const prev={board:els.board.value,level:els.lev
 }
 function apply(){const chosen=selectedRows(),allowed=new Set(chosen.map(r=>r.resource_title));let visible=0,total=0;
  document.querySelectorAll('main .resource').forEach(card=>{const title=card.querySelector('h3')?.textContent?.trim();if(!title)return;const rec=rows.find(r=>r.resource_title===title);if(!rec)return;total++;const show=allowed.has(rec.resource_title);card.hidden=!show;if(show)visible++});
- document.querySelectorAll('main .card').forEach(card=>{const show=!els.board.value&&!els.level.value&&!els.course.value&&!els.topic.value;card.hidden=!show});
  status.textContent=(visible+' matching resources shown')+(total?' · '+(total-visible)+' filtered out':'')+'. Use the selectors to refine your results.';
 }
 function update(){refreshOptions();apply()}
