@@ -45,6 +45,7 @@ export async function onRequestPost({request}){
   const agents=await db("ai_agents?select=id,name,role_title,purpose,status&org_id=eq."+ORG_ID+"&id=eq."+agentId+"&limit=1",token);
   if(!Array.isArray(agents)||!agents.length)return json({error:"Selected AI employee does not belong to this organisation."},404);
   const agent=agents[0];
+  if(agent.status!=="active")return json({error:"This AI employee is not active. Only explicitly activated employees with verified provider configuration can receive delegated work."},409);
   const existing=await db("agent_tasks?select=id,title,status&org_id=eq."+ORG_ID+"&idempotency_key=eq."+encodeURIComponent(idempotency)+"&limit=1",token);
   if(Array.isArray(existing)&&existing.length)return json({ok:true,duplicate:true,task:existing[0]},200);
   const created=await db("agent_tasks?select=id,title,status&org_id=eq."+ORG_ID,token,{
