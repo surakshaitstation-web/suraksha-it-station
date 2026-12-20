@@ -114,7 +114,7 @@ img{max-width:100%}
  .site-header nav.site-links>.site-dropdown.academy-dropdown>.site-dropdown-panel{width:min(340px,calc(100vw - 28px))!important;min-width:0!important}
 }
 </style>
-<link rel="stylesheet" href="/assets/css/suraksha-global-navigation.css?v=2">
+<link rel="stylesheet" href="/assets/css/suraksha-global-navigation.css?v=3">
 </head>
 <body>
 <div class="top site-global-topbar"><div class="wrap"><span>AI • Technology • Creative Media • Skill Development</span><a href="mailto:suraksha.itstation@gmail.com">suraksha.itstation@gmail.com</a></div></div>
@@ -178,5 +178,6 @@ document.getElementById('search-form').addEventListener('submit',function(event)
 (()=>{if(window.__surakshaMenuEscapeBound)return;window.__surakshaMenuEscapeBound=true;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{menu.removeAttribute('open');menu.classList.remove('is-open');const trigger=menu.querySelector(':scope > summary,:scope > .site-dropdown-trigger');if(trigger)trigger.setAttribute('aria-expanded','false');const panel=menu.querySelector(':scope > .site-dropdown-panel');if(panel)panel.style.display='none'});});})();
 </script>
 <script src="/assets/js/suraksha-global-navigation.js?v=1" defer></script>
+<script src="/assets/js/suraksha-mobile-navigation.js?v=1" defer></script>
 </body>
 </html>
