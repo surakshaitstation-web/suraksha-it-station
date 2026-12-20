@@ -136,7 +136,8 @@ document.getElementById('year').textContent=new Date().getFullYear();
  seed();resize();window.addEventListener('resize',resize);setTimeout(tick,900);
 })();
 </script>
-<script id="suraksha-active-nav-script">(()=>{const norm=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';const path=norm(location.pathname);document.querySelectorAll('.site-links a').forEach(a=>{const target=norm(new URL(a.href,location.origin).pathname);if(target===path){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>\n<script id="suraksha-global-menu-keyboard">
+<script id="suraksha-active-nav-script">(()=>{const norm=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';const path=norm(location.pathname);document.querySelectorAll('.site-links a').forEach(a=>{const target=norm(new URL(a.href,location.origin).pathname);if(target===path){a.classList.add('active');a.setAttribute('aria-current','page');}});})();</script>
+<script id="suraksha-global-menu-keyboard">
 (()=>{if(window.__surakshaMenuEscapeBound)return;window.__surakshaMenuEscapeBound=true;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{menu.removeAttribute('open');menu.classList.remove('is-open');const trigger=menu.querySelector(':scope > summary,:scope > .site-dropdown-trigger');if(trigger)trigger.setAttribute('aria-expanded','false');const panel=menu.querySelector(':scope > .site-dropdown-panel');if(panel)panel.style.display='none'});});})();
 </script>
 <script src="/assets/js/suraksha-global-navigation.js?v=1" defer></script>
