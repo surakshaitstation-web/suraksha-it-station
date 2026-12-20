@@ -51,9 +51,9 @@ function apply(){const chosen=selectedRows(),allowed=new Set(chosen.map(r=>r.res
 function update(){refreshOptions();apply()}
 Object.values(els).forEach(el=>el.addEventListener('change',()=>{refreshOptions();apply()}));
 panel.querySelector('#academy-filter-reset').addEventListener('click',()=>{Object.values(els).forEach(el=>el.value='');refreshOptions();apply()});
-(async()=>{try{const res=await fetch(url+'/rest/v1/academy_open_learning_resources?select=resource_title,board,level,course,subject,chapter_coverage&is_published=eq.true&subject=eq.'+encodeURIComponent(meta.subject)+'&order=resource_title',{headers:{apikey:key,Authorization:'Bearer '+key}});if(!res.ok)throw new Error('Could not load syllabus filters');rows=await res.json();if(!Array.isArray(rows))rows=[];
+(async()=>{try{const res=await fetch(url+'/rest/v1/academy_open_learning_resources?select=resource_title,board,level,course,subject,chapter_coverage&is_published=eq.true&order=resource_title',{headers:{apikey:key,Authorization:'Bearer '+key}});if(!res.ok)throw new Error('Could not load syllabus filters');rows=await res.json();if(!Array.isArray(rows))rows=[];
  // Economics has multiple degree and school courses; other pathways remain scoped to their subject.
- if(pathway!=='economics')rows=rows.filter(r=>r.course===meta.course||r.subject===meta.subject);
+ rows=rows.filter(r=>r.course===meta.course||r.subject===meta.subject);
  options(els.board,unique(rows.flatMap(r=>splitBoard(r.board))),'All boards & universities');
  refreshOptions();apply();
  if(!rows.length)status.textContent='Syllabus-specific resources are being added. Filters will appear as verified records are published.';
