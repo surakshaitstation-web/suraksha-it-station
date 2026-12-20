@@ -225,4 +225,7 @@ window.addEventListener('load',function(){
     });
   });
 })();
-</script></body></html>
+</script><script id="suraksha-global-menu-keyboard">
+(()=>{if(window.__surakshaMenuEscapeBound)return;window.__surakshaMenuEscapeBound=true;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{menu.removeAttribute('open');menu.classList.remove('is-open');const trigger=menu.querySelector(':scope > summary,:scope > .site-dropdown-trigger');if(trigger)trigger.setAttribute('aria-expanded','false');const panel=menu.querySelector(':scope > .site-dropdown-panel');if(panel)panel.style.display='none'});});})();
+</script>
+</body></html>
