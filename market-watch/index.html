@@ -119,6 +119,21 @@ img{max-width:100%}
 }
 </style>
 <link rel="stylesheet" href="/assets/css/suraksha-global-navigation.css?v=1">
+
+<style id="suraksha-market-watch-contrast-and-context">
+.hero-note{background:linear-gradient(145deg,#142a50,#183c66 62%,#075e70)!important;border:1px solid #ffffff50!important;box-shadow:0 14px 32px #04132940!important;color:#fff!important}
+.hero-note b{color:#fff!important;font-size:15px!important}
+.hero-note span{color:#e5f2ff!important;font-size:13px!important;line-height:1.65!important}
+.section-title .stamp{white-space:normal!important;text-align:right;max-width:260px;color:#53627a!important;font-weight:700}
+.nifty-access{display:flex;align-items:center;gap:14px;margin-top:14px;padding:18px;border:1px solid #dce4f1;border-radius:14px;background:linear-gradient(135deg,#f5f6ff,#eafaff)}
+.nifty-access-mark{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#5146e5,#0b9fae);color:#fff;font:800 27px Manrope}
+.nifty-access strong{display:block;color:#101b3d;font:800 15px Manrope}
+.nifty-access p{margin:5px 0 12px;color:#52617a;font-size:12px}
+.nifty-access-links{display:flex;flex-wrap:wrap;gap:9px}
+.nifty-access-links .button{display:inline-flex;align-items:center;padding:9px 12px;border-radius:9px;background:linear-gradient(110deg,#5146e5,#079baa);color:#fff!important;font-weight:800}
+.nifty-access-links .button.secondary{background:#fff;color:#25345b!important;border:1px solid #cbd5e5}
+@media(max-width:760px){.section-title .stamp{text-align:left;max-width:none}.nifty-access{align-items:flex-start;padding:14px}.nifty-access-links{display:grid;grid-template-columns:1fr}.nifty-access-links .button{justify-content:center}}
+</style>
 </head>
 <body>
 <div class="top"><div class="wrap"><span>SURAKSHA IT STATION • MARKET INTELLIGENCE</span><span>Indian & Global Market Coverage</span></div></div>
@@ -126,16 +141,14 @@ img{max-width:100%}
 <main>
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Market Watch • Daily Intelligence</div><h1>See the market.<br><span style="color:#69e0e7">Understand the trend.</span></h1><p>Follow key Indian and global indices, sector movements and financial headlines in one place. Clear market context, refreshed through embedded market-data sources.</p></div><aside class="hero-note"><b>Market information, made easier to follow</b><span>Explore index performance, market breadth, sector heatmaps and financial headlines. Use this page for information and education—not as a personalised investment recommendation.</span></aside></div></section>
 <section class="section" id="intelligence" style="padding-top:12px"><div class="wrap">
-<div class="section-title"><div><h2>Market intelligence snapshot</h2><p>Latest verified editorial snapshot, alongside live provider charts.</p></div><span class="stamp">Editorial snapshot: 17 Dec 2026 • 9:47 a.m. IST</span></div>
+<div class="section-title"><div><h2>Market intelligence snapshot</h2><p>Historical editorial snapshot only (17 Dec 2026); provider charts are separate.</p></div><span class="stamp">Historical snapshot: 17 Dec 2026 • 9:47 a.m. IST</span></div>
 <div class="signal-row">
 <div class="signal"><span>NIFTY 50 • Reuters snapshot</span><b>25,501.9</b><span class="down">−0.64% intraday</span></div>
 <div class="signal"><span>SENSEX • Reuters snapshot</span><b>83,072.46</b><span class="down">−0.56% intraday</span></div>
 <div class="signal"><span>Brent crude • Reuters snapshot</span><b>$88.10</b><span class="down">Nearly +6% in two days</span></div>
 </div>
 <div class="insight-grid" style="margin-top:18px">
-<article class="panel chart-card"><h3>NIFTY 50 — interactive price chart</h3><p>Embedded chart availability depends on TradingView symbol and exchange permissions. If the chart keeps loading, open the NIFTY 50 chart directly.</p><p><a class="button" href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer">Open NIFTY 50 on TradingView</a></p><div class="tradingview-widget-container" style="height:390px"><div class="tradingview-widget-container__widget"></div><div class="tv-load-status" role="status">Loading market chart… If it does not appear, <a href="https://www.tradingview.com/markets/" target="_blank" rel="noopener noreferrer">open TradingView markets</a>.</div><script data-cfasync="false" type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-{"autosize":true,"symbol":"NSE:NIFTY","interval":"D","timezone":"Asia/Kolkata","theme":"light","style":"1","locale":"en","allow_symbol_change":true,"calendar":false,"support_host":"https://www.tradingview.com","studies":["STD;RSI","STD;MACD","STD;Bollinger_Bands"],"show_popup_button":true,"popup_width":"1000","popup_height":"650"}
-</script></div></article>
+<article class="panel chart-card"><h3>NIFTY 50 — live chart access</h3><p>The embedded NSE index chart is not available in this page's TradingView widget. Use the provider's full chart or official NSE charting for the current view.</p><div class="nifty-access"><span class="nifty-access-mark" aria-hidden="true">↗</span><div><strong>Open the interactive NIFTY 50 chart</strong><p>Quotes and chart availability depend on provider and exchange permissions.</p><div class="nifty-access-links"><a class="button" href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer">TradingView chart ↗</a><a class="button secondary" href="https://charting.nseindia.in/" target="_blank" rel="noopener noreferrer">Official NSE charting ↗</a></div></div></div></article>
 <article class="panel chart-card"><h3>Sector breadth at the time of Reuters snapshot</h3><p>14 of 16 major sectors were lower at 9:47 a.m. IST on 17 December 2026. This is a dated snapshot, not a live breadth feed.</p><div class="chart-wrap"><canvas id="breadthChart" aria-label="Donut chart: 14 sectors lower, 2 sectors higher" role="img"></canvas></div><p class="date">Source: Reuters, 17 Dec 2026. Snapshot can change during the session.</p></article>
 </div>
 <div class="notice"><strong>What this suggests:</strong> The cited morning snapshot showed broad intraday weakness, with higher crude prices adding pressure to import-sensitive businesses and inflation expectations. This is a risk signal to monitor—not a directional forecast or a trade instruction.</div>
