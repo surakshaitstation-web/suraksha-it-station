@@ -71,6 +71,7 @@ footer{background:#07152d;color:#b9c9df;padding:28px 0;font-size:13px}footer .wr
  .site-header nav.site-links>.site-dropdown.academy-dropdown>.site-dropdown-panel{width:min(340px,calc(100vw - 28px))!important;min-width:0!important}
 }
 </style>
+<link rel="stylesheet" href="/assets/css/suraksha-global-navigation.css?v=1">
 </head>
 <body>
 <div class="top"><div class="wrap"><span>SURAKSHA IT STATION · LEARN. INNOVATE. GROW.</span><span>Research • Market Awareness • Business Insights</span></div></div>
@@ -106,5 +107,6 @@ footer{background:#07152d;color:#b9c9df;padding:28px 0;font-size:13px}footer .wr
 <script id="suraksha-active-nav-script">(()=>{const n=p=>p.replace(/index[.]html$/,'').replace(/[/]+$/,'')||'/';document.querySelectorAll('.site-links a').forEach(a=>{if(n(new URL(a.href,location.origin).pathname)===n(location.pathname)){a.classList.add('active');a.setAttribute('aria-current','page')}})})();</script>\n<script id="suraksha-global-menu-keyboard">
 (()=>{if(window.__surakshaMenuEscapeBound)return;window.__surakshaMenuEscapeBound=true;document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.site-header .site-dropdown').forEach(menu=>{menu.removeAttribute('open');menu.classList.remove('is-open');const trigger=menu.querySelector(':scope > summary,:scope > .site-dropdown-trigger');if(trigger)trigger.setAttribute('aria-expanded','false');const panel=menu.querySelector(':scope > .site-dropdown-panel');if(panel)panel.style.display='none'});});})();
 </script>
+<script src="/assets/js/suraksha-global-navigation.js?v=1" defer></script>
 </body>
 </html>
