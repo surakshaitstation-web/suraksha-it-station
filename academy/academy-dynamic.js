@@ -96,6 +96,17 @@ body .card:before,body .course:before,body .learn-card:before,body .sector-folde
 body .card:nth-child(3n+2):before,body .course:nth-child(3n+2):before,body .learn-card:nth-child(3n+2):before,body .sector-folder:nth-child(3n+2):before,body .library-tile:nth-child(3n+2):before,body .step:nth-child(3n+2):before{background:linear-gradient(90deg,#12b8c8,#3979e8,#8b6df0)}
 body .card:nth-child(3n):before,body .course:nth-child(3n):before,body .learn-card:nth-child(3n):before,body .sector-folder:nth-child(3n):before,body .library-tile:nth-child(3n):before,body .step:nth-child(3n):before{background:linear-gradient(90deg,#ff7b68,#f7bd52,#b45bc2)}
 body .card:hover,body .course:hover,body .learn-card:hover,body .sector-folder:hover,body .library-tile:hover,body .step:hover,body .panel:hover,body .resource-card:hover,body .feature-card:hover,body .info-card:hover,body .unit-card:hover,body .media-card:hover{transform:translateY(-6px);filter:saturate(1.07);box-shadow:inset 0 1px 2px #fff,0 8px 0 #bcb8e7,0 22px 38px rgba(31,35,95,.19)!important}
+/* Admissions, career and sector-specific panels use the same palette. */
+body .admission-card,body .school-card,body .college-card,body .postgraduate-card,body .job-platform,body .admission-steps,body .discovery-panel,body .finder-panel,body .job-search-panel,body .qp-form-panel{
+ position:relative;isolation:isolate;border:1px solid rgba(255,255,255,.96)!important;border-radius:22px!important;
+ background:linear-gradient(145deg,#fff 0%,#f0efff 100%)!important;
+ box-shadow:inset 0 1px 2px #fff,0 5px 0 #c9c5ed,0 14px 30px rgba(31,35,95,.13)!important;
+ transition:transform .25s ease,box-shadow .25s ease!important
+}
+body .admission-card:nth-child(3n+2),body .school-card:nth-child(3n+2),body .college-card:nth-child(3n+2),body .postgraduate-card:nth-child(3n+2),body .job-platform:nth-child(3n+2){background:linear-gradient(145deg,#fff 0%,#e8fbff 100%)!important;box-shadow:inset 0 1px 2px #fff,0 5px 0 #b9e6ed,0 14px 30px rgba(15,74,101,.12)!important}
+body .admission-card:nth-child(3n),body .school-card:nth-child(3n),body .college-card:nth-child(3n),body .postgraduate-card:nth-child(3n),body .job-platform:nth-child(3n){background:linear-gradient(145deg,#fff 0%,#fff0eb 100%)!important;box-shadow:inset 0 1px 2px #fff,0 5px 0 #f0c9c0,0 14px 30px rgba(101,48,67,.12)!important}
+body .admission-card:before,body .school-card:before,body .college-card:before,body .postgraduate-card:before,body .job-platform:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#5146e5,#12b8c8,#ff7b68,#f7bd52)}
+body .admission-card:hover,body .school-card:hover,body .college-card:hover,body .postgraduate-card:hover,body .job-platform:hover{transform:translateY(-6px);box-shadow:inset 0 1px 2px #fff,0 8px 0 #bcb8e7,0 22px 38px rgba(31,35,95,.19)!important}
 body .card h2,body .card h3,body .course h2,body .course h3,body .learn-card h2,body .learn-card h3,body .sector-folder strong{color:#102b50}
 body .card p,body .course p,body .learn-card p,body .step p{color:#4b607c}
 @media(prefers-reduced-motion:reduce){body .card,body .course,body .learn-card,body .sector-folder,body .library-tile,body .step,body .panel,body .resource-card,body .feature-card,body .info-card,body .unit-card,body .media-card{transition:none!important}}
