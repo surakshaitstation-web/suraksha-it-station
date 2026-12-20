@@ -29,8 +29,8 @@ main{padding:28px 0 60px}.panel{background:#fff;border:1px solid var(--line);bor
 <div class="small" style="padding:10px 2px">SURAKSHA IT STATION · Original learning and assessment resources. Syllabus coverage is developed progressively and checked against relevant official curriculum documents; it is not a claim that every board or university syllabus has already been exhaustively mapped.</div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const URL='https://fdydvukyarrnrojpcyum.supabase.co',KEY='sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8',ALLOWED=['suraksha.itstation@gmail.com','pmlpamela6@gmail.com'];
-const db=window.supabase.createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+const SUPABASE_URL='https://fdydvukyarrnrojpcyum.supabase.co',KEY='sb_publishable_ZhNj-Kru4TTt6Bc2yZpUwg_Wg706wd8',ALLOWED=['suraksha.itstation@gmail.com','pmlpamela6@gmail.com'];
+const db=window.supabase.createClient(SUPABASE_URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id),status=m=>{$('status').textContent=m;$('status').classList.add('show')};
 function closeWorkspace(){$('workspace').classList.add('hidden');$('signedOut').classList.remove('hidden');$('signedIn').classList.add('hidden')}
 async function sessionView(session){if(!session?.user){closeWorkspace();return}const email=(session.user.email||'').toLowerCase();if(!ALLOWED.includes(email)){await db.auth.signOut();closeWorkspace();status('This email is not authorised.');return}$('signedOut').classList.add('hidden');$('signedIn').classList.remove('hidden');$('workspace').classList.remove('hidden');$('who').textContent='Signed in as '+email;await loadCurriculum();await loadHistory()}
