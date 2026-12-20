@@ -179,14 +179,33 @@ img{max-width:100%}
 <script>
 
 document.getElementById('year').textContent=new Date().getFullYear();
-// Show a real timeout fallback. An iframe alone does not prove that its chart/data loaded.
+// Hide the loading hint once TradingView's embedded frame has loaded; retain a clear fallback if it does not.
 (function(){
  document.querySelectorAll('.tradingview-widget-container').forEach(function(container){
    const status=container.querySelector('.tv-load-status');
    if(!status) return;
+   let settled=false;
+   function markLoaded(){
+     if(settled) return;
+     settled=true;
+     status.classList.remove('is-error');
+     status.classList.add('is-loaded');
+   }
+   function watchFrame(frame){
+     if(frame.dataset.surakshaLoadWatch) return;
+     frame.dataset.surakshaLoadWatch='1';
+     frame.addEventListener('load',markLoaded,{once:true});
+   }
+   container.querySelectorAll('iframe').forEach(watchFrame);
+   const observer=new MutationObserver(function(){
+     container.querySelectorAll('iframe').forEach(watchFrame);
+   });
+   observer.observe(container,{childList:true,subtree:true});
    setTimeout(function(){
+     observer.disconnect();
+     if(settled) return;
      status.classList.add('is-error');
-     status.innerHTML='If this chart is still spinning, TradingView may not be serving this symbol in the embedded widget. <a href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer">Open the NIFTY 50 chart directly on TradingView</a>.';
+     status.innerHTML='The embedded chart has not confirmed loading. You can still <a href="https://www.tradingview.com/chart/?symbol=NSE%3ANIFTY" target="_blank" rel="noopener noreferrer">open the NIFTY 50 chart directly on TradingView</a>.';
    },18000);
  });
 })();
