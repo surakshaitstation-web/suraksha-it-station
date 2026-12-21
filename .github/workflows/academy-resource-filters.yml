@@ -1,0 +1,29 @@
+name: Academy resource filter tests
+
+on:
+  pull_request:
+    paths:
+      - "academy/**"
+      - "tests/academy-resource-filters.test.mjs"
+      - ".github/workflows/academy-resource-filters.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "academy/**"
+      - "tests/academy-resource-filters.test.mjs"
+      - ".github/workflows/academy-resource-filters.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  academy-filters:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run Academy resource filter regression tests
+        run: node --test tests/academy-resource-filters.test.mjs
