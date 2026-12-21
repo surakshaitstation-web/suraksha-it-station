@@ -79,4 +79,4 @@ async function loadOriginalUnits(){
 
 load().catch(error=>{console.error('Academy resources could not be loaded',error);['curriculumList','materialsList','ebooksList','notesList','assessmentList'].forEach(id=>{const el=document.getElementById(id);if(el)el.innerHTML='<article class="resource"><h3>Resources temporarily unavailable</h3><p>Please refresh this page in a moment. The learning content has not been removed.</p></article>'})});
 loadOriginalUnits().catch(error=>{console.error('Original learning units could not be loaded',error);const el=document.getElementById('originalUnits');if(el)el.innerHTML='<article class="resource"><h3>Learning units temporarily unavailable</h3><p>Please refresh this page in a moment. Your learning materials are still saved.</p></article>'});
-</script><script src="/academy/pathway-filters.js?v=2" defer></script><script src="/academy/academy-dynamic.js" defer></script></body></html>
+</script><script src="/academy/pathway-filters.js?v=3" defer></script><script src="/academy/academy-dynamic.js" defer></script></body></html>
