@@ -15,7 +15,7 @@ const pages = [
 
 test("all six Academy pathways are configured", () => {
   for (const pathway of ["economics", "english", "soft-skills", "life-skills", "notes", "assessment"]) {
-    assert.match(filter, new RegExp(pathway.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ":\\{"));
+    assert.ok(filter.includes(pathway + ":{"), pathway);
   }
 });
 
