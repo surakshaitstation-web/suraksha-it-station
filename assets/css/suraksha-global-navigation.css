@@ -345,3 +345,10 @@
  .journey-section .journey-flow>.journey-arrows path.gold{stroke:#df9418!important;stroke-width:4.5!important;stroke-dasharray:9 7!important;opacity:1!important;filter:drop-shadow(0 1px 2px #ffffff)!important}
  .journey-section .journey-card{z-index:2!important}
 }
+
+
+/* Remove stray native disclosure markers from desktop navigation summaries. */
+.site-header .site-dropdown>summary{list-style:none!important}
+.site-header .site-dropdown>summary::marker{content:""!important;font-size:0!important}
+.site-header .site-dropdown>summary::-webkit-details-marker{display:none!important}
+.site-header .site-dropdown>summary:before{content:none!important}
