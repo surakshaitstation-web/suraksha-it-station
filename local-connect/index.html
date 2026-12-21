@@ -142,12 +142,30 @@ img{max-width:100%}
  #suraksha-workflow .steps{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
 }
 </style>
+<style id="suraksha-local-connect-hero-visual">
+.hero{position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(300px,.95fr);align-items:center;gap:clamp(24px,4vw,54px)}
+.hero-copy{min-width:0}
+.local-hero-visual{position:relative;isolation:isolate;margin:0;min-width:0;aspect-ratio:1.28/1;overflow:hidden;border:1px solid rgba(255,255,255,.42);border-radius:26px;background:linear-gradient(135deg,#173b67,#087e91);box-shadow:0 22px 48px rgba(0,8,35,.34),0 0 0 6px rgba(255,255,255,.08)}
+.local-hero-visual:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(0deg,rgba(5,17,43,.88),transparent);pointer-events:none}
+.local-hero-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;animation:surakshaLocalHeroDrift 20s ease-in-out infinite alternate}
+.local-hero-visual figcaption{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;display:grid;gap:4px;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.local-hero-visual figcaption span{font-size:10px;letter-spacing:2px;font-weight:850;color:#8ff4f0}
+.local-hero-visual figcaption b{font-size:clamp(17px,2vw,24px);font-weight:850;line-height:1.2}
+@keyframes surakshaLocalHeroDrift{from{transform:scale(1.025) translate3d(0,0,0)}to{transform:scale(1.1) translate3d(-1%,.5%,0)}}
+@media(max-width:760px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:22px}.local-hero-visual{width:100%;aspect-ratio:1.48/1;border-radius:20px}.local-hero-visual figcaption{left:16px;right:16px;bottom:15px}.hero{padding:44px 0!important}}
+@media(prefers-reduced-motion:reduce){.local-hero-visual img{animation:none;transform:none}}
+.site-header .site-dropdown>summary{list-style:none!important}
+.site-header .site-dropdown>summary::marker{content:""!important;font-size:0!important}
+.site-header .site-dropdown>summary::-webkit-details-marker{display:none!important}
+.site-header .site-dropdown>summary:before{content:none!important}
+</style>
 </head>
 <body>
 <div class="top site-global-topbar"><div class="wrap"><span>AI • Technology • Creative Media • Skill Development</span><a href="mailto:suraksha.itstation@gmail.com">suraksha.itstation@gmail.com</a></div></div>
 
 <header class="site-header"><div class="site-header-inner"><a class="site-brand" href="/" aria-label="SURAKSHA IT STATION home"><img src="/assets/branding/suraksha-logo.jpg" alt="SURAKSHA IT STATION logo"><span class="site-brand-copy"><strong>SURAKSHA IT STATION</strong><small>LEARN. INNOVATE. GROW.</small></span></a><nav class="site-links" aria-label="Main navigation"><a href="/">Home</a><a href="/about/">About Us</a><a href="/services/">Our Services</a><details class="site-dropdown academy-dropdown"><summary>Online Academy</summary><div class="site-dropdown-panel"><a href="/academy/">Academy Home</a><a href="/academy/economics/">Economics</a><a href="/academy/english-communication/">English &amp; Communication</a><a href="/academy/soft-skills/">Soft Skills</a><a href="/academy/life-skills/">Life Skills</a><a href="/academy/notes-assignments/">Notes &amp; Assignments</a><a href="/academy/tests-assessment/">Tests &amp; Assessment</a><a href="/academy/admissions/">Admissions Discovery Centre</a><a href="/academy/career/">Career &amp; Opportunity Explorer</a><a href="/academy/sector-skill-councils/">National Skill Development · Sector Skill Councils</a></div></details><a href="/advertise/">Advertise</a><a href="/local-connect/">Local Business Connect</a><details class="site-dropdown"><summary>SENSEX Trends</summary><div class="site-dropdown-panel"><a href="/nifty/">NIFTY 50</a><a href="/market-watch/">Market Watch</a><a href="/market-insights/">Market Insight</a></div></details><a href="/payments/">Pay Suraksha</a></nav></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">Local Business Connect</div><h1>Find local opportunities.<br>Grow with SURAKSHA.</h1><p>Explore businesses by category and location using free Google Maps search links. Business owners can then choose to contact SURAKSHA for advertising, product launches, websites, branding, digital marketing and other business support.</p></div></section>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="eyebrow">Local Business Connect</div><h1>Find local opportunities.<br>Grow with SURAKSHA.</h1><p>Explore businesses by category and location using free Google Maps search links. Business owners can then choose to contact SURAKSHA for advertising, product launches, websites, branding, digital marketing and other business support.</p></div><figure class="local-hero-visual"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Welcoming independent retail shop with products displayed for local customers" fetchpriority="high" decoding="async"><figcaption><span>LOCAL DISCOVERY</span><b>Connect. Collaborate. Grow.</b></figcaption></figure></div></section>
 <main class="wrap">
 <section class="panel">
 <h2>Search businesses on Google Maps</h2>
