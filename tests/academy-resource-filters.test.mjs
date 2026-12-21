@@ -15,7 +15,7 @@ const pages = [
 
 test("all six Academy pathways are configured", () => {
   for (const pathway of ["economics", "english", "soft-skills", "life-skills", "notes", "assessment"]) {
-    assert.ok(filter.includes(pathway + ":{"), pathway);
+    assert.ok(filter.includes(pathway + ":{") || filter.includes("\'" + pathway + "\':{"), pathway);
   }
 });
 
