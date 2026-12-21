@@ -9,6 +9,7 @@ on:
   push:
     branches:
       - main
+      - fix/academy-resource-filter-connections-20261221
     paths:
       - "academy/**"
       - "tests/academy-resource-filters.test.mjs"
